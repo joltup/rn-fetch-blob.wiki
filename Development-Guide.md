@@ -1,5 +1,5 @@
 
-# react-native-fetch-blob development guide
+
 
 This wiki is for developers who interesting in modify and improving this module.
 
