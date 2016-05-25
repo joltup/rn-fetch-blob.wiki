@@ -1,7 +1,4 @@
-
-
-
-This wiki is for developers who interesting in modify and improving this module.
+This wiki is for developers who interested in modifying and improving this module.
 
 ## prerequisites
 - node.js > 5.1.0
@@ -28,6 +25,8 @@ $ npm test android
 
 The script will initialize a new RN app named `RNFetchBlobTest` (right in the project's `/RNFetchBlobTest` folder), it will also launch the test app by the `platform` given, and a nodejs server for test.
 
+Keep in mind that, once you changes native code you have to recompile it otherwise it uses the same native executables.
+
 ## work on android native code
 
 After the test app installed, change `settings.gradle` in `RNFetchBlobTest/android/` 
@@ -46,6 +45,8 @@ include ':react-native-fetch-blob'
 
 Now open the android project in `RNFetchBlobTest/android` folder with you IDE, every changes you made to `react-native-fetch-blob` project will directly maps to src folder.
 
+**Keep in mind that, once you changes native code you have to recompile it otherwise it uses the same native executables.**
+
 ## work on ios native code
 
 After the test app installed, open the `.xcodeproj` file inside `RNFetchBlobTest/ios` with XCode.
@@ -54,3 +55,4 @@ Delete existed `RNFetchBlob.xcodeproj` in `RNFetchBlobTest -> Libraries` since t
 
 Right click on `Libraries` select `add new files to "RNFetchBlobTest.xcodeproj" ..` and select `src/ios/RNFetchBlob.xcodeproj`. Now every changes you made to `RNFetchBlob` project will directly maps to the one in src folder.
 
+**Keep in mind that, once you changes native code you have to recompile it otherwise it uses the same native executables.**
