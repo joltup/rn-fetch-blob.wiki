@@ -1,5 +1,7 @@
 This wiki is for developers who interested in modifying and improving this module.
 
+# Current development branch [v0.5.0](https://github.com/wkh237/react-native-fetch-blob/tree/0.5.0)
+
 ## prerequisites
 - node.js > 5.1.0
 - A valid [Dropbox API token](https://www.dropbox.com/developers)
@@ -25,6 +27,22 @@ $ npm test android
 ```
 
 The script will initialize a new RN app named `RNFetchBlobTest` (right in the project's `/RNFetchBlobTest` folder), it will also launch the test app by the `platform` given, and a nodejs server for test.
+
+## dev server
+
+There is a test server for sending and receiving requests from test app, also it watches files in several directories and copy changed files to test app's folder. 
+
+To install dev server modules, execute the following command in `project root folder`
+
+```shell
+$ npm install 
+```
+
+To start dev server, go `test-server` folder and execute
+
+```shell
+$ node server
+``
 
 ## work on android native code
 
