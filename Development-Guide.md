@@ -3,7 +3,7 @@ This wiki is for developers who interested in modifying and improving this modul
 ## prerequisites
 - node.js > 5.1.0
 - A valid [Dropbox API token](https://www.dropbox.com/developers)
-- [rpm](npm unlink) react native package manager
+- [rnpm](npm unlink) react native package manager
 
 ## run and install test app
 
