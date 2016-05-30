@@ -42,7 +42,7 @@ To start dev server, go `test-server` folder and execute
 
 ```shell
 $ node server
-``
+```
 
 ## work on android native code
 
