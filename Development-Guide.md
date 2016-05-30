@@ -62,7 +62,7 @@ include ':react-native-fetch-blob'
 
 Now open the android project in `RNFetchBlobTest/android` folder with you IDE, every changes you made to `react-native-fetch-blob` project will directly maps to src folder.
 
-**Always keep in mind, once you changes native code you have to recompile it otherwise it uses the same native executables.**
+**Always keep in mind, once you changed native code you have to recompile it otherwise it uses the same native executables.**
 
 ## work on ios native code
 
@@ -72,4 +72,4 @@ Delete existed `RNFetchBlob.xcodeproj` in `RNFetchBlobTest -> Libraries` since t
 
 Right click on `Libraries` select `add new files to "RNFetchBlobTest.xcodeproj" ..` and select `src/ios/RNFetchBlob.xcodeproj`. Now every changes you made to `RNFetchBlob` project will directly maps to the one in src folder.
 
-**Always keep in mind, once you changes native code you have to recompile it otherwise it uses the same native executables.**
+**Always keep in mind, once you changed native code you have to recompile it otherwise it uses the same native executables.**
