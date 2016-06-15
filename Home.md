@@ -13,7 +13,7 @@ This wiki is for developers who interested in modifying and improving this modul
 Before install the test app, you should replace constants `DROPBOX_TOKEN` and `TEST_SERVER_URL` in `test/tests.js`
 
 ```diff
-// replace this with your machine's IP
+// replace this with your machine's IP, it can be "localhost:8123" when using simulator
 + const TEST_SERVER_URL = 'http://192.168.0.14:8123'                                                                                     
 // replace this with your dropbox token
 + const DROPBOX_TOKEN = 'fsXcpmKPrHgAAAAAAAAAoXZhcXYWdgLpQMan6Tb_bzJ237DXhgQSev12hA-gUXt4'                                          
