@@ -1,4 +1,4 @@
-### `config(options:RNFetchBlobConfig):fetch`
+#### `config(options:RNFetchBlobConfig):fetch`
 
 `0.5.0`
 
@@ -6,7 +6,7 @@ Config API was introduced in `v0.5.0` which provides some options for the `fetch
 
 see [RNFetchBlobConfig](#user-content-configoptionsrnfetchblobconfigfetch)
 
-### `fetch(method, url, headers, body):Promise<FetchBlobResponse>`
+#### `fetch(method, url, headers, body):Promise<FetchBlobResponse>`
 
 `legacy`
 
@@ -22,7 +22,7 @@ Headers of HTTP request, value of headers should be `stringified`, if you're upl
 Body of the HTTP request, body can either be a BASE64 string, or an array contains object elements, each element have 2  required property `name`, and `data`, and 1 optional property `filename`, once `filename` is set, content in `data` property will be consider as BASE64 string that will be converted into byte array later.
 When body is a base64 string , this string will be converted into byte array in native code, and the request body will be sent as `application/octet-stream`.
 
-### `fetch(...).progress(eventListener):Promise<FetchBlobResponse>`
+#### `fetch(...).progress(eventListener):Promise<FetchBlobResponse>`
 
 `0.4.2`
 
@@ -32,11 +32,11 @@ Register on progress event handler for a fetch request.
 
 A function that triggers when there's data received/sent, first argument is the number of sent/received bytes, and second argument is expected total bytes number.
 
-### `wrap(path:string):string`
+#### `wrap(path:string):string`
 
 Simply prepend `RNFetchBlob-file://` to a path, this make the file path becomes recognizable to native `fetch` method.
 
-### `session(name:string):RNFetchBlobSession`
+#### `session(name:string):RNFetchBlobSession`
 
 Session API helps managing cached files, the following code, will try to return an existing session object with the given `name`, if it does not exist, create one.
 
@@ -45,7 +45,7 @@ RNFetchBlob.session('mysession')
 ```
 see [Class RNFetchBlobSession](#user-content-rnfetchblobsession) for usage.
 
-### `base64`
+#### `base64`
 
 
 `0.4.2`
