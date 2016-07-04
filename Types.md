@@ -1,62 +1,29 @@
-### `config(options:RNFetchBlobConfig):fetch`
+### RNFetchBlobConfig
 
-`0.5.0`
+A set of configurations that will be injected into a `fetch` method, with the following properties.
 
-Config API was introduced in `v0.5.0` which provides some options for the `fetch` task.
+#### indicator:boolean
+  `0.5.6`
+  Set this property to `true` to display a network indicator on status bar, this feature is only supported on IOS.
 
-see [RNFetchBlobConfig](#user-content-configoptionsrnfetchblobconfigfetch)
+#### trusty:boolean
+  `0.5.3`
+  Set this property to `true` will allow the request create connection with server have self-signed SSL certification. This is not recommended to use in production.
 
-### `fetch(method, url, headers, body):Promise<FetchBlobResponse>`
-
-`legacy`
-
-Send a HTTP request uses given headers and body, and return a Promise.
-
-#### method:`string` Required
-HTTP request method, can be one of `get`, `post`, `delete`, and `put`, case-insensitive.
-#### url:`string` Required
-HTTP request destination url.
-#### headers:`object` (Optional)
-Headers of HTTP request, value of headers should be `stringified`, if you're uploading binary files, content-type should be `application/octet-stream` or `multipart/form-data`(see examples above).
-#### body:`string | Array<Object>` (Optional)
-Body of the HTTP request, body can either be a BASE64 string, or an array contains object elements, each element have 2  required property `name`, and `data`, and 1 optional property `filename`, once `filename` is set, content in `data` property will be consider as BASE64 string that will be converted into byte array later.
-When body is a base64 string , this string will be converted into byte array in native code, and the request body will be sent as `application/octet-stream`.
-
-### `fetch(...).progress(eventListener):Promise<FetchBlobResponse>`
-
-`0.4.2`
-
-Register on progress event handler for a fetch request.
-
-#### eventListener:`(sendOrReceivedBytes:number, totalBytes:number)`
-
-A function that triggers when there's data received/sent, first argument is the number of sent/received bytes, and second argument is expected total bytes number.
-
-### `wrap(path:string):string`
-
-Simply prepend `RNFetchBlob-file://` to a path, this make the file path becomes recognizable to native `fetch` method.
-
-### `session(name:string):RNFetchBlobSession`
-
-Session API helps managing cached files, the following code, will try to return an existing session object with the given `name`, if it does not exist, create one.
-
-```js
-RNFetchBlob.session('mysession')
-```
-see [Class RNFetchBlobSession](#user-content-rnfetchblobsession) for usage.
-
-### `base64`
-
-
-`0.4.2`
-
-A helper class simply uses [base-64](https://github.com/mathiasbynens/base64) for decode and encode BASE64 data.
-
-```js
-RNFetchBlob.base64.encode(data)
-RNFetchBlob.base64.decode(data)
-```
-
+#### fileCache:boolean
+  Set this property to `true` will makes response data of the `fetch` stored in a temp file, by default the temp file will stored in App's own root folder with file name template `RNFetchBlob_tmp${timestamp}`.
+#### appendExt:string
+  Set this property to change temp file extension that created by `fetch` response data.
+#### path:string
+  When this property has value, `fetch` API will try to store response data in the path ignoring `fileCache` and `appendExt` property.
+#### addAndroidDownloads:object (Android only)
+  This is an Android only property, it should be an object with the following properties :
+  - useDownloadManager : download file using Android download manager or not.
+  - title : title of the file
+  - description : File description of the file.
+  - mime : MIME type of the file. By default is `text/plain`
+  - mediaScannable : A `boolean` value, see [Officail Document](https://developer.android.com/reference/android/app/DownloadManager.html#addCompletedDownload(java.lang.String, java.lang.String, boolean, java.lang.String, java.lang.String, long, boolean))
+  - notification : A `boolean` value decide whether show a notification when download complete.
 
 
 ### RNFetchBlobStat
