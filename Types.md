@@ -26,6 +26,30 @@ A set of configurations that will be injected into a `fetch` method, with the fo
   - notification : A `boolean` value decide whether show a notification when download complete.
 
 
+### RNFetchBlobResponse
+
+When `fetch` success, it resolve a `FetchBlobResponse` object as first argument. `FetchBlobResponse` object has the following methods (these method are synchronous, so you might take quite a performance impact if the file is big)
+
+#### base64():string
+  returns base64 string of response data (done in native context)
+#### json():object
+  returns json parsed object (done in js context)
+#### text():string
+  returns decoded base64 string (done in js context)
+#### path():string
+  returns file path if the response data is cached in file
+#### readFile(encoding:string):Promise
+  return a promise that resolves response data when possible.
+#### readStream(encoding:string, bufferSize:number):Promise<RNFetchBlobSession>
+  return a promise that resolves a `readStream` object when possible.
+#### session(name:string):RNFetchBlobSession
+  when the response data is cached in a file, this method adds the file into the session. The following usages are equivalent.
+```js
+RNFetchBlob.session('session-name').add(resp.path())
+// or
+resp.session('session-name')
+```
+
 ### RNFetchBlobStat
 
 Statistic data of a file, see the following sample object. This object usually comes from [stat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#statpathstringpromise) and [lstat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#lstatpathstringpromise) API
