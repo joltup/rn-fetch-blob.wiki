@@ -1,6 +1,6 @@
 ### RNFetchBlobStat
 
-Statistic data of a file, see the following sample object.
+Statistic data of a file, see the following sample object. This object usually comes from [stat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#statpathstringpromise) and [lstat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#lstatpathstringpromise) API
 
 ```js
 {
