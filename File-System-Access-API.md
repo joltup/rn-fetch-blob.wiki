@@ -294,7 +294,7 @@ RNFetchBlob.fs.unlink(path)
 
 `0.5.0`
 
-Get statistic data of files in a directory, the result data will be an array of [RNFetchBlobStat](#user-content-rnfetchblobstat).
+Get statistic data of files in a directory, the result data will be an array of `RNFetchBlobStat` object.
 
 ```js
 RNFetchBlob.fs.lstat(PATH_OF_A_FOLDER)
@@ -306,7 +306,7 @@ RNFetchBlob.fs.lstat(PATH_OF_A_FOLDER)
 
 `0.5.0`
 
-Similar get statistic a data or a directory. the result data will be a [RNFetchBlobStat](#user-content-rnfetchblobstat).
+Similar get statistic a data or a directory. the result data will be a `RNFetchBlobStat` object.
 
 ```js
 RNFetchBlob.fs.stat(PATH_OF_THE_TARGET)
@@ -317,3 +317,22 @@ RNFetchBlob.fs.stat(PATH_OF_THE_TARGET)
 #### scanFile(path:string):Promise (Androi Only)
 
 Connect `Media Scanner` and scan the file. see [Android Media Scanner, and Downloads App Support](#user-content-android-media-scanner-and-downloads-app-support) chapter for more information.
+
+### RNFetchBlobStat
+
+Statistic data of a file, see the following sample object.
+
+```js
+{
+    // file name
+    filename : 'foo.png',
+    // folder of the file or the folder itself
+    path : '/path/to/the/file/wihout/file/name/',
+    // size in byte
+    size : 4901,
+    // `file` or `directory`
+    type : 'file',
+    // last modified timestamp
+    lastModified : 141323298
+}
+```
