@@ -58,7 +58,7 @@ fs.createFile(NEW_FILE_PATH, [102, 111, 111], 'ascii')
 fs.createFile(NEW_FILE_PATH, base64.encode('foo'), 'base64')
 ```
 
-### writeFile(path:string, content:string | Array<number>, encoding:string, append:boolean):Promise<WriteStream>
+### writeFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
 
 `0.6.0`
 
@@ -68,27 +68,27 @@ The path of the file to write.
 Data that write to the `path`, should be an utf8/base64 encoded string, or an array contains numbers between 0-255.
 #### encoding:`utf8` | `base64` | `ascii`
 Encoding of input data.
-#### append:`boolean`(optional, default to `false`)
-Will new data append after existing file or not.
+
+`writeFile` API replaces content in the file, if you're going to append data to existing file, you should use `appendFile` or `writeStream`.
 
 ```js
 
 // write UTF8 data to file
-RNFetchBlob.fs.writeFile(PATH_TO_WRITE, 'foo', 'utf8', false)
+RNFetchBlob.fs.writeFile(PATH_TO_WRITE, 'foo', 'utf8')
               .then(()=>{ ... })
 // write bytes to file
-RNFetchBlob.fs.writeFile(PATH_TO_WRITE, [102,111,111], 'ascii', true)
+RNFetchBlob.fs.writeFile(PATH_TO_WRITE, [102,111,111], 'ascii')
               .then(()=>{ ... })
 // write base64 data to file
-RNFetchBlob.fs.writeFile(PATH_TO_WRITE, RNFetchBlob.base64.encode('foo'), 'base64', true)
+RNFetchBlob.fs.writeFile(PATH_TO_WRITE, RNFetchBlob.base64.encode('foo'), 'base64')
               .then(()=>{ ... })
 
-// the file should have content like this
-// foofoofoo
+// the file should have content
+// foo
 
 ```
 
-### writeStream(path:string, encoding:string, append:boolean):Promise<WriteStream>
+### writeStream(path:string, encoding:string):Promise<WriteStream>
 
 `0.5.0`
 
@@ -125,6 +125,38 @@ RNFetchBlob.fs.writeStream(PATH_TO_WRITE, 'base64')
     })
 
 ```
+
+
+### appendFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
+
+`0.6.0`
+
+#### path:`string`
+The path of the file to write.
+#### content:`string` | `Array<number>`
+Data that write to the `path`, should be an utf8/base64 encoded string, or an array contains numbers between 0-255.
+#### encoding:`utf8` | `base64` | `ascii`
+Encoding of input data.
+
+`appendFile` is will append `content` after existing data, if you're going to overwrite file content, you should use `writeFile` or `writeStream`.
+
+```js
+
+// write UTF8 data to file
+RNFetchBlob.fs.appendFile(PATH_TO_WRITE, 'foo', 'utf8')
+              .then(()=>{ ... })
+// write bytes to file
+RNFetchBlob.fs.appendFile(PATH_TO_WRITE, [102,111,111], 'ascii')
+              .then(()=>{ ... })
+// write base64 data to file
+RNFetchBlob.fs.appendFile(PATH_TO_WRITE, RNFetchBlob.base64.encode('foo'), 'base64')
+              .then(()=>{ ... })
+
+// the file should have content
+// foofoofoo
+
+```
+
 
 #### readFile(path, encoding):Promise<ReadStream>
 
