@@ -1,5 +1,7 @@
 ### Class RNFetchBlobSession
 
+`0.5.0`
+
 A `session` is an object that helps you manage files. It simply maintains a list of file path and let you use `dispose()`to delete files in this session once and for all.
 
 #### add(path:string):RNFetchBlobSession
