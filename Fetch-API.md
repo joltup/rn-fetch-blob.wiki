@@ -1,12 +1,12 @@
-#### `config(options:RNFetchBlobConfig):fetch`
+### config(options:[RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobconfig)):fetch
 
 `0.5.0`
 
 Config API was introduced in `v0.5.0` which provides some options for the `fetch` task.
 
-see [RNFetchBlobConfig](#user-content-configoptionsrnfetchblobconfigfetch)
+see [RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobconfig)
 
-#### `fetch(method, url, headers, body):Promise<FetchBlobResponse>`
+### fetch(method, url, headers, body):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
 
 `legacy`
 
@@ -22,7 +22,7 @@ Headers of HTTP request, value of headers should be `stringified`, if you're upl
 Body of the HTTP request, body can either be a BASE64 string, or an array contains object elements, each element have 2  required property `name`, and `data`, and 1 optional property `filename`, once `filename` is set, content in `data` property will be consider as BASE64 string that will be converted into byte array later.
 When body is a base64 string , this string will be converted into byte array in native code, and the request body will be sent as `application/octet-stream`.
 
-#### `fetch(...).progress(eventListener):Promise<FetchBlobResponse>`
+#### fetch(...).progress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
 
 `0.4.2`
 
@@ -43,7 +43,7 @@ Session API helps managing cached files, the following code, will try to return 
 ```js
 RNFetchBlob.session('mysession')
 ```
-see [Class RNFetchBlobSession](#user-content-rnfetchblobsession) for usage.
+see [Sessions API](https://github.com/wkh237/react-native-fetch-blob/wiki/Session-API) for usage.
 
 #### `base64`
 
