@@ -3,7 +3,7 @@ File System API was introduced in `0.5.0`, including the following methods
 - [dirs](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#dirs)
 - [createFile](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#createfilepath-data-encodingpromise)
 - [writeFile (0.6.0)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#writefilepathstring-contentstring--array-encodingstring-appendbooleanpromise)
-- appendFile
+- [appendFile (0.6.0) ](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#appendfilepathstring-contentstring--array-encodingstringpromise)
 - [readFile (0.6.0)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#readfilepath-encodingpromise)
 - [readStream](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#readstreampath-encoding-buffersizepromise)
 - [writeStream](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#writestreampathstring-encodingstring-appendbooleanpromise)
@@ -39,7 +39,7 @@ console.log(dirs.DownloadDir)
 ```
 > If you're going to make downloaded file visible in Android `Downloads` app, please see [Show Downloaded File and Notification in Android Downloads App](#user-content-show-downloaded-file-and-notifiction-in-android-downloads-app).
 
-### createFile(path, data, encoding):Promise
+#### createFile(path, data, encoding):Promise
 
 #### path:`string`
 The path which this new file will be created.
@@ -58,7 +58,7 @@ fs.createFile(NEW_FILE_PATH, [102, 111, 111], 'ascii')
 fs.createFile(NEW_FILE_PATH, base64.encode('foo'), 'base64')
 ```
 
-### writeFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
+#### writeFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
 
 `0.6.0`
 
@@ -88,7 +88,7 @@ RNFetchBlob.fs.writeFile(PATH_TO_WRITE, RNFetchBlob.base64.encode('foo'), 'base6
 
 ```
 
-### writeStream(path:string, encoding:string):Promise<WriteStream>
+#### writeStream(path:string, encoding:string):Promise<WriteStream>
 
 `0.5.0`
 
@@ -127,7 +127,7 @@ RNFetchBlob.fs.writeStream(PATH_TO_WRITE, 'base64')
 ```
 
 
-### appendFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
+#### appendFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
 
 `0.6.0`
 
