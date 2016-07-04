@@ -1,6 +1,7 @@
 File System API was introduced in `0.5.0`, including the following methods
 
-- writeFile (0.6.0)
+- [createFile](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#createfilepath-data-encodingpromise)
+- [writeFile (0.6.0)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#writefilepathstring-contentstring--array-encodingstring-appendbooleanpromise)
 - readFile (0.6.0)
 - readStream
 - writeStream
@@ -12,7 +13,6 @@ File System API was introduced in `0.5.0`, including the following methods
 - cp
 - appendFile
 - exists
-- createFile
 - isDir
 - stat
 - lstat
