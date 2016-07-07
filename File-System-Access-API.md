@@ -323,3 +323,19 @@ RNFetchBlob.fs.stat(PATH_OF_THE_TARGET)
 #### scanFile(path:string):Promise (Androi Only)
 
 Connect `Media Scanner` and scan the file. see [Android Media Scanner, and Downloads App Support](#user-content-android-media-scanner-and-downloads-app-support) chapter for more information.
+
+
+
+# Work In Progress function 0.6.2 
+
+> The following APIs are still work in progress, you can not use them in any existing release
+
+---
+
+#### addAssetPrefix(filename:string):string
+
+When the file comes from app bundle, you should use this method to prepend a prefix `bundle-assets://` so that the fs APIs know this is a file in app bundle. 
+
+```js
+let path = RNFetchBlob.fs.addAssetPrefix('my-asset.jpg')
+```
