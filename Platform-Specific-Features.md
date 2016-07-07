@@ -1,3 +1,11 @@
 #Platform Specific Features
 
-TODO
+- Android Download Manager
+- Android Media Scanner
+- IOS Network Indicator
+
+### Android Download Manager
+
+### Android Media Scanner
+
+### IOS Network Indicator
