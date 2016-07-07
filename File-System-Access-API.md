@@ -1,5 +1,9 @@
 # `RNFetchBlob.fs`
 
+
+**Notice**
+> Accessing files in camera roll and assets are currently not supported, we are now working on this issue
+
 File System API was introduced in `0.5.0`, including the following methods
 
 - [dirs](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#dirs)
