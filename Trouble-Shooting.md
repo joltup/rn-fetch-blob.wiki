@@ -1,4 +1,4 @@
-### Can not send any HTTP request except localhost (IOS)
+### Could not send any HTTP request except localhost (IOS)
 
 reference from [official document](https://facebook.github.io/react-native/docs/running-on-device-ios.html)
 
