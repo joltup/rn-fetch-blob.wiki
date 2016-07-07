@@ -4,7 +4,7 @@
 
 ### How to access files from assets
 
-After `0.6.2` you can access files inside app bundle by simply adding the prefix `bundle-assets://` before the filename. You can also wrap the filename by `RNFetchBlob.fs.addAssetPrefix` API. For example, upload a file from assets
+After `0.6.2` you can access files inside app bundle by simply adding the prefix `bundle-assets://` before the filename. You can also wrap the filename by [fs.addAssetPrefix](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#addassetprefixfilenamestringstring) API. For example, upload a file from assets
 
 ```js
 let assetPath = RNFetchBlob.fs.addAssetPrefix('my-asset.png')
@@ -15,7 +15,7 @@ RNFetchBlob
     .then((resp) => { ... })
 ```
 
-Generally you can access the file as usual once you wrap the file name by `RNFetchBlob.fs.addAssetPrefix`, but keep in mind, assets files are `readonly`, so you are not be able to remove, or change them.
+Generally you can access the file as usual once you wrap the file name by [fs.addAssetPrefix](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#addassetprefixfilenamestringstring), but keep in mind, assets files are `readonly`, so you are not be able to remove, or change them.
 
 ### Access files in CameraRoll (IOS)
 
