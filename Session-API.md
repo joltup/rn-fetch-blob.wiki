@@ -1,3 +1,5 @@
+# `RNFetchblob.session`
+
 ### Class RNFetchBlobSession
 
 `0.5.0`
