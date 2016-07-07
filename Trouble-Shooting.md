@@ -17,7 +17,7 @@ RNFetchBlob
 
 Generally you can access the file as usual once you wrap the file name by `RNFetchBlob.fs.addAssetPrefix`, but keep in mind, assets files are `readonly`, so you are not be able to remove, or change them.
 
-### Access Files in CameraRoll (IOS)
+### Access files in CameraRoll (IOS)
 
 Files in `CameraRoll` is slightly different from normal files, so it has the following restrictions.
 
