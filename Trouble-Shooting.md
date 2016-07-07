@@ -1,3 +1,13 @@
+### Can not send any HTTP request except localhost (IOS)
+
+reference from [official document](https://facebook.github.io/react-native/docs/running-on-device-ios.html)
+
+>App Transport Security is a security feature, added in iOS 9, that rejects all HTTP requests that are not sent over HTTPS. This can result in HTTP traffic being blocked, including the developer React Native server.
+
+>ATS is disabled by default in projects generated using the React Native CLI in order to make development easier. You should re-enable ATS prior to building your app for production by removing the NSAllowsArbitraryLoads entry from your Info.plist file in the ios/ folder.
+
+>To learn more about how to configure ATS on your own Xcode projects, see [this post on ATS](http://ste.vn/2015/06/10/configuring-app-transport-security-ios-9-osx-10-11/).
+
 ### Could not compile on IOS
 
 If you're having problem when compiling IOS project, and the error looks like 
