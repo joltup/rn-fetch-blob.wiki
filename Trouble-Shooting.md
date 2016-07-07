@@ -14,3 +14,33 @@ RNFetchBlob
            RNFetchBlob.wrap(assetPath))
     .then((resp) => { ... })
 ```
+
+Generally you can access the file as usual once you wrap the file name by `RNFetchBlob.fs.addAssetPrefix`, but keep in mind, assets files are `readonly`, so you are not be able to remove, or change them.
+
+### Access Files in CameraRoll (IOS)
+
+Files in `CameraRoll` is slightly different from normal files, so it has the following restrictions.
+
+First, you can't pass its path (something looks like `assets-library://...`) directly into `fetch` API's body, that won't work. But you can use `readFile` or `readStream` making a copy of its content, then put the content into body. The following example comes from our unit test
+
+```js
+CameraRoll.getPhotos({first : 10})
+  .then((resp) => {
+    let url = resp.edges[0].node.image.uri
+    return fs.readFile(url, 'base64')
+  })
+  .then((data) => {
+    return RNFetchBlob.fetch('POST', 'https://content.dropboxapi.com/2/files/upload', {
+      Authorization : `Bearer ${DROPBOX_TOKEN}`,
+      'Dropbox-API-Arg': '{\"path\": \"/rn-upload/image-from-camera-roll.jpg\",\"mode\": \"add\",\"autorename\": true,\"mute\": false}',
+      'Content-Type' : 'application/octet-stream',
+    }, data)
+  })
+  .then((resp) => {
+    resp = resp.json()
+    report(
+      <Assert key="confirm the file has been uploaded" expect={'image-from-camera-roll.jpg'} actual={resp.name}/>
+    )
+    done()
+  })
+``` 
