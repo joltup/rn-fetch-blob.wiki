@@ -8,7 +8,7 @@ ARC forbids synthesizing a property of an Objective-C ..
 
 You should try to upgrade Xcode to version >= `7.3` or upgrade `react-native-fetch-blob` to latest version, because we have already solved this problem. 
 
-see also[#31](https://github.com/wkh237/react-native-fetch-blob/issues/31)
+see also [#31](https://github.com/wkh237/react-native-fetch-blob/issues/31)
 
 
 # Work in Progress 0.6.2
