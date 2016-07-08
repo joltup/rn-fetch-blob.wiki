@@ -1,8 +1,39 @@
 # `RNFetchBlob.fs`
 
+## Differences of File Source
 
-**Notice**
-> Accessing files in camera roll and assets are currently not supported, we are now working on this issue
+`fs` APIs provides file access ability to your app, there're generally 3 kinds of file you may need to know when using `fs` APIs.
+
+**Normal Files**
+
+These files are created by your app using `fs` APIs, you can do any operation on these files.
+
+**Asset Files**
+
+> You're not be able to access these kind of files before version `0.6.2` which is a version now in progress.
+
+Assets files are compiled into the app bundle so generally they're `readonly`, only the following operations work on asset files.
+
+- cp
+- readFile
+- readStream
+- stat
+
+You can also pass a path of asset file to body of a `fetch` request by wrapping it using `fs.asset`. 
+
+```js
+RNFetchBlob.fetch('POST', 'http://myupload.com/upload', { 
+    'Content-Type' : 'application/octet-stream' },
+    RNFetchBlob.wrap(RNFetchBlob.fs.asset('my-asset-file.png')))
+```
+
+**Files from Camera Roll**
+
+> You're not be able to access these kind of files before version `0.6.2` which is a version now in progress.
+
+Files comes from `CameraRoll` has a different kind of URI, which should looks like `assets-library://` on IOS and `content://` on Android. These files just like asset files, you can `read` or `copy` then, but you **can not**  pass these paths to body of a `fetch` request. Wrapping these files' URI by `wrap` will not work.
+
+---
 
 File System API was introduced in `0.5.0`, including the following methods
 
@@ -342,12 +373,5 @@ When the file comes from app bundle, you should use this method to prepend a pre
 let path = RNFetchBlob.fs.asset('my-asset.jpg')
 ```
 
-#### Restrictions on assets
 
-Assets files are compiled into the app bundle so generally they're `readonly`, currently only the following operations work on asset files.
-
-- cp
-- readFile
-- readStream
-- stat
   
