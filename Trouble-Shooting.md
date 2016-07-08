@@ -27,10 +27,10 @@ see also [#31](https://github.com/wkh237/react-native-fetch-blob/issues/31)
 
 ### How to access files from assets
 
-After `0.6.2` you can access files inside app bundle by simply adding the prefix `bundle-assets://` before the filename. You can also wrap the filename by [fs.addAssetPrefix](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#addassetprefixfilenamestringstring) API. For example, upload a file from assets
+After `0.6.2` you can access files inside app bundle by simply adding the prefix `bundle-assets://` before the filename. You can also wrap the filename by [fs.asset](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#assetfilenamestringstring) API. For example, upload a file from assets
 
 ```js
-let assetPath = RNFetchBlob.fs.addAssetPrefix('my-asset.png')
+let assetPath = RNFetchBlob.fs.asset('my-asset.png')
 RNFetchBlob
     .fetch('POST', 'http://myupload.com/upload', 
            { 'Content-Type' : 'application/octet-stream' },
