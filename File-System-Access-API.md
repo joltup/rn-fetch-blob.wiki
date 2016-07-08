@@ -332,10 +332,10 @@ Connect `Media Scanner` and scan the file. see [Android Media Scanner, and Downl
 
 > The following APIs are still work in progress, you can not use them in any existing release
 
-#### addAssetPrefix(filename:string):string
+#### asset(filename:string):string
 
 When the file comes from app bundle, you should use this method to prepend a prefix `bundle-assets://` so that the fs APIs know this is a file in app bundle. 
 
 ```js
-let path = RNFetchBlob.fs.addAssetPrefix('my-asset.jpg')
+let path = RNFetchBlob.fs.asset('my-asset.jpg')
 ```
