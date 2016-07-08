@@ -334,8 +334,20 @@ Connect `Media Scanner` and scan the file. see [Android Media Scanner, and Downl
 
 #### asset(filename:string):string
 
+`0.6.2`
+
 When the file comes from app bundle, you should use this method to prepend a prefix `bundle-assets://` so that the fs APIs know this is a file in app bundle. 
 
 ```js
 let path = RNFetchBlob.fs.asset('my-asset.jpg')
 ```
+
+#### Restrictions on assets
+
+Assets files are compiled into the app bundle so generally they're `readonly`, currently only the following operations work on asset files.
+
+- cp
+- readFile
+- readStream
+- stat
+  
