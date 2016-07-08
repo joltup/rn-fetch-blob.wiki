@@ -19,12 +19,36 @@ HTTP request destination url.
 #### headers:`object` (Optional)
 Headers of HTTP request, value of headers should be `stringified`, if you're uploading binary files, content-type should be `application/octet-stream` or `multipart/form-data`(see examples above).
 #### body:`string | Array<Object>` (Optional)
-Body of the HTTP request, body can either be a BASE64 string, or an array contains object elements, each element have 2  required property `name`, and `data`, and 1 optional property `filename`, once `filename` is set, content in `data` property will be consider as BASE64 string that will be converted into byte array later.
-When body is a base64 string , this string will be converted into byte array in native code, and the request body will be sent as `application/octet-stream`.
+Body of the HTTP request, body can either be a BASE64 string, or an array contains object elements, each element have 2  required property `name`, `data`, and optional property `filename`, once `filename` is set, content in `data` property will be considered as a path of a file, or a BASE64 string which will be converted into byte array later. 
+
+For example 
+
+```js
+// Post binary data using base64 encoding
+RNFetchBlob.fetch('POST', 'http://myupload.com/upload', { 
+        'Content-Type' : 'application/octet-stream' 
+    }, RNFetchBlob.base64.encode(mydata))
+
+// Post binary data from existing file
+RNFetchBlob.fetch('POST', 'http://myupload.com/upload', { 
+        'Content-Type' : 'application/octet-stream' 
+    }, RNFetchBlob.wrap(path_to_the_file))
+
+// Post form data 
+RNFetchBlob.fetch('POST', 'http://myupload.com/upload', { 
+        'Content-Type' : 'multipart/form-data' 
+    }, [
+        name : 'user_name', data : 'Bill',
+        // binary field data from a file path, use `wrap` method to wrap the path
+        name : 'avatar', filename : 'avatar.jpg', data : RNFetchBlob.wrap(path_to_the_file),
+        // binary field data encoded in BASE64
+        name : 'pet-avatar', filename : 'pet-avatar.jpg', data : RNFetchBlob.base64.encode(image_data),
+    ])
+```
 
 #### fetch(...).progress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
 
-`0.4.2`
+`0.6.1`
 
 Register on progress event handler for a fetch request.
 
@@ -43,7 +67,7 @@ Session API helps managing cached files, the following code, will try to return 
 ```js
 RNFetchBlob.session('mysession')
 ```
-see [Sessions API](https://github.com/wkh237/react-native-fetch-blob/wiki/Session-API) for usage.
+see [Sessions API](https://github.com/wkh237/react-native-fetch-blob/wiki/Session-API) for more usages.
 
 #### `base64`
 
