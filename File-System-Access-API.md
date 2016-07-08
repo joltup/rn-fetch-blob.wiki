@@ -322,7 +322,9 @@ RNFetchBlob.fs.stat(PATH_OF_THE_TARGET)
 
 #### scanFile(path:string):Promise (Androi Only)
 
-Connect `Media Scanner` and scan the file. see [Android Media Scanner, and Downloads App Support](#user-content-android-media-scanner-and-downloads-app-support) chapter for more information.
+`0.5.1`
+
+Connect `Media Scanner` and scan the file. see [Android Media Scanner, and Downloads App Support](https://github.com/wkh237/react-native-fetch-blob#user-content-android-media-scanner-and-download-manager-support) chapter for more information.
 
 
 
