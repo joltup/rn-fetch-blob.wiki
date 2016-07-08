@@ -1,6 +1,6 @@
 # `RNFetchBlob.fs`
 
-## Differences of File Source
+## Differences between File Source
 
 `fs` APIs provides file access ability to your app, there're generally 3 kinds of file you may need to know when using `fs` APIs.
 
