@@ -56,6 +56,27 @@ Register on progress event handler for a fetch request.
 
 A function that triggers when there's data received/sent, first argument is the number of sent/received bytes, and second argument is expected total bytes number.
 
+```js
+RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
+    .progress((received, total) => {
+        console.log('progress ' + Math.floor(received/total*100) + '%')
+    })
+```
+
+The progress event triggers at a very high frequency, it is recommended to add a debounce mechanism when an UI update is triggered by progress event. For example
+
+```js
+RNFetchBlob.fetch('GET', 'http://largefile.com/file/1')
+    .progress((received, total) => {
+        if(Date.now() - this.state.lastTick < 1000)
+            return
+        this.setState({ 
+            progress : received/total,
+            lastTick : Date.now()
+        })
+    })
+```
+
 #### `wrap(path:string):string`
 
 Simply prepend `RNFetchBlob-file://` to a path, this make the file path becomes recognizable to native `fetch` method.
