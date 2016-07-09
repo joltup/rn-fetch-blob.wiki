@@ -2,6 +2,7 @@
 
 File System API was introduced in `0.5.0`, including the following methods
 - [Differences between File Source (read it first)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#differences-between-file-source)
+- [asset (0.6.2)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#asset)
 - [dirs](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#dirs)
 - [createFile](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#createfilepath-data-encodingpromise)
 - [writeFile (0.6.0)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#writefilepathstring-contentstring--array-encodingstring-appendbooleanpromise)
@@ -357,21 +358,17 @@ RNFetchBlob.fs.stat(PATH_OF_THE_TARGET)
 
 Connect `Media Scanner` and scan the file. see [Android Media Scanner, and Downloads App Support](https://github.com/wkh237/react-native-fetch-blob#user-content-android-media-scanner-and-download-manager-support) chapter for more information.
 
-
-
-# Work In Progress function 0.6.2 
-
-> The following APIs are still work in progress, you can not use them in any existing release
-
 #### asset(filename:string):string
 
 `0.6.2`
 
-When the file comes from app bundle, you should use this method to prepend a prefix `bundle-assets://` so that the fs APIs know this is a file in app bundle. 
+When the file comes from app bundle assets, you should use this method to prepend a prefix `bundle-assets://` so that the fs APIs know this is a file in app bundle. 
 
 ```js
 let path = RNFetchBlob.fs.asset('my-asset.jpg')
 ```
+
+Asset files are `readonly`, therefore there's some limitations when dealing with assets. Please see [Differences between File Source](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#differences-between-file-source) for more detail.
 
 
   
