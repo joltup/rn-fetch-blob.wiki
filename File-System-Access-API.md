@@ -51,7 +51,7 @@ RNFetchBlob.fetch('POST', 'http://myupload.com/upload', {
 
 > You're not be able to access these kind of files before version `0.6.2` which is a version now in progress.
 
-Files comes from `CameraRoll` has a different kind of URI, which should looks like `assets-library://` on IOS and `content://` on Android. These files just like asset files, you can `read` or `copy` then, but you **can not**  pass these paths to body of a `fetch` request. Wrapping these files' URI by `wrap` will not work.
+Files comes from `CameraRoll` has a different kind of URI, which should looks like `assets-library://` on IOS and `content://` on Android, these files are just like asset files, they're `readonly`, you **CAN NOT** change them, but you can copy, and read them.
 
 ---
 
