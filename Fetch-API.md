@@ -58,7 +58,7 @@ A function that triggers when there's data received/sent, first argument is the 
 
 **Upload progress is not supported on Android**
 
-This feature is not supported due to the limitation of `AsyncHttpClient`, we are planning to switch Android HTTP module to [OKHttp](http://square.github.io/okhttp/), and it will be supported after the switch.
+On Android, progress event only triggers when downloading data. Upload progress is not supported due to the limitation of `AsyncHttpClient`, we are planning to switch Android HTTP module to [OKHttp](http://square.github.io/okhttp/), and it will be supported after the switch.
 
 ```js
 RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
