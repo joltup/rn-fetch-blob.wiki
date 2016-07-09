@@ -54,7 +54,9 @@ Register on progress event handler for a fetch request.
 
 #### eventListener:`(sendOrReceivedBytes:number, totalBytes:number)`
 
-A function that triggers when there's data received/sent, first argument is the number of sent/received bytes, and second argument is expected total bytes number.
+A function that triggers when there's data received/sent, first argument is the number of sent/received bytes, and second argument is expected total bytes number. 
+
+**Upload progress is not supported on Android**
 
 ```js
 RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
