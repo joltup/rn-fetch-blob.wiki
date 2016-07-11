@@ -27,11 +27,9 @@ File System API was introduced in `0.5.0`, including the following methods
 
 **Normal Files**
 
-These files are created by your app using `fs` APIs, you can do any operation on these files.
+These files are created by your app using `fs`, or `fetch` API, you can do any operation on these files.
 
 **Asset Files**
-
-> You're not be able to access these kind of files before version `0.6.2` which is a version now in progress.
 
 Assets files are compiled into the app bundle so generally they're `readonly`, only the following operations work on asset files.
 
@@ -40,19 +38,19 @@ Assets files are compiled into the app bundle so generally they're `readonly`, o
 - readStream
 - stat
 
-You can also pass a path of asset file to body of a `fetch` request by wrapping it using `fs.asset`. 
+You can also pass a path of asset file to body of a `fetch` request by wrap it using `fs.asset`. 
 
 ```js
-RNFetchBlob.fetch('POST', 'http://myupload.com/upload', { 
+const { fs, fetch, wrap } = RNFetchBlob
+
+fetch('POST', 'http://myupload.com/upload', { 
     'Content-Type' : 'application/octet-stream' },
-    RNFetchBlob.wrap(RNFetchBlob.fs.asset('my-asset-file.png')))
+    wrap(fs.asset('my-asset-file.png')))
 ```
 
 **Files from Camera Roll**
 
-> You're not be able to access these kind of files before version `0.6.2` which is a version now in progress.
-
-Files comes from `CameraRoll` has a different kind of URI, which should looks like `assets-library://` on IOS and `content://` on Android, these files are just like asset files, they're `readonly`, you **CAN NOT** change them, but you can copy, and read them.
+Files come from `CameraRoll` has a different kind of URI, which should looks like `assets-library://` on IOS and `content://` on Android, these files are just like asset files, they're `readonly`, you **CAN NOT** change them, but you can copy, read them. You can pass these kind of URI to body of `fetch` request directly.
 
 ---
 
