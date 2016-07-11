@@ -20,11 +20,6 @@ You should try to upgrade Xcode to version >= `7.3` or upgrade `react-native-fet
 
 see also [#31](https://github.com/wkh237/react-native-fetch-blob/issues/31)
 
-
-# Work in Progress 0.6.2
-
-> The following content are still in progress, these functions are not available in any release
-
 ### How to access files from assets
 
 After `0.6.2` you can access files inside app bundle by simply adding the prefix `bundle-assets://` before the filename. You can also wrap the filename by [fs.asset](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#assetfilenamestringstring) API. For example, upload a file from assets
@@ -38,32 +33,4 @@ RNFetchBlob
     .then((resp) => { ... })
 ```
 
-Generally you can access the file as usual once you wrap the file name by [fs.addAssetPrefix](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#addassetprefixfilenamestringstring), but keep in mind, assets files are `readonly`, so you are not be able to remove, or change them.
-
-### Access files in CameraRoll (IOS)
-
-Files in `CameraRoll` is slightly different from normal files, so it has the following restrictions.
-
-First, you can't pass its path (something looks like `assets-library://...`) directly into `fetch` API's body, that won't work. But you can use `readFile` or `readStream` making a copy of its content, then put the content into body. The following example comes from our unit test
-
-```js
-CameraRoll.getPhotos({first : 10})
-  .then((resp) => {
-    let url = resp.edges[0].node.image.uri
-    return fs.readFile(url, 'base64')
-  })
-  .then((data) => {
-    return RNFetchBlob.fetch('POST', 'https://content.dropboxapi.com/2/files/upload', {
-      Authorization : `Bearer ${DROPBOX_TOKEN}`,
-      'Dropbox-API-Arg': '{\"path\": \"/rn-upload/image-from-camera-roll.jpg\",\"mode\": \"add\",\"autorename\": true,\"mute\": false}',
-      'Content-Type' : 'application/octet-stream',
-    }, data)
-  })
-  .then((resp) => {
-    resp = resp.json()
-    report(
-      <Assert key="confirm the file has been uploaded" expect={'image-from-camera-roll.jpg'} actual={resp.name}/>
-    )
-    done()
-  })
-``` 
+Generally you can access the file as usual once you wrap the file name by [fs.asset](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#assetfilenamestringstring), but keep in mind, assets files are `readonly`, so you are not be able to remove, or change them.
