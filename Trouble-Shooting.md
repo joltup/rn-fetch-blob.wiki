@@ -20,7 +20,7 @@ You should try to upgrade Xcode to version >= `7.3` or upgrade `react-native-fet
 
 see also [#31](https://github.com/wkh237/react-native-fetch-blob/issues/31)
 
-### [Android] undefined is not an object (evaluating 'RNFetchBlob.DocumentDir')
+### Undefined is not an object (evaluating 'RNFetchBlob.DocumentDir')
 
 Error messages like `XXX is undefined`, `could not found RNFetchBlob ...` usually because the package does not properly installed, there're some closed issues about installation problems [#51](https://github.com/wkh237/react-native-fetch-blob/issues/51), [#12](https://github.com/wkh237/react-native-fetch-blob/issues/12), [#30](https://github.com/wkh237/react-native-fetch-blob/issues/30)
 
