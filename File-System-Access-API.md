@@ -50,7 +50,11 @@ fetch('POST', 'http://myupload.com/upload', {
 
 **Files from Camera Roll**
 
-Files come from `CameraRoll` has a different kind of URI, which should looks like `assets-library://` on IOS and `content://` on Android, these files are just like asset files, they're `readonly`, you **CAN NOT** change them, but you can copy, read them. You can pass these kind of URI to body of `fetch` request directly.
+Files come from `CameraRoll` has a different kind of URI, which should looks like `assets-library://` on IOS and `content://` on Android, these files are just like asset files. 
+
+- These files are `readonly`, you **CAN NOT** change them. 
+- You **CAN** `copy` and `read` these files. 
+- You **CAN** pass these kind of URI to body of `fetch` request directly (use `wrap`).
 
 ---
 
