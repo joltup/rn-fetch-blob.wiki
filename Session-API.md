@@ -17,7 +17,7 @@ A `session` is an object that helps you manage files. It simply maintains a list
 #### dispose():Promise
   Delete all files in the session.
 
-#### Cache File Management
+### Cache File Management
 
 When using `fileCache` or `path` options along with `fetch` API, response data will automatically stored into file system. The files will **NOT** removed unless you `unlink` it. There're several ways to remove the files
 
