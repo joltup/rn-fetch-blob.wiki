@@ -92,12 +92,21 @@ RNFetchBlob.fetch('GET', 'http://largefile.com/file/1')
 
 `0.7.0`
 
-Cancel a HTTP request which will cause the `fetch` call throw an rejected promise.
+Cancel a HTTP request which will cause the `fetch` call throw an rejected promise. Argument `eventListener` is optional.
 
 ```js
 let task = RNFetchbBlob.fetch('GET', 'http://example.com/file/1')
 
 task.then((data) => {
+  // .. success
+})
+.catch((err) => {
+  console.log(err)
+})
+
+// cancel the HTTP request
+task.cancel((err, taskId) => {
+  // task successfully canceled
 })
 
 ```
