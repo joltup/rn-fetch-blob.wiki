@@ -56,9 +56,9 @@ Register on progress event handler for a fetch request.
 
 A function that triggers when there's data received/sent, first argument is the number of sent/received bytes, and second argument is expected total bytes number. 
 
-**Upload progress is not supported on Android**
+### fetch(...).uploadProgress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
 
-On Android, progress event only triggers when downloading data. Upload progress is not supported due to the limitation of `AsyncHttpClient`, we are planning to switch Android HTTP module to [OKHttp](http://square.github.io/okhttp/), and it will be supported after the switch.
+Just like `progress` but the listener invoked when data write to HTTP request stream. `uploadProgress` is not supported on Android before version `0.7.0`.
 
 ```js
 RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
