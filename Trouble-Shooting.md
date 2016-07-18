@@ -8,6 +8,8 @@ This usually happens when the RNFetchBlob deployment target version is incorrect
 4. Check the deployment target to `7.0`
 5. Rebuild the project again
 
+This issue is fixed in `0.7.1`
+
 ### Could not send any HTTP request except localhost (IOS)
 
 reference from [official document](https://facebook.github.io/react-native/docs/running-on-device-ios.html)
