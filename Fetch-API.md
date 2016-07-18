@@ -56,13 +56,20 @@ Register on progress event handler for a fetch request.
 
 A function that triggers when there's data received/sent, first argument is the number of sent/received bytes, and second argument is expected total bytes number. 
 
+```js
+RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
+    .progress((received, total) => {
+        console.log('progress ' + Math.floor(received/total*100) + '%')
+    })
+```
+
 ### fetch(...).uploadProgress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
 
 Just like `progress` but the listener invoked when data write to HTTP request stream. `uploadProgress` is not supported on Android before version `0.7.0`.
 
 ```js
 RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
-    .progress((received, total) => {
+    .uploadProgress((received, total) => {
         console.log('progress ' + Math.floor(received/total*100) + '%')
     })
 ```
@@ -80,6 +87,21 @@ RNFetchBlob.fetch('GET', 'http://largefile.com/file/1')
         })
     })
 ```
+
+### fetch(...).cancel(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
+
+`0.7.0`
+
+Cancel a HTTP request which will cause the `fetch` call throw an rejected promise.
+
+```js
+let task = RNFetchbBlob.fetch('GET', 'http://example.com/file/1')
+
+task.then((data) => {
+})
+
+```
+
 
 #### `wrap(path:string):string`
 
