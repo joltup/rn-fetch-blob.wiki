@@ -1,14 +1,20 @@
 ### Unknown type name 'namespace' (IOS)
 
-This usually happens when the RNFetchBlob deployment target version is incorrect, you can try the following steps
+This usually happens when the RNFetchBlob deployment target version is incorrect, it is fixed in `0.7.1`, you may upgrade your package to `0.7.1` or manually fix it by following steps
 
-1. Open `.xcodeproj` of your app.
-2. Open the `Libraries` folder in left side tree view
-3. Find RNFetchBlob project, click on it
-4. Check the deployment target to `7.0`
-5. Rebuild the project again
+Open `.xcodeproj` of your app and open the `Libraries` folder in left side tree view
 
-This issue is fixed in `0.7.1`
+<img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/issue_57_1.png" width="320"/>
+
+Find project -> RNFetchBlob, click on it
+
+<img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/issue_57_2.png" width="320"/>
+
+Change the deployment target to `7.0`
+
+<img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/issue_57_3.png" width="320"/>
+
+Rebuild the project again
 
 ### Could not send any HTTP request except localhost (IOS)
 
