@@ -1,3 +1,13 @@
+### Unknown type name 'namespace' (IOS)
+
+This usually happens when the RNFetchBlob deployment target version is incorrect, you can try the following steps
+
+1. Open `.xcodeproj` of your app.
+2. Open the `Libraries` folder in left side tree view
+3. Find RNFetchBlob project, click on it
+4. Check the deployment target to `7.0`
+5. Rebuild the project again
+
 ### Could not send any HTTP request except localhost (IOS)
 
 reference from [official document](https://facebook.github.io/react-native/docs/running-on-device-ios.html)
