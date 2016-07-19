@@ -1,3 +1,22 @@
+### RNFetchBlob.fetch is not a function
+
+[source #58](https://github.com/wkh237/react-native-fetch-blob/issues/58)
+
+This usually means that you're using ES5, you use `require('react-native-fetch-blob')` instead of `import RNFetchBlob from 'react-native-fetch-blob'`. There's a very very good explanation on [StackOverflow](http://stackoverflow.com/questions/38457345/npm-react-native-fetch-blob-rnfetchblob-fetch-is-not-a-function)
+
+>The issue is you are using ES5 style require statements with a library written against ES6/ES2015. You have two options:
+>
+>ES5:
+>
+>var RNFetchBlob = require('react-native-fetch-blob').default
+>
+>ES6:
+>
+>import RNFetchBlob from 'react-native-fetch-blob'
+
+by rmevans9@StackOverflow
+
+
 ### Unknown type name 'namespace' (IOS)
 
 This usually happens when the RNFetchBlob deployment target version is incorrect, it is fixed in `0.7.1`, you may upgrade your package to `0.7.1` or manually fix it by following steps
