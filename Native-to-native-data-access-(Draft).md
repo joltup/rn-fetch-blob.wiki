@@ -1,5 +1,3 @@
-# Native to native data access (draft)
-
 > This document contains not implemented functions that will be available in the future.
 
 ## Buffer
