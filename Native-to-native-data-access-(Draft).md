@@ -19,7 +19,7 @@ But in fact, the data of `file1` read into native context, then converted to a J
 What if we use **Buffer** ?
 
 ```js
-const buffers = buffers
+const buffers = RNFetchBlob.buffers
 const fs = RNFetchBlob.fs
 
 // create a buffer that reference to a file URI
