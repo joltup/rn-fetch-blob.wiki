@@ -2,7 +2,7 @@
 
 ## Buffer
 
-A `Buffer` is a byte array that stores in the native context. They can be `write` or `append` to a file, or used as body of `fetch` request. This feature greatly improve the performance in some use cases.
+A `Buffer` is a byte array that stores in the native context. They can be `write` or `append` to a file, or used as body of `fetch` request. This feature greatly improve performance in some use cases.
 
 For example, if you're concatenating two files, you may doing this
 
