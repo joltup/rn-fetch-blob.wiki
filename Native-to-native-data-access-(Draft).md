@@ -14,7 +14,7 @@ fs.readFile(path_of_file_1)
 })
 ```
 
-But in fact, the data of `file1` read into native context, then converted to a JS context value, finally they're passed to JS context, and they're converted to again before we write them into a file, this is inefficient and may becomes a performance impact to your app when data is large.
+But in fact, the data of `file1` read into native context, then converted to a JS context value, finally they're passed to JS context, and they're converted to again before we write them into a file, this is inefficient and may becomes performance impact to your app when data is large.
 
 What if we use **Buffer** ?
 
