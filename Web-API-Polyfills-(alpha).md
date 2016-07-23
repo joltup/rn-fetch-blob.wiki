@@ -1,4 +1,4 @@
-> This document contains under development functionalities which does not available in any release at this moment.
+> This document contains under development functionalities which does not available in any formal release at this moment.
 
 These APIs are still experiment, we're trying to make file access related Web API polyfills so that browser libraries which uses Blob, File, FormData ..etc. can still work in React Native. 
 
