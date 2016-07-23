@@ -62,8 +62,8 @@ Blob(Binary Large Object) usually contains a reference to a set of binary data w
 
 The content of Blob object will always stored in file system ( in DocumentDir/RNFetchBlob-blob/). You should manage these files **manually**. RNFetchBlob automatically decide how to store the Blob object by checking `options.type` and type of `data`. In the following steps :
 
-1. If type of data is a **Blob**, the Blob will create a new file which copies data from given Blob object as its content.
-2. Else if the data is a **String** which starts with prefix `RNFetchBlob-file://`, the Blob will create a new file which copies data from given file path as its content. However if it does not have the prefix, RNFetchBlob will check if `options.type` is a string contains `application/octet` of `;BASE64`. If it does, create a file by decode the string using BASE64 decoder. If it does not, write the string to file use utf8 encoding.
+1. If type of data is a **Blob**, it will create a new file which copies data from given Blob object as its content.
+2. Else if the data is a **String** which starts with prefix `RNFetchBlob-file://`, it will create a new file which copies data from given file path as its content. However if it does not have the prefix, RNFetchBlob will check if `options.type` is a string contains `application/octet` of `;BASE64`. If it does, create a file by decode the string using BASE64 decoder. If it does not, write the string to file use utf8 encoding.
 3. Else if the data is an **ArrayBuffer**, it will be created using the bytes in array buffer (simply applying RNFetchBlob.fs.writeFile(path, data, 'ascii')).
 4. Else create Blob by store the data as utf8 string text file.
 
