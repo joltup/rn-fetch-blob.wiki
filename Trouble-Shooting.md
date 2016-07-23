@@ -1,3 +1,12 @@
+### App crash on start (Android)
+
+This might because rnpm added multiple `new RNFetchBlobPacket()` to your `MainApplication.java`, the error message may looks like 
+
+```
+java.lang.RuntimeException: Unable to start activity ComponentInfo ...
+```
+Try to remove duplicated `new RNFetchBlobPacket()` in `MainApplication.java`
+
 ### RNFetchBlob.fetch is not a function
 
 [source #58](https://github.com/wkh237/react-native-fetch-blob/issues/58)
