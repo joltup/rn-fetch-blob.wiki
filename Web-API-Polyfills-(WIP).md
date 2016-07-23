@@ -9,7 +9,7 @@ These APIs are still experiment, we're trying to make file access related Web AP
 
 ## XMLHttpRequest
 
-Though React Native already have XMLHttpRequest polypill, but we still can not use it with browser libraries that sending File, and Blob data. The reason is that Blob class in React Native is not completed yet. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. It contains some non-standard methods, and also some limitations which will be in the following chapter.
+Though React Native already have XMLHttpRequest polyfill, but we still can not use it with browser libraries that sending File, and Blob data. The reason is that Blob class in React Native is not completed yet. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. It contains some non-standard methods, and also some limitations which will be in the following chapter.
 
 ### Properties
 
