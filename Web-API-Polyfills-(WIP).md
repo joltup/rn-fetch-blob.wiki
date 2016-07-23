@@ -20,7 +20,7 @@ The state of XMLHttpRequest
 | name | value | |
 | --- | --- | --- |
 |UNSENT| 0| Initial state, The object has been constructed. |
-|OPENED | 1 | State after successfully invoke `open()`, you can setRequestHeader(), and send() in during state. |
+|OPENED | 1 | State after successfully invoke `open()`, you can setRequestHeader(), and send() during state. |
 |HEADERS_RECEIVED| 2 | All redirects (if any) have been followed and all HTTP headers of the final response have been received. |
 |LOADING| 3 | The request is receiving response body. Started to triggering `onprogress` events. |
 |DONE| 4 | Response data completely received. |
