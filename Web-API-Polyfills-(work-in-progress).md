@@ -140,6 +140,10 @@ TODO
 #### handler:(Blob) => void
 Register a event handler that will be invoked when blob constructor finished the creation process, if the object already created, the handler will be invoked instantly.
 
+#### close()
+
+Remove the blob content release the resource on storage.
+
 ## File
 
 TODO
