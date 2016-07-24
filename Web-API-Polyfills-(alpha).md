@@ -4,8 +4,8 @@ These APIs are still experiment, we're trying to make file access related Web AP
 
 - XMLHttpRequest
 - Blob
-- File
-- FormData
+- File (NOT IMPLEMENTED)
+- FormData (NOT IMPLEMENTED)
 
 ## XMLHttpRequest
 
@@ -39,8 +39,34 @@ The response data, its type is decided by `Content-Type` in response header. Thi
 
 Constructor, does not accept any argument.
 
+### open(method, url, async, user, password)
 
+#### method: string
+#### url: string
+#### async:?true (NOT IMPLEMENTED)
+#### user:string (NOT IMPLEMENTED)
+#### password:string (NOT IMPLEMENTED)
 
+This method simply sets the request destination of XMLHttpRequest and change `readystate` to `OPENED` when finished.
+
+### setRequestHeader(name, value)
+
+#### name: string
+#### value: string
+
+Set request header, this method can only be called after `readstate` is `OPENED`, otherwise it will throw an `InvalidStateError`.
+
+### overrideMimeType(mime)
+
+#### mime: string
+
+TODO
+
+### send(body)
+
+#### body: string | Blob | Array
+
+Send request with the given body, this method can only be called when `readstate` is `OPENED`, otherwise it will throw an `InvalidStateError`.
 
 ## Blob
 
@@ -64,7 +90,7 @@ The content of Blob object will always stored in file system ( in DocumentDir/RN
 
 1. If type of data is a **Blob**, it will create a new file which copies data from given Blob object as its content.
 2. Else if the data is a **String** which starts with prefix `RNFetchBlob-file://`, it will create a new file which copies data from given file path as its content. However if it does not have the prefix, RNFetchBlob will check if `options.type` is a string contains `application/octet` of `;BASE64`. If it does, create a file by decode the string using BASE64 decoder. If it does not, write the string to file use utf8 encoding.
-3. Else if the data is an **ArrayBuffer**, it will be created using the bytes in array buffer (simply applying RNFetchBlob.fs.writeFile(path, data, 'ascii')).
+3. Else if the data is an **ArrayBuffer**, it will be created using the bytes in array buffer (simply applying RNFetchBlob.fs.writeFile(path, data, 'ascii')). (NOT IMPLEMENTED)
 4. Else create Blob by store the data as utf8 string text file.
 
 Basically you can create a RNFetchBlob flavor Blob object in these way
@@ -105,10 +131,23 @@ new Blob(['--806254942825131805744870237569977¥r¥n',
 
 ### Methods
 
-#### Slice() TODO
+#### Slice(start, end, contentType) (NOT IMPLEMENTED)
+
+TODO
+
+#### onCreated(handler)
+
+#### handler:(Blob) => void
+Register a event handler that will be invoked when blob constructor finished the creation process, if the object already created, the handler will be invoked instantly.
 
 ## File
 
+TODO
+
 ## FormData
 
+TODO
+
 ## EventTarget
+
+TODO
