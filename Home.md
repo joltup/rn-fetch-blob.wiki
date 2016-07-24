@@ -1,7 +1,7 @@
 This page is for developers who interested in modifying and improving this module.
 
 # Feature branch [v0.8.0](https://github.com/wkh237/react-native-fetch-blob/tree/0.8.0)
-# Bug fix branch [v0.7.5](https://github.com/wkh237/react-native-fetch-blob/tree/0.7.5)
+# Bug fix branch [v0.7.6](https://github.com/wkh237/react-native-fetch-blob/tree/0.7.6)
 
 ## prerequisites
 - node.js > 5.1.0
@@ -72,5 +72,7 @@ After the test app installed, open the `.xcodeproj` file inside `RNFetchBlobTest
 Delete existed `RNFetchBlob.xcodeproj` in `RNFetchBlobTest -> Libraries` since this one is the one in `RNFetchBlobTest/node_modules/react-native-fetch-blob/ios/` we're going to change its reference to `src/ios/RNFetchBlob.xcodeproj`.
 
 Right click on `Libraries` select `add new files to "RNFetchBlobTest.xcodeproj" ..` and select `src/ios/RNFetchBlob.xcodeproj`. Now every changes you made to `RNFetchBlob` project will directly maps to the one in src folder.
+
+Also, you have to add `CameraRoll` to the RNFetchBlobTest project otherwise the test case will crash the app.
 
 **Always keep in mind, once you changed native code you have to recompile it otherwise it uses the same native executables.**
