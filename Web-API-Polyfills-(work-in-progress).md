@@ -70,7 +70,7 @@ Send request with the given body, this method can only be called when `readstate
 
 ## Blob
 
-Blob(Binary Large Object) usually contains a reference to a set of binary data which stored in file system, and it is used very often in HTML5 when dealing with file. Blob object can be created by directly pass an Array, ArrayBuffer, ArrayBufferView, or an array contains mix of any of such objects to its constructor. In RNFetchBlob, you can also create a Blob object from `string`, `BASE64 encoded string`, and `path of a file` by [specifying correspond content type](TODO) to the Blob object.
+Blob(Binary Large Object) usually contains a reference to a binary data which stored in file, and it is used very often in HTML5 when upload and download file. Blob object can be created by directly pass an Array, ArrayBuffer, ArrayBufferView, or an array contains mix of any of such objects to its constructor. In RNFetchBlob, you can also create a Blob object from `string`, `BASE64 encoded string`, and `path of a file` by [specifying correspond content type](TODO) to the Blob object.
 
 ### Properties
 
