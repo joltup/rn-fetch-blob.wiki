@@ -2,22 +2,26 @@
 
 A set of configurations that will be injected into a `fetch` method, with the following properties.
 
+#### timeout:number
+`0.8.0` 
+Set timeout of the request.  
+
 #### indicator:boolean
-  `0.5.6`
-  Set this property to `true` to display a network indicator on status bar, this feature is only supported on IOS.
+`0.5.6`
+Set this property to `true` to display a network indicator on status bar, this feature is only supported on IOS.
 
 #### trusty:boolean
-  `0.5.3`
-  Set this property to `true` will allow the request create connection with server have self-signed SSL certification. This is not recommended to use in production.
+`0.5.3`
+Set this property to `true` will allow the request create connection with server have self-signed SSL certification. This is not recommended to use in production.
 
 #### fileCache:boolean
-  Set this property to `true` will makes response data of the `fetch` stored in a temp file, by default the temp file will stored in App's own root folder with file name template `RNFetchBlob_tmp${timestamp}`.
+Set this property to `true` will makes response data of the `fetch` stored in a temp file, by default the temp file will stored in App's own root folder with file name template `RNFetchBlob_tmp${timestamp}`.
 #### appendExt:string
-  Set this property to change temp file extension that created by `fetch` response data.
+Set this property to change temp file extension that created by `fetch` response data.
 #### path:string
-  When this property has value, `fetch` API will try to store response data in the path ignoring `fileCache` and `appendExt` property.
+When this property has value, `fetch` API will try to store response data in the path ignoring `fileCache` and `appendExt` property.
 #### addAndroidDownloads:object (Android only)
-  This is an Android only property, it should be an object with the following properties :
+This is an Android only property, it should be an object with the following properties :
   - useDownloadManager : download file using Android download manager or not.
   - title : title of the file
   - description : File description of the file.
