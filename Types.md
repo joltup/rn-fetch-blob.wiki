@@ -59,6 +59,20 @@ RNFetchBlob.session('session-name').add(resp.path())
 // or
 resp.session('session-name')
 ```
+#### info():[RNFetchBlobResponseInfo]()
+
+`0.8.0`
+
+Response detail information object like status, headers.
+
+### RNFetchBlobResponseInfo 
+
+``0.8.0
+
+#### headers : any
+#### status : number
+#### respType : 'text' | 'blob' | '' | 'json'
+#### rnfbEncode : 'path' | 'base64' | 'ascii' | 'utf8'
 
 ### RNFetchBlobStat
 
