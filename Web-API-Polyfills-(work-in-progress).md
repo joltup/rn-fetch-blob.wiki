@@ -115,7 +115,7 @@ new Blob('foo', { type : 'text/plain' })
             .onCreated((blob2) => { ... })
     })
 
-// create a blob from mixed type array, e.g multipart form data
+// create a blob from mice-typed array, e.g multipart form data
 new Blob(['--806254942825131805744870237569977¥r¥n',
           'Content-Type: application/json; charset=utf-8¥r¥n¥r¥n',
           '{"name":"rn-firebase-upload/image.png","contentType":"image/png"}¥r¥n',
