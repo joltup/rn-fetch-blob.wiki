@@ -87,6 +87,11 @@ Blob(Binary Large Object) usually contains a reference to a binary data which st
 Similar to `Constructor` but the Blob instance will resolved by a promise
 
 ```js
+const Blob = RNFetchBlob.polyfill.Blob
+Blob.build(SOME_BASE64_ENCODED_DATA, { type: 'image/png;base64' })
+    .then((blob) => {
+        // do something with the Blob
+    })
 ```
 
 ### Constructor(data, options)
