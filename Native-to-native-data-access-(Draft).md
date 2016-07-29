@@ -23,7 +23,7 @@ const cache = RNFetchBlob.cache
 const fs = RNFetchBlob.fs
 
 // create a cache that reference to a file URI
-buffers('ref_of_file_1').content(RNFetchBlob.wrap(path_of_file_1))
+cache('ref_of_file_1').content(RNFetchBlob.wrap(path_of_file_1))
 
 // append content of the cache to file2, the whole process is done in native
 fs.appendFile(path_of_file_2, cache('ref_of_file_1'))
