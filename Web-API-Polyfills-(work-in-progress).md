@@ -4,8 +4,8 @@ These APIs are still experiment, we're trying to make file access related Web AP
 
 - XMLHttpRequest
 - Blob
-- File (NOT IMPLEMENTED)
-- FormData (NOT IMPLEMENTED)
+- File 
+- FileReader (NOT IMPLEMENTED)
 
 ## XMLHttpRequest
 
@@ -80,7 +80,14 @@ Blob(Binary Large Object) usually contains a reference to a binary data which st
 
 ### Events
 
-#### TODO
+#### Static Method
+
+### build(data, options):Promise
+
+Similar to `Constructor` but the Blob instance will resolved by a promise
+
+```js
+```
 
 ### Constructor(data, options)
 #### data: Array | string | Blob | ArrayBuffer 
@@ -145,10 +152,6 @@ Register a event handler that will be invoked when blob constructor finished the
 Remove the blob content release the resource on storage.
 
 ## File
-
-TODO
-
-## FormData
 
 TODO
 
