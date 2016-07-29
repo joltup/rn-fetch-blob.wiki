@@ -1,8 +1,8 @@
 > This document contains not implemented functions that will be available in the future.
 
-## Buffer
+## Cache
 
-A `Buffer` is a byte array that stores in the native context. They can be `write` or `append` to a file, or used as body of `fetch` request. This feature greatly improve performance in some use cases.
+A `Cache` is a byte array that stores in the native context. They can be `write`, `replace`,and `append` to a file, or used become body of `fetch` request. This feature greatly improve performance in some use cases.
 
 For example, if you're concatenating two files, you may doing this
 
@@ -16,17 +16,17 @@ fs.readFile(path_of_file_1)
 
 But in fact, the data of `file1` read into native context, then converted to a JS context value, finally they're passed to JS context, and they're converted to again before we write them into a file, this is inefficient and may becomes performance impact to your app when data is large.
 
-What if we use **Buffer** ?
+What if we use **Cache** ?
 
 ```js
-const buffers = RNFetchBlob.buffers
+const cache = RNFetchBlob.cache
 const fs = RNFetchBlob.fs
 
-// create a buffer that reference to a file URI
+// create a cache that reference to a file URI
 buffers('ref_of_file_1').content(RNFetchBlob.wrap(path_of_file_1))
 
-// append content of the buffer to file2, the whole process is done in native
-fs.appendFile(path_of_file_2, buffers('ref_of_file_1'))
+// append content of the cache to file2, the whole process is done in native
+fs.appendFile(path_of_file_2, cache('ref_of_file_1'))
   .then(() => { console.log('DONE') })
 ```
 
@@ -36,12 +36,12 @@ The data will be read and write completely inside native context, that's native-
 
 # API
 
-## RNFetchBlob.buffers(key:string):[RNFetchBlobBuffer]()
+## RNFetchBlob.cache(key:string):[RNFetchBlobBuffer]()
 
-Get a buffer entry by given `key`, if the entry not exists it will initialize the entry automatically.
+Get a cache entry by given `key`, if the entry not exists it will initialize the entry automatically.
 
 ### key:string
 
-Key of the buffer entry
+Key of the cache entry
 
 TODO
