@@ -159,7 +159,3 @@ Remove the blob content release the resource on storage.
 ## File
 
 TODO
-
-## EventTarget
-
-TODO
