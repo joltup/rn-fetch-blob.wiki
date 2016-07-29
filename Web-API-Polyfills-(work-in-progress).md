@@ -80,9 +80,13 @@ Blob(Binary Large Object) usually contains a reference to a binary data which st
 
 ### Events
 
-#### Static Method
+### Static Methods
 
-### build(data, options):Promise
+#### clearCache():Promise
+
+This static method remove any blob files in storage, it's useful when you're going to clean up the cache folder.
+
+#### build(data, options):Promise
 
 Similar to `Constructor` but the Blob instance will resolved by a promise
 
