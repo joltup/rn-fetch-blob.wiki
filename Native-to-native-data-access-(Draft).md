@@ -1,4 +1,4 @@
-> Functions in this document are NOT implemented, you can't use them in any release
+> Functions in this document are NOT yet implemented, you can't use them in any release
 
 ## Cache
 
