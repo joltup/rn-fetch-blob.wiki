@@ -7,6 +7,8 @@
 
 ### RNFetchBlobConfig
 
+---
+
 A set of configurations that will be injected into a `fetch` method, with the following properties.
 
 #### timeout:number
@@ -42,6 +44,7 @@ This is an Android only property, it should be an object with the following prop
   - mediaScannable : A `boolean` value, see [Officail Document](https://developer.android.com/reference/android/app/DownloadManager.html#addCompletedDownload(java.lang.String, java.lang.String, boolean, java.lang.String, java.lang.String, long, boolean))
   - notification : A `boolean` value decide whether show a notification when download complete.
 
+---
 
 ### RNFetchBlobResponse
 
@@ -74,6 +77,8 @@ This method returns an object contains response information like status code, he
 
 Response detail information object like status, headers.
 
+---
+
 ### RNFetchBlobResponseInfo 
 
 ``0.8.0
@@ -82,6 +87,8 @@ Response detail information object like status, headers.
 #### status : number
 #### respType : 'text' | 'blob' | '' | 'json'
 #### rnfbEncode : 'path' | 'base64' | 'ascii' | 'utf8'
+
+---
 
 ### RNFetchBlobStat
 
