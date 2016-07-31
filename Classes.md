@@ -81,7 +81,7 @@ Response detail information object like status, headers.
 
 ### RNFetchBlobResponseInfo 
 
-``0.8.0
+`0.8.0`
 
 #### headers : any
 #### status : number
