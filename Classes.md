@@ -5,9 +5,9 @@
 - [RNFetchBlobResponseInfo](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponseinfo)
 - [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat)
 
-### RNFetchBlobConfig
-
 ---
+
+### RNFetchBlobConfig
 
 A set of configurations that will be injected into a `fetch` method, with the following properties.
 
