@@ -1,4 +1,4 @@
-> This document contains not implemented functions that will be available in the future.
+> Functions in this document are NOT implemented, you can't use them in any release
 
 ## Cache
 
