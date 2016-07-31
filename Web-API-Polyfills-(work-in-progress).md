@@ -1,6 +1,4 @@
-> This document contains under development functionalities which does not available in any formal release at this moment. To install this version, use `npm install react-native-fetch-blob@alpha`
-
-These APIs are still experiment, we're trying to make file access related Web API polyfills so that browser libraries which uses Blob, File, FormData ..etc. can still work in React Native. 
+These APIs are still in experiment, we're trying to make file access related Web API polyfills so that browser libraries which uses Blob, File, FileReader ..etc. can still work in React Native. 
 
 - XMLHttpRequest
 - Blob
@@ -8,6 +6,8 @@ These APIs are still experiment, we're trying to make file access related Web AP
 - FileReader (NOT IMPLEMENTED)
 
 ## XMLHttpRequest
+
+`0.8.0`
 
 Though React Native already have XMLHttpRequest polyfill, but we still can not use it with browser libraries that sending File, and Blob data. The reason is that Blob class in React Native is not completed yet. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. It contains some non-standard methods, and also some limitations which will be described in the following chapter.
 
@@ -69,6 +69,8 @@ TODO
 Send request with the given body, this method can only be called when `readstate` is `OPENED`, otherwise it will throw an `InvalidStateError`.
 
 ## Blob
+
+`0.8.0`
 
 Blob(Binary Large Object) usually contains a reference to a binary data which stored in file, and it is used very often in HTML5 when upload and download file. Blob object can be created by directly pass an Array, ArrayBuffer, ArrayBufferView, or an array contains mix of any of such objects to its constructor. In RNFetchBlob, you can also create a Blob object from `string`, `BASE64 encoded string`, and `path of a file` by [specifying correspond content type](https://github.com/wkh237/react-native-fetch-blob/wiki/Web-API-Polyfills-(work-in-progress)#options---type--string-endings--not-supported-) to the Blob object.
 
@@ -162,4 +164,4 @@ Remove the blob content release the resource on storage.
 
 ## File
 
-TODO
+`0.8.0`
