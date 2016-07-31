@@ -1,3 +1,9 @@
+
+- [RNFetchBlobConfig]
+- [RNFetchBlobResponse]
+- [RNFetchBlobResponseInfo]
+- [RNFetchBlobStat]
+
 ### RNFetchBlobConfig
 
 A set of configurations that will be injected into a `fetch` method, with the following properties.
@@ -60,6 +66,8 @@ RNFetchBlob.session('session-name').add(resp.path())
 resp.session('session-name')
 ```
 #### info():[RNFetchBlobResponseInfo]()
+
+This method returns an object contains response information like status code, headers.
 
 `0.8.0`
 
