@@ -106,7 +106,7 @@ fs.createFile(NEW_FILE_PATH, base64.encode('foo'), 'base64')
 The path of the file to write.
 #### content:`string` | `Array<number>`
 Data that write to the `path`, should be an utf8/base64 encoded string, or an array contains numbers between 0-255.
-#### encoding:`utf8` | `base64` | `ascii`
+#### encoding:`utf8` | `base64` | `ascii` | `uri`
 Encoding of input data.
 
 `writeFile` API replaces content in the file, if you're going to append data to existing file, you should use `appendFile` or `writeStream`.
@@ -121,6 +121,9 @@ RNFetchBlob.fs.writeFile(PATH_TO_WRITE, [102,111,111], 'ascii')
               .then(()=>{ ... })
 // write base64 data to file
 RNFetchBlob.fs.writeFile(PATH_TO_WRITE, RNFetchBlob.base64.encode('foo'), 'base64')
+              .then(()=>{ ... })
+// write file using content of another file
+RNFetchBlob.fs.writeFile(PATH_TO_WRITE, PATH_TO_ANOTHER_FILE, 'uri')
               .then(()=>{ ... })
 
 // the file should have content
@@ -175,7 +178,7 @@ RNFetchBlob.fs.writeStream(PATH_TO_WRITE, 'base64')
 The path of the file to write.
 #### content:`string` | `Array<number>`
 Data that write to the `path`, should be an utf8/base64 encoded string, or an array contains numbers between 0-255.
-#### encoding:`utf8` | `base64` | `ascii`
+#### encoding:`utf8` | `base64` | `ascii` | `uri`
 Encoding of input data.
 
 `appendFile` is will append `content` after existing data, if you're going to overwrite file content, you should use `writeFile` or `writeStream`.
@@ -194,6 +197,10 @@ RNFetchBlob.fs.appendFile(PATH_TO_WRITE, RNFetchBlob.base64.encode('foo'), 'base
 
 // the file should have content
 // foofoofoo
+
+// write file using content of another file
+RNFetchBlob.fs.appendFile(PATH_TO_WRITE, PATH_TO_ANOTHER_FILE, 'uri')
+              .then(()=>{ ... })
 
 ```
 
