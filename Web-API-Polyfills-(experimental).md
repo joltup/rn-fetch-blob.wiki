@@ -74,6 +74,12 @@ Send request with the given body, this method can only be called when `readstate
 
 Blob(Binary Large Object) usually contains a reference to a binary data which stored in file, and it is used very often in HTML5 when upload and download file. Blob object can be created by directly pass an Array, ArrayBuffer, ArrayBufferView, or an array contains mix of any of such objects to its constructor. In RNFetchBlob, you can also create a Blob object from `string`, `BASE64 encoded string`, and `path of a file` by [specifying correspond content type](https://github.com/wkh237/react-native-fetch-blob/wiki/Web-API-Polyfills-(work-in-progress)#options---type--string-endings--not-supported-) to the Blob object.
 
+### Static Properties
+
+#### binaryContentTypes:Array<string>
+
+An array contains MIME type string, when response `Content-Type` contains substring in this array, the data will be automatically converted to Blob(). 
+
 ### Properties
 
 #### size:number
@@ -84,7 +90,9 @@ Blob(Binary Large Object) usually contains a reference to a binary data which st
 
 ### Static Methods
 
-#### clearCache():Promise
+#### clearCache():Promise (NON-STANDARD)
+#### addBinaryContentType(val:string) (NON-STANDARD)
+#### removeBinaryContentType(val:string) (NON-STANDARD)
 
 This static method remove any blob files in storage, it's useful when you're going to clean up the cache folder.
 
