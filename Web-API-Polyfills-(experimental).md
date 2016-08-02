@@ -11,6 +11,28 @@ These APIs are still in experiment, we're trying to make file access related Web
 
 Though React Native already have XMLHttpRequest polyfill, but we still can not use it with browser libraries that sending File, and Blob data. The reason is that Blob class in React Native is not completed yet. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. It contains some non-standard methods, and also some limitations which will be described in the following chapter.
 
+### Static Properties
+
+`0.8.2`
+
+#### binaryContentTypes:Array<string>
+
+An array contains MIME type string, when response `Content-Type` contains substring in this array, the data will be automatically converted to Blob(). 
+
+## Static Methods
+
+#### addBinaryContentType(val:string) (NON-STANDARD)
+
+`0.8.2`
+
+Add a binaryContentType to XMLHttpRequest.binaryContentTypes.
+
+#### removeBinaryContentType(val:string) (NON-STANDARD)
+
+`0.8.2`
+
+Remove a binaryContentType from XMLHttpRequest.binaryContentTypes.
+
 ### Properties
 
 #### readState:number (readonly)
@@ -74,12 +96,6 @@ Send request with the given body, this method can only be called when `readstate
 
 Blob(Binary Large Object) usually contains a reference to a binary data which stored in file, and it is used very often in HTML5 when upload and download file. Blob object can be created by directly pass an Array, ArrayBuffer, ArrayBufferView, or an array contains mix of any of such objects to its constructor. In RNFetchBlob, you can also create a Blob object from `string`, `BASE64 encoded string`, and `path of a file` by [specifying correspond content type](https://github.com/wkh237/react-native-fetch-blob/wiki/Web-API-Polyfills-(work-in-progress)#options---type--string-endings--not-supported-) to the Blob object.
 
-### Static Properties
-
-#### binaryContentTypes:Array<string>
-
-An array contains MIME type string, when response `Content-Type` contains substring in this array, the data will be automatically converted to Blob(). 
-
 ### Properties
 
 #### size:number
@@ -91,8 +107,6 @@ An array contains MIME type string, when response `Content-Type` contains substr
 ### Static Methods
 
 #### clearCache():Promise (NON-STANDARD)
-#### addBinaryContentType(val:string) (NON-STANDARD)
-#### removeBinaryContentType(val:string) (NON-STANDARD)
 
 This static method remove any blob files in storage, it's useful when you're going to clean up the cache folder.
 
