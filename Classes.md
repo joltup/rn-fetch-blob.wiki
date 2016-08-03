@@ -15,7 +15,7 @@ A set of configurations that will be injected into a `fetch` method, with the fo
 
 `0.8.0` 
 
-Set timeout of the request.  
+Set timeout of the request (in milliseconds).  
 
 #### indicator:boolean
 
