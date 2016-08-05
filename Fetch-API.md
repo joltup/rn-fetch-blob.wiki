@@ -150,7 +150,7 @@ RNFetchBlob.base64.decode(data)
 
 `0.8.2`
 
-If you have existing APIs that uses [whatwg-fetch](https://fetch.spec.whatwg.org) you can uses our fetch replacement so that you don't have to change the existing code. The differences between Official `fetch` and ours is that official `fetch` uses whatwg-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation wraps RNFetchBlob module.
+If you have existing APIs that uses [whatwg-fetch](https://fetch.spec.whatwg.org), you don't have to change existing code, just use `fetch replacement`. The differences between Official `fetch` and `fetch replacement` is that, official `fetch` uses whatwg-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation simply wraps RNFetchBlob module.
 
 ```js
 import RNFetchBlob from 'react-native-fetch-blob'
