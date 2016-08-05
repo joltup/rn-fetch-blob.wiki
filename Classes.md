@@ -4,6 +4,7 @@
 - [RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)
 - [RNFetchBlobResponseInfo](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponseinfo)
 - [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat)
+- [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
 
 ---
 
@@ -83,14 +84,29 @@ Response detail information object like status, headers.
 
 `0.8.0`
 
+### Properties
+
 #### headers : any
+
+An dictionary contains headers.
+
 #### status : number
-#### respType : 'text' | 'blob' | '' | 'json'
-#### rnfbEncode : 'path' | 'base64' | 'ascii' | 'utf8'
+
+Status code of the response.
+
+#### respType : 'text' | 'blob' | '' | 'son'
+
+XMLHttpRequest response type.
+
+#### rnfbEncode : 'path' | 'base64'
+
+RNFetchBlob.fetch response type, in RNFetchBlob.fetch response, there will always 2 kinds of response data, `path` and `base64`.
 
 ---
 
 ### RNFetchBlobStat
+
+`0.5.0`
 
 Statistic data of a file, see the following sample object. This object usually comes from [stat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#statpathstringpromise) and [lstat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#lstatpathstringpromise) API
 
@@ -108,3 +124,15 @@ Statistic data of a file, see the following sample object. This object usually c
     lastModified : 141323298
 }
 ```
+
+### StatefulPromise
+
+A class inherits `Promise`, it has extra method like `progress`, `uploadProgress`, and `cancel` which can help managing an asynchronous task's state.
+
+### Methods
+
+#### cancel()
+
+#### progress((received, total) => void)
+
+#### uploadProgress((sent, total) => void)
