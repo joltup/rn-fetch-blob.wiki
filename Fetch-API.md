@@ -141,3 +141,50 @@ A helper class simply uses [base-64](https://github.com/mathiasbynens/base64) fo
 RNFetchBlob.base64.encode(data)
 RNFetchBlob.base64.decode(data)
 ```
+
+## Work In Progress
+
+> Document of work in progress functionalities, these functions will be launched in next release
+
+### RNFB as Fetch
+
+`0.8.2`
+
+If you have existing APIs that uses [whatwg-fetch](https://fetch.spec.whatwg.org) you can uses our fetch replacement so that you don't have to change the existing code. The differences between Official `fetch` and ours is that official `fetch` uses whatwg-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation wraps RNFetchBlob module.
+
+```js
+import RNFetchBlob from 'react-native-fetch-blob'
+
+const Fetch = RNFetchBlob.polyfill.Fetch
+// replace built-in fetch
+window.fetch = new Fetch({
+    // enable this option so that the fetch function automatically convert response data
+    auto : true,
+    // Whenever a response data received, the module will match the Content-Type with strings in this array.
+    // If it contains any one of substring in this array, the response body will be considered as binary data.
+    // By default, it only converts response data with content type contains string `application/octet`.
+    binaryContentTypes : [
+        'image/',
+        'video/',
+        'audio/',
+        'foo/',
+    ]
+})
+
+// use as usual
+
+fetch('http://www.example.com/the/resource', {
+    method : 'GET',
+    headers : { /* whatever it goes */ },
+})
+.then((res) => {
+    if(res.ok)
+        return res.text()
+    else
+        throw 'fetch failed, status code: '+ res.status
+})
+.catch((err) => {
+   // ...
+})
+
+```
