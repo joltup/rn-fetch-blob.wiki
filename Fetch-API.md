@@ -158,11 +158,14 @@ import RNFetchBlob from 'react-native-fetch-blob'
 const Fetch = RNFetchBlob.polyfill.Fetch
 // replace built-in fetch
 window.fetch = new Fetch({
-    // enable this option so that the fetch function automatically convert response data
+    // enable this option so that the response data conversion handled automatically
     auto : true,
-    // Whenever a response data received, the module will match the Content-Type with strings in this array.
-    // If it contains any one of substring in this array, the response body will be considered as binary data.
-    // By default, it only converts response data with content type contains string `application/octet`.
+    // when receiving response data, the module will match its Content-Type header
+    // with strings in this array. If it contains any one of string in this array, 
+    // the response body will be considered as binary data and the data will stored
+    // in file system instead of in memory.
+    // By default, it only store response data to file system when Content-Type 
+    // contains string `application/octet`.
     binaryContentTypes : [
         'image/',
         'video/',
@@ -171,7 +174,7 @@ window.fetch = new Fetch({
     ]
 })
 
-// use as usual
+// use fetch as usual
 
 fetch('http://www.example.com/the/resource', {
     method : 'GET',
