@@ -123,7 +123,7 @@ Blob.build(SOME_BASE64_ENCODED_DATA, { type: 'image/png;base64' })
 ```
 
 ### Constructor(data, options)
-#### data: Array | string | Blob | ArrayBuffer 
+#### data: string | FormData | Blob | Array
 #### options : ?{ type : string, endings : (**NOT SUPPORTED**) }
 
 The content of Blob object will always stored in file system ( in DocumentDir/RNFetchBlob-blob/). You should manage these files **manually**. RNFetchBlob automatically decide how to store the Blob object by checking `options.type` and type of `data`. In the following steps :
