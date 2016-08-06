@@ -177,21 +177,13 @@ window.fetch = new Fetch({
         'foo/',
     ]
 })
+```
 
-// use fetch as usual
+When using the replacement, the `fetch` calls will returns a [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise), it's an object extends `Promise`, which allows you attach upload/download progress listener to it, and also it's cancellable.
 
-fetch('http://www.example.com/the/resource', {
-    method : 'GET',
-    headers : { /* whatever it goes */ },
-})
-.then((res) => {
-    if(res.ok)
-        return res.text()
-    else
-        throw 'fetch failed, status code: '+ res.status
-})
-.catch((err) => {
-   // ...
+```js
+
+fetch('http://www.example.com/test', {
 })
 
 ```
