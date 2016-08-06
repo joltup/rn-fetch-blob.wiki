@@ -187,6 +187,9 @@ usage : BASE64 encoded string body
 
 ```js
 fetch('http://www.example.com/', {
+    method : 'POST',
+    'Content-Type' : 'foo/bar;BASE64'
+    body : base64EncodedString
 })
 ```
 
@@ -247,4 +250,17 @@ fetch('http://www.example.com/test', {
     body : 
 })
 
+```
+
+### Response Data Storing Strategy
+
+By default, fetch replacement determines whether to store response data in file system by checking `Content-Type`  in response header, the basic rule is, when `Content-Type` contains substring `application/octet` the response data will be stored in file system. You can add more patterns by using `binaryContentTypes` property in `config`. This is useful when the response data is big, because saving response data into file system does not cause memory and performance impact to your app, however, you have to remove the file when it's no longer needed (use fs API).
+
+```js
+window.fetch = new RNFetchBlob.polyfill.Fetch({
+  auto : true,
+  // now, response with Content-Type contains `image/`, `video/`, and `video/`
+  // will downloaded into file system directly.
+  binaryContentTypes : ['image/', 'video/', 'audio/']
+}).build()
 ```
