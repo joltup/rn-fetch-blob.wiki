@@ -1,6 +1,7 @@
 ## TOC
-* [Fetch Replacement](#user-content-fetch-replacement)
+
 * [RNFetchBlob.fetch](#user-content-diagram)
+* [Fetch Replacement](#user-content-fetch-replacement)
 
 ### Diagram
 
