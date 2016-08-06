@@ -1,3 +1,7 @@
+## TOC
+* [Fetch Replacement](#user-content-fetch-replacement)
+* [RNFetchBlob.fetch](#user-content-diagram)
+
 ### Diagram
 
 <img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/RNFB-HTTP-flow.png" style="width:100%"/>
@@ -146,9 +150,9 @@ RNFetchBlob.base64.decode(data)
 
 > Document of work in progress functionalities, these functions will be launched in next release
 
-### RNFB as Fetch
+### Fetch Replacement
 
-`0.8.2`
+`0.9.0`
 
 If you have existing APIs that uses [whatwg-fetch](https://fetch.spec.whatwg.org), you don't have to change existing code, just use `fetch replacement`. The differences between Official `fetch` and `fetch replacement` is that, official `fetch` uses whatwg-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation simply wraps RNFetchBlob module.
 
