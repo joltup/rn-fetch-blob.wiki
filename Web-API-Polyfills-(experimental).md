@@ -9,7 +9,7 @@ These APIs are still in experiment, we're trying to make file access related Web
 
 `0.8.0`
 
-> Replacing window.XMLHttpRequest will break the functionality of official `fetch` polyfill since it's base on XMLHttpRequest polyfill. However, [fetch replacement]() and [RNFetchBlob.fetch]() are still working and has more features, consider use them as an alternative of `fetch` when using XMLHttpRequest polyfill. 
+> Replacing window.XMLHttpRequest will break the functionality of official `fetch` polyfill since it's base on XMLHttpRequest polyfill. However, [fetch replacement](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#user-content-fetch-replacement) and [RNFetchBlob.fetch](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#user-content-diagram) are still working and has more features, consider use them as an alternative of `fetch` when using XMLHttpRequest polyfill. 
 
 
 Though React Native already have XMLHttpRequest polyfill, but we still can not use it with browser libraries that sending File, and Blob data. The reason is that Blob class in React Native is not completed yet. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. It contains some non-standard methods, and also some limitations which will be described in the following chapter.
