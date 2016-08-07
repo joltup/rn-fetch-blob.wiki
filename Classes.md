@@ -41,6 +41,7 @@ This is an Android only property, it should be an object with the following prop
   - useDownloadManager : download file using Android download manager or not.
   - title : title of the file
   - description : File description of the file.
+  - path : The destination which the file will be downloaded, it SHOULD be a location on external storage (DCIMDir).
   - mime : MIME type of the file. By default is `text/plain`
   - mediaScannable : A `boolean` value, see [Officail Document](https://developer.android.com/reference/android/app/DownloadManager.html#addCompletedDownload(java.lang.String, java.lang.String, boolean, java.lang.String, java.lang.String, long, boolean))
   - notification : A `boolean` value decide whether show a notification when download complete.
@@ -124,6 +125,7 @@ Statistic data of a file, see the following sample object. This object usually c
     lastModified : 141323298
 }
 ```
+---
 
 ### StatefulPromise
 
