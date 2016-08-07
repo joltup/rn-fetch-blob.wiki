@@ -131,8 +131,20 @@ A class inherits `Promise`, it has extra method like `progress`, `uploadProgress
 
 ### Methods
 
-#### cancel()
+#### cancel():Promise
+
+`0.8.0`
+
+Cancel the request when invoke this method.
 
 #### progress((received, total) => void)
 
+`0.5.0`
+
+Add an event listener which triggers when data receiving from server.
+
 #### uploadProgress((sent, total) => void)
+
+`0.8.0`
+
+Add an event listener which triggers when data chunks sent to server.
