@@ -1,7 +1,7 @@
 This document contains examples and API specifications of our network module and newly introduced `fetch replacement`, basically they're providing the same functionalities, however the fetch replacement provides a much more familiar development experience.
 
 * [RNFetchBlob Fetch](#user-content-rnfetchblob-fetch-diagram)
-* [Fetch Replacement](#user-content-fetch-replacement)
+* [Fetch Replacement (NOT RELEASE YET)](#user-content-fetch-replacement)
 
 ### RNFetchBlob Fetch Diagram
 
