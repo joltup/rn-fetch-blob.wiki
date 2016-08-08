@@ -1,9 +1,9 @@
-## Index
+This document contains examples and API specifications of our network module and newly introduced `fetch replacement`, basically they're providing the same functionalities, however the fetch replacement provides a much more familiar development experience.
 
-* [RNFetchBlob Fetch](#user-content-diagram)
+* [RNFetchBlob Fetch](#user-content-rnfetchblob-fetch-diagram)
 * [Fetch Replacement](#user-content-fetch-replacement)
 
-### Diagram
+### RNFetchBlob Fetch Diagram
 
 <img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/RNFB-HTTP-flow.png" style="width:100%"/>
 
