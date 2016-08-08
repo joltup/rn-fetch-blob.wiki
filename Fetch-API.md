@@ -1,6 +1,6 @@
-## TOC
+## Index
 
-* [RNFetchBlob.fetch](#user-content-diagram)
+* [RNFetchBlob Fetch](#user-content-diagram)
 * [Fetch Replacement](#user-content-fetch-replacement)
 
 ### Diagram
@@ -155,7 +155,7 @@ RNFetchBlob.base64.decode(data)
 
 `0.9.0`
 
-If you have existing APIs that uses [whatwg-fetch](https://fetch.spec.whatwg.org), you don't have to change existing code, just use `fetch replacement`. The difference between Official `fetch` and `fetch replacement` is that, official `fetch` uses whatwg-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation simply wraps [RNFetchBlob.fetch](#user-content-diagram).
+If you have existing APIs that uses [whatwg-fetch](https://fetch.spec.whatwg.org), now you don't have to change existing code after `0.9.0`, just use `fetch replacement`. The difference between Official `fetch` and `fetch replacement` is that, official `fetch` uses whatwg-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation simply wraps [RNFetchBlob.fetch](#user-content-diagram).
 
 ```js
 import RNFetchBlob from 'react-native-fetch-blob'
@@ -240,16 +240,26 @@ File.build('image.png', base64ImageStr, { type: 'image/png;BASE64' })
     ...
 ```
 
-### Progress Listeners and Cancelation 
+### Progress Listeners and Cancellation 
 
-When using the replacement, the `fetch` calls will returns a [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise), it's an object extends `Promise`, which allows you attach upload/download progress listener to it, and also it's cancellable.
+When using fetch replacement, the `fetch` calls will returns a [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise), it's an object extends `Promise`, which allows you attach upload/download progress listener to it, and also it allows you cancel the task.
 
 ```js
 
-fetch('http://www.example.com/test', {
+let promise = fetch('http://www.example.com/test', {
     method : 'POST',
-    body : 
+    body
 })
+
+// attach listeners
+promise.progress((loaded, total )= > { console.log(`${Math.floor(loaded/total)}% downloaded`) })
+promise.uploadProgress((loaded, total )= > { console.log(`${Math.floor(loaded/total)}% uploaded`) })
+
+// completion handler
+promise.then(() => { console.log('OK') })
+
+// cancel the task
+promise.cancel()
 
 ```
 
