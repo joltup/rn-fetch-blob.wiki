@@ -147,7 +147,7 @@ RNFetchBlob.base64.encode(data)
 RNFetchBlob.base64.decode(data)
 ```
 
-## Work In Progress
+## BETA
 
 > Document of work in progress functionalities, which only available in `beta` releases. To install beta package, use `npm install --save react-native-fetch-blob@beta`
 
