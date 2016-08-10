@@ -194,7 +194,7 @@ fetch('http://www.example.com/', {
 })
 ```
 
-usage : Blob body
+usage : Blob body ([how to create a Blob](https://github.com/wkh237/react-native-fetch-blob/wiki/Web-API-Polyfills-(experimental)#builddata-optionspromise))
 
 ```js
 window.Blob = RNFetchBlob.polyfill.Blob
