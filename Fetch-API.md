@@ -182,7 +182,7 @@ window.fetch = new Fetch({
 
 ### Available Request Body Types
 
-Basically, fetch replacement accepts `RNFetchBlob.polyfill.Blob`, `String`(plain string or BASE64 encoded), and `FormData` as its request body. When the body is a BASE64 string, be sure `Content-Type` contains string `;BASE64`, or `application/octet`, otherwise it won't be converted to binary format.
+Basically, fetch replacement accepts `RNFetchBlob.polyfill.Blob`, `RNFetchBlob.polyfill.File`, `String`(plain string or BASE64 encoded), and `FormData` as its request body. When the body is a BASE64 string, be sure `Content-Type` contains string `;BASE64`, or `application/octet`, otherwise it won't be converted to binary format.
 
 usage : BASE64 encoded string body
 
