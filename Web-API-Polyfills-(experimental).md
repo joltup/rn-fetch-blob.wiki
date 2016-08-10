@@ -1,9 +1,8 @@
 These APIs are still in experiment, we're trying to make file access related Web API polyfills so that browser libraries which uses Blob, File, FileReader ..etc. can still work in React Native. 
 
-- XMLHttpRequest
-- Blob
-- File 
-- FileReader (NOT IMPLEMENTED)
+- [XMLHttpRequest](#user-content-xmlhttprequest)
+- [Blob](#user-content-blob)
+- [File](#user-content-file)
 
 ## XMLHttpRequest
 
