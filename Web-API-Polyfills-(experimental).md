@@ -136,7 +136,7 @@ The content of Blob object will always stored in file system ( in DocumentDir/RN
 3. Else if the data is an **ArrayBuffer**, it will be created using the bytes in array buffer (simply applying RNFetchBlob.fs.writeFile(path, data, 'ascii')). (NOT IMPLEMENTED)
 4. Else create Blob by store the data as utf8 string text file.
 
-Basically you can create a RNFetchBlob flavor Blob object in these way
+Basically you can create a RNFetchBlob flavor Blob object in these way (use Blob.build)
 
 ```js
 import RNFetchBlob from 'react-native-fetch-blob'
@@ -144,22 +144,20 @@ import RNFetchBlob from 'react-native-fetch-blob'
 const Blob = RNFetchBlob.polyfill.Blob
 
 // create a blob from BASE64 encoded string, the ';base64' in `type` is crucial
-new Blob(BASE64_ENCODED_STRING, { type : 'image/png;base64' })
-    .onCreated((blob) => { ... })
+Blob.build(BASE64_ENCODED_STRING, { type : 'image/png;base64' })
+    .then((blob) => { ... })
 
 // create a blob which has content of a file
-new Blob(RNFetchBlob.wrap(PATH_TO_A_FILE), { type : 'text/plain' })
-    .onCreated((blob) => { ... })
+Blob.build(RNFetchBlob.wrap(PATH_TO_A_FILE), { type : 'text/plain' })
+    .then((blob) => { ... })
 
 // create a blob from another blob
-new Blob('foo', { type : 'text/plain' })
-    .onCreated((blob) => {
-        new Blob(blob, { type : 'text/plain' })
-            .onCreated((blob2) => { ... })
-    })
+Blob.build('foo', { type : 'text/plain' })
+    .then( (first_blob) => Blob.build(first_blob, { type : 'text/plain' }) )
+    .then( (second_blob) => { ... } )
 
 // create a blob from mice-typed array, e.g multipart form data
-new Blob(['--806254942825131805744870237569977¥r¥n',
+Blob.build(['--806254942825131805744870237569977¥r¥n',
           'Content-Type: application/json; charset=utf-8¥r¥n¥r¥n',
           '{"name":"rn-firebase-upload/image.png","contentType":"image/png"}¥r¥n',
           '--806254942825131805744870237569977¥r¥n',
@@ -167,6 +165,7 @@ new Blob(['--806254942825131805744870237569977¥r¥n',
           blob, 
           '--806254942825131805744870237569977--'
         ])
+    .then((blob) => { ... })
 
 ```
 
