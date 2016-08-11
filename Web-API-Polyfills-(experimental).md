@@ -19,7 +19,7 @@ Though React Native already have XMLHttpRequest polyfill, but it's not a complet
 
 `0.8.2`
 
-#### binaryContentTypes:Array<string>
+#### binaryContentTypes:Array<string> (NON-STANDARD)
 
 An array contains MIME type string, when response `Content-Type` contains substring in this array, the data will be automatically converted to Blob(). 
 
