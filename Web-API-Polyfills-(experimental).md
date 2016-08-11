@@ -3,6 +3,9 @@ These APIs are still in experiment, we're trying to make file access related Web
 - [XMLHttpRequest](#user-content-xmlhttprequest)
 - [Blob](#user-content-blob)
 - [File](#user-content-file)
+- [EventTarget](#user-content-eventtarget)
+- [ProgressEvent](#user-content-progressevent)
+- [XMLHttpRequestEventTarget](#user-content-xmlhttprequesteventtarget)
 
 ## XMLHttpRequest
 
@@ -10,8 +13,7 @@ These APIs are still in experiment, we're trying to make file access related Web
 
 > Replacing window.XMLHttpRequest will break the functionality of official `fetch` polyfill since it's base on XMLHttpRequest polyfill. However, [fetch replacement](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#user-content-fetch-replacement) and [RNFetchBlob.fetch](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#user-content-diagram) are still working and has more features, consider use them as an alternative of `fetch` when using XMLHttpRequest polyfill. 
 
-
-Though React Native already have XMLHttpRequest polyfill, but we still can not use it with browser libraries that sending File, and Blob data. The reason is that Blob class in React Native is not completed yet. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. It contains some non-standard methods, and also some limitations which will be described in the following chapter.
+Though React Native already have XMLHttpRequest polyfill, but it's not a complete implementation, for example, it's not extended `EvetnTarget`, and it does not support Blob. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. Also it's built for compatible with browser libraries.
 
 ### Static Properties
 
@@ -186,6 +188,24 @@ Register a event handler that will be invoked when blob constructor finished the
 Remove the blob content release the resource on storage.
 
 ## File
+
+`0.8.0`
+
+TODO
+
+## EventTarget
+
+`0.8.0`
+
+TODO
+
+## XMLHttpRequestEventTarget
+
+`0.8.0`
+
+TODO
+
+## ProgressEvent
 
 `0.8.0`
 
