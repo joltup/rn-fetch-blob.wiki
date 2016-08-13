@@ -1,7 +1,7 @@
 This document contains examples and API specifications of our network module and newly introduced `fetch replacement`, basically they're providing the same functionalities, however the fetch replacement provides a much more familiar development experience.
 
 * [RNFetchBlob Fetch](#user-content-rnfetchblob-fetch-diagram)
-* [Fetch Replacement (BETA)](#user-content-fetch-replacement)
+* [Fetch Replacement](#user-content-fetch-replacement)
 
 ### RNFetchBlob Fetch Diagram
 
@@ -146,10 +146,6 @@ A helper class simply uses [base-64](https://github.com/mathiasbynens/base64) fo
 RNFetchBlob.base64.encode(data)
 RNFetchBlob.base64.decode(data)
 ```
-
-## BETA
-
-> Document of work in progress functionalities, which only available in `beta` releases. To install beta package, use `npm install --save react-native-fetch-blob@beta`
 
 ### Fetch Replacement
 
