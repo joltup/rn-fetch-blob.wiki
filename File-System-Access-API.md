@@ -244,7 +244,7 @@ RNFetchBlob.fs.readStream(PATH_TO_READ, 'utf8')
         let data = ''
         stream.open()
         stream.onData((chunk) => {
-            chunk += data
+            data += chunk
         })
         stream.onEnd(() => {
             console.log(data)
