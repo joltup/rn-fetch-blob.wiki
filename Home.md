@@ -1,7 +1,7 @@
 This page is for developers who interested in modifying and improving this module.
 
-# Feature branch [v0.9.0](https://github.com/wkh237/react-native-fetch-blob/tree/0.9.0)
-# Bug fix branch [v0.8.3](https://github.com/wkh237/react-native-fetch-blob/tree/0.8.3)
+# Feature branch [v0.10.0](https://github.com/wkh237/react-native-fetch-blob/tree/0.10.0)
+# Bug fix branch [v0.9.2](https://github.com/wkh237/react-native-fetch-blob/tree/0.9.2)
 
 ## prerequisites
 - node.js > 5.1.0
