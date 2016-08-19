@@ -172,20 +172,55 @@ Blob.build(['--806254942825131805744870237569977¥r¥n',
 
 > Keep in mind that in RNFetchBlob the creation process is asynchronous, blob data becomes available after `onCreated` event triggered. This is not a part of `Blob` object standard, however this helps you create Blob object easier.
 
-### Methods
+## Instance Methods
 
-#### Slice(start, end, contentType) (NOT IMPLEMENTED)
+### Slice(start, end, contentType):Blob 
 
-TODO
+`0.9.2`
 
-#### onCreated(handler)
+This is a synchronous method which immediately returns a `Blob` object after invoked just like what it is in W3C spec. However, there's a caveat, due to limitation of React Native architecture, there the method is doing **asynchronously** under the hood, therefore if you're going to access the content of its returned object, you should still register an event handler via `Blob.onCreated()` insure the object is initialized.
+
+```js
+blob.slice(0, 262144).onCreated((slicedBlob) => {
+    // get path of sliced blob object
+    let path = blob.getRNFetchBlobRef()
+    // read content of sliced blob
+    fs.readFile(path, 'utf8').then((data) => {
+        // there we go !
+    })
+})
+```
+
+However, you can use it as it's sync when dealing with Web API polyfills, because poyfills will take care of the asychrnous problem under the hood.
+
+```js
+
+let xhr = new XMLHttpRequest()
+// use blob.slice as if it's synchronous
+xhr.send(blob.slice(0, 262144, 'octet-binary'))
+
+```
+
+#### start:number
+
+An index into the Blob indicating the first byte to include in the new Blob. If you specify a negative value, it's treated as an offset from the end of the string toward the beginning. For example, -10 would be the 10th from last byte in the Blob. The default value is 0. If you specify a value for start that is larger than the size of the source Blob, the returned Blob has size 0 and contains no data.
+
+#### end:number
+
+An index into the Blob indicating the first byte that will *not* be included in the new Blob (i.e. the byte exactly at this index is not included). If you specify a negative value, it's treated as an offset from the end of the string toward the beginning. For example, -10 would be the 10th from last byte in the Blob. The default value is size.
+
+#### contentType:?number (Optional)
+
+The content type to assign to the new Blob; this will be the value of its type property. The default value is an empty string.
+
+### onCreated(handler):void
 
 #### handler:(Blob) => void
-Register a event handler that will be invoked when blob constructor finished the creation process, if the object already created, the handler will be invoked instantly.
+Register an event handler that will be invoked when blob constructor finished the creation process, if the object already created, the handler will be invoked instantly.
 
-#### close()
+### close()
 
-Remove the blob content release the resource on storage.
+Remove the blob content release the resource from storage.
 
 ## File
 
