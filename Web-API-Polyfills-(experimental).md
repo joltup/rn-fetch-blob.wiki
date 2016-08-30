@@ -220,13 +220,15 @@ Register an event handler that will be invoked when blob constructor finished th
 
 ### close()
 
-Remove the blob content release the resource from storage.
+Remove the blob content release the resource from storage. Beware that If the blob is created from an existing file path, the original file will **BE REMOVED** when blob.close() since the blob simply uses the same file as it's content (for performance concern).
 
 ## File
 
 `0.8.0`
 
-TODO
+Description on [MDN](https://developer.mozilla.org/en-US/docs/Web/API/File)
+
+>A File object is a specific kind of a Blob, and can be used in any context that a Blob can. In particular, FileReader, URL.createObjectURL(), createImageBitmap(), and XMLHttpRequest.send() accept both Blobs and Files.
 
 ## EventTarget
 
