@@ -232,6 +232,12 @@ Description on [MDN](https://developer.mozilla.org/en-US/docs/Web/API/File)
 
 >A File object is a specific kind of a Blob, and can be used in any context that a Blob can. In particular, FileReader, URL.createObjectURL(), createImageBitmap(), and XMLHttpRequest.send() accept both Blobs and Files.
 
+### Static Method
+
+### File.build(filename, data, contentType):File
+
+A method overrides `Blob.build` but it take on extra argument `filename`, which will be set as the instance's `filename` property.
+
 ## EventTarget
 
 `0.8.0`
