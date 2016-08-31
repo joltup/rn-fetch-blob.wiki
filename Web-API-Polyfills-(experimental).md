@@ -37,6 +37,12 @@ Add a binaryContentType to XMLHttpRequest.binaryContentTypes.
 
 Remove a binaryContentType from XMLHttpRequest.binaryContentTypes.
 
+#### setLog(level:number)
+
+`0.9.4`
+
+Enable logs from polyfill, `level` should be a number, when level is `-1` disable logs.
+
 ### Properties
 
 #### readState:number (readonly)
@@ -125,6 +131,12 @@ Blob.build(SOME_BASE64_ENCODED_DATA, { type: 'image/png;base64' })
         // do something with the Blob
     })
 ```
+
+#### setLog(level:number)
+
+`0.9.4`
+
+Enable logs from Blob polyfill, `level` should be a number, when level is `-1` disable logs.
 
 ### Constructor(data, options)
 #### data: string | FormData | Blob | Array
