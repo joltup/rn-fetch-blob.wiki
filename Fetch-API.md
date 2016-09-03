@@ -18,7 +18,7 @@ Config API was introduced in `v0.5.0` which provides some options for the `fetch
 
 see [RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobconfig)
 
-### fetch(method, url, headers, body):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
+### fetch(method, url, headers, body):[StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
 
 `legacy`
 
