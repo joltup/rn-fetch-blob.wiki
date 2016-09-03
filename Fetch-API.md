@@ -10,6 +10,8 @@ This document contains examples and API specifications of our network module and
 <img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/RNFB-HTTP-flow.png" style="width:100%"/>
 
 
+## Class RNFetchBlob
+
 ### config(options:[RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobconfig):fetch
 
 `0.5.0`
