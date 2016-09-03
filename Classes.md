@@ -6,7 +6,6 @@
 - [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat)
 - [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
 
----
 
 ### RNFetchBlobConfig
 
@@ -52,8 +51,6 @@ This is an Android only property, it should be an object with the following prop
 
 When `fetch` success, it resolve a `FetchBlobResponse` object as first argument. `FetchBlobResponse` object has the following methods (these method are synchronous, so you might take quite a performance impact if the file is big)
 
-#### info():object
-  returns an dictionary contains properties such as `status`, `headers`, `respType` (referenced by XMLHttpRequest), `rnfbEncode`.
 #### base64():string
   returns base64 string of response data (done in native context)
 #### json():object
