@@ -1,5 +1,7 @@
 This document contains examples and API specifications of our network module and newly introduced `fetch replacement`, basically they're providing the same functionalities, however the fetch replacement provides a much more familiar development experience.
 
+> After `0.9.4` fetch API will not use `Chunked` encoding by default. You have to **explicitly enable it** by setting header `Transfer-Encoding` to `Chunked`.
+
 * [RNFetchBlob Fetch](#user-content-rnfetchblob-fetch-diagram)
 * [Fetch Replacement](#user-content-fetch-replacement)
 
