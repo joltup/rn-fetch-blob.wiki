@@ -275,3 +275,17 @@ window.fetch = new RNFetchBlob.polyfill.Fetch({
   binaryContentTypes : ['image/', 'video/', 'audio/']
 }).build()
 ```
+
+### Access RNFB style response object
+
+Instead of standard response object, you can also access [RNFB style response object](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse) when using fetch reaplcement
+
+```js
+
+fetch('http://example.com')
+    .then((res) => {
+        // the RNFB-style response object
+        res.rawResp()
+    })
+
+```
