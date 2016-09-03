@@ -1,7 +1,7 @@
 ## Index
 
 - [RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobconfig)
-- [RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)
+- [RNFetchBlobResponse](#user-content-rnfetchblobresponse)
 - [RNFetchBlobResponseInfo](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponseinfo)
 - [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat)
 - [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
