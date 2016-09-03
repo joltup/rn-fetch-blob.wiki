@@ -77,7 +77,7 @@ RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
     })
 ```
 
-### fetch(...).uploadProgress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
+### fetch(...).uploadProgress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
 Just like `progress` but the listener invoked when data write to HTTP request stream. `uploadProgress` is not supported on Android before version `0.7.0`.
 
@@ -102,7 +102,7 @@ RNFetchBlob.fetch('GET', 'http://largefile.com/file/1')
     })
 ```
 
-### fetch(...).cancel(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
+### fetch(...).cancel(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
 `0.7.0`
 
