@@ -10,13 +10,13 @@ This document contains examples and API specifications of our network module and
 <img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/RNFB-HTTP-flow.png" style="width:100%"/>
 
 
-### config(options:[RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobconfig)):fetch
+### config(options:[RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobconfig):fetch
 
 `0.5.0`
 
 Config API was introduced in `v0.5.0` which provides some options for the `fetch` task.
 
-see [RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobconfig)
+see [RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobconfig)
 
 ### fetch(method, url, headers, body):[StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
 
