@@ -60,7 +60,7 @@ RNFetchBlob.fetch('POST', 'http://myupload.com/upload', {
     ])
 ```
 
-### fetch(...).progress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobresponse)>
+### fetch(...).progress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
 `0.6.1`
 
