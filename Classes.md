@@ -1,6 +1,6 @@
 ## Index
 
-- [RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/#user-content-rnfetchblobconfig)
+- [RNFetchBlobConfig](#user-content-rnfetchblobconfig)
 - [RNFetchBlobResponse](#user-content-rnfetchblobresponse)
 - [RNFetchBlobResponseInfo](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponseinfo)
 - [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat)
