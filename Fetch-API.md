@@ -285,7 +285,7 @@ Instead of standard response object, you can also access [RNFB style response ob
 fetch('http://example.com')
     .then((res) => {
         // the RNFB-style response object
-        res.rawResp()
+        let rnfbResp = res.rawResp()
     })
 
 ```
