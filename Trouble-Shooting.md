@@ -6,6 +6,7 @@
 - [Could not compile on IOS](#user-content-could-not-compile-on-ios)
 - [Undefined is not an object (evaluating 'RNFetchBlob.DocumentDir')](#user-content-undefined-is-not-an-object-evaluating-rnfetchblobdocumentdir)
 - [How to access files from assets](#user-content-how-to-access-files-from-assets)
+- [fs.readStream is freezing JS thread](#user-content-)
 
 
 ### version 0.7.0+ does not work with react-native 0.27 (Android)
@@ -104,3 +105,8 @@ RNFetchBlob
 ```
 
 Generally you can access the file as usual once you wrap the file name by [fs.asset](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#assetfilenamestringstring), but keep in mind, assets files are `readonly`, so you are not be able to remove, or change them.
+
+
+### fs.readStream is freezing JS thread
+
+By default, `readStream` uses a very small buffer (4kb), when the file is large, the `onData` events will likely becomes heavy overhead to JS thread, the solution is increase the `bufferSize` to reduce the amount of event, but keep in mind if the buffer size is too large (greater than heap limit), it will crash the app. For more discussion see [#118](https://github.com/wkh237/react-native-fetch-blob/issues/118). 
