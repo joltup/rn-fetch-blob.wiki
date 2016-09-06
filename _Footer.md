@@ -1,1 +1,1 @@
-[Back to Top](#user-content)
+[Back to Top](#)
