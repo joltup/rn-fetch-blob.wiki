@@ -6,7 +6,7 @@
 - [Could not compile on IOS](#user-content-could-not-compile-on-ios)
 - [Undefined is not an object (evaluating 'RNFetchBlob.DocumentDir')](#user-content-undefined-is-not-an-object-evaluating-rnfetchblobdocumentdir)
 - [How to access files from assets](#user-content-how-to-access-files-from-assets)
-- [fs.readStream is freezing JS thread](#user-content-)
+- [fs.readStream is freezing JS thread](#user-content-fsreadstream-is-freezing-js-thread)
 
 
 ### version 0.7.0+ does not work with react-native 0.27 (Android)
