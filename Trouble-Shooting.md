@@ -1,3 +1,13 @@
+- [version 0.7.0+ does not work with react-native 0.27 (Android)](#user-content-version-070-does-not-work-with-react-native-027-android)
+- [App crash on start (Android)](#user-content-app-crash-on-start-android)
+- [RNFetchBlob.fetch is not a function](#user-content-rnfetchblobfetch-is-not-a-function)
+- [Unknown type name 'namespace' (IOS)](#user-content-unknown-type-name-namespace-ios)
+- [Could not send any HTTP request except localhost (IOS)](#user-content-could-not-send-any-http-request-except-localhost-ios)
+- [Could not compile on IOS](#user-content-could-not-compile-on-ios)
+- [Undefined is not an object (evaluating 'RNFetchBlob.DocumentDir')](#user-content-undefined-is-not-an-object-evaluating-rnfetchblobdocumentdir)
+- [How to access files from assets](#user-content-how-to-access-files-from-assets)
+
+
 ### version 0.7.0+ does not work with react-native 0.27 (Android)
 
 On 0.7.5, we have fixed Android OkHttp dependency issue on pre 0.28 projects excepted 0.27, 0.29.0, and 0.29.1. For 0.29.0 and 0.29.1 it's because `rnpm link` is broken in these versions, you may need to manually link Android package. It is recommended to upgrade you project if possible
