@@ -53,7 +53,7 @@ dependencies {
 
 > If you still having problem on installing this package, please check the [trouble shooting page](https://github.com/wkh237/react-native-fetch-blob/wiki/Trouble-Shooting) or [file an issue](https://github.com/wkh237/react-native-fetch-blob/issues/new)
 
-## IOS
+## Link IOS Package
 
 Open Xcode expand your project in navigator and right click `Libraries`, select `Add files to ..`
 
