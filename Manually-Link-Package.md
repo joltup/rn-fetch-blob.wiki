@@ -33,7 +33,19 @@ protected List<ReactPackage> getPackages() {
 ...
 ```
 
+For projects < 0.28
+
+React Native has changed OkHttp version in 0.27, if your project is older than 0.28 you have to explicitly specify OkHttp version in `node_modules/react-native-fetch-blob/android/build.gradle`
+
+```diff
+dependencies {
+    compile 'com.facebook.react:react-native:+'
++    compile 'com.squareup.okhttp3:okhttp:3.4.1'                                                                                           
+-    //{RNFetchBlob_PRE_0.28_DEPDENDENCY}                                                                         
+}
+
+```
+
 > If you still having problem on installing this package, please check the [trouble shooting page](https://github.com/wkh237/react-native-fetch-blob/wiki/Trouble-Shooting) or [file an issue](https://github.com/wkh237/react-native-fetch-blob/issues/new)
 
 ## IOS
-
