@@ -57,15 +57,20 @@ dependencies {
 
 Open Xcode expand your project in navigator and right click `Libraries`, select `Add files to ..`
 
+![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-1.png)
 
 Select `node_modules/react-native-fetch-blob/ios/RNFetchBlob.xcodeproj`
 
+![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-2.png)
 
 Click your project in navigator, select your project in **TARGET**, then click `General`
 
+![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-3.png)
 
 Click `+ sign` under **Linked Frameworks and Libraries**
 
+![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-4.png)
 
 Select and add `libRNFetchBlob.a`
 
+![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-5.png)
