@@ -1,4 +1,4 @@
-## Android
+### Android
 
 Open `android/app/build.gradle`, add this line
 
