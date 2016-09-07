@@ -54,3 +54,18 @@ dependencies {
 > If you still having problem on installing this package, please check the [trouble shooting page](https://github.com/wkh237/react-native-fetch-blob/wiki/Trouble-Shooting) or [file an issue](https://github.com/wkh237/react-native-fetch-blob/issues/new)
 
 ## IOS
+
+Open Xcode expand your project in navigator and right click `Libraries`, select `Add files to ..`
+
+
+Select `node_modules/react-native-fetch-blob/ios/RNFetchBlob.xcodeproj`
+
+
+Click your project in navigator, select your project in **TARGET**, then click `General`
+
+
+Click `+ sign` under **Linked Frameworks and Libraries**
+
+
+Select and add `libRNFetchBlob.a`
+
