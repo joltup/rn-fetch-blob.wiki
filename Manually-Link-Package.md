@@ -1,4 +1,9 @@
-### Android
+## Index
+
+- [Link Android Package](#user-content-link-android-package)
+- [Link IOS Package](#user-content-link-ios-package)
+
+### Link Android Package
 
 Open `android/app/build.gradle`, add this line
 
