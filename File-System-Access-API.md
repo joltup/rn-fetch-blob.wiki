@@ -58,7 +58,7 @@ Files come from `CameraRoll` has a different kind of URI, which should looks lik
 
 ---
 
-#### dirs
+## dirs
 
 This constant is a hash map contains common used folders:
 - DocumentDir
@@ -79,13 +79,13 @@ console.log(dirs.DownloadDir)
 ```
 > If you're going to make downloaded file visible in Android `Downloads` app, please see [Show Downloaded File and Notification in Android Downloads App](#user-content-show-downloaded-file-and-notifiction-in-android-downloads-app).
 
-#### createFile(path, data, encoding):Promise
+### createFile(path, data, encoding):Promise
 
-#### path:`string`
+### path:`string`
 The path which this new file will be created.
-#### data:`string` | `Array<number>`
+### data:`string` | `Array<number>`
 Content of the new file, when `encoding` is `ascii`, this argument shoud be an array contains number 0~255.
-#### encoding:`utf8` | `base64` | `ascii` 
+### encoding:`utf8` | `base64` | `ascii` 
 Encoding of content.
 
 the following expressions are equivalent.
@@ -98,15 +98,15 @@ fs.createFile(NEW_FILE_PATH, [102, 111, 111], 'ascii')
 fs.createFile(NEW_FILE_PATH, base64.encode('foo'), 'base64')
 ```
 
-#### writeFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
+## writeFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
 
 `0.6.0`
 
-#### path:`string`
+### path:`string`
 The path of the file to write.
-#### content:`string` | `Array<number>`
+### content:`string` | `Array<number>`
 Data that write to the `path`, should be an utf8/base64 encoded string, or an array contains numbers between 0-255.
-#### encoding:`utf8` | `base64` | `ascii` | `uri`
+### encoding:`utf8` | `base64` | `ascii` | `uri`
 Encoding of input data.
 
 `writeFile` API replaces content in the file, if you're going to append data to existing file, you should use `appendFile` or `writeStream`.
@@ -131,15 +131,15 @@ RNFetchBlob.fs.writeFile(PATH_TO_WRITE, PATH_TO_ANOTHER_FILE, 'uri')
 
 ```
 
-#### writeStream(path:string, encoding:string):Promise<WriteStream>
+## writeStream(path:string, encoding:string):Promise<WriteStream>
 
 `0.5.0`
 
-#### path:`string`
+### path:`string`
 The path to the file the stream is writing to.
-#### encoding:`utf8` | `base64` | `ascii`
+### encoding:`utf8` | `base64` | `ascii`
 Encoding of input data.
-#### append:`boolean`(optional, default to `false`)
+### append:`boolean`(optional, default to `false`)
 Will new data append after existing file or not.
 
 Calling `writeStream` method will returns a Promise, which resolves a `RNFetchBlobWriteSteam` instance when stream opened successfully.
@@ -170,15 +170,15 @@ RNFetchBlob.fs.writeStream(PATH_TO_WRITE, 'base64')
 ```
 
 
-#### appendFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
+## appendFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
 
 `0.6.0`
 
-#### path:`string`
+### path:`string`
 The path of the file to write.
-#### content:`string` | `Array<number>`
+### content:`string` | `Array<number>`
 Data that write to the `path`, should be an utf8/base64 encoded string, or an array contains numbers between 0-255.
-#### encoding:`utf8` | `base64` | `ascii` | `uri`
+### encoding:`utf8` | `base64` | `ascii` | `uri`
 Encoding of input data.
 
 `appendFile` is will append `content` after existing data, if you're going to overwrite file content, you should use `writeFile` or `writeStream`.
@@ -204,14 +204,13 @@ RNFetchBlob.fs.appendFile(PATH_TO_WRITE, PATH_TO_ANOTHER_FILE, 'uri')
 
 ```
 
-
-#### readFile(path, encoding):Promise<ReadStream>
+## readFile(path, encoding):Promise<data>
 
 `0.6.0`
 
-##### path:`string`
+### path:`string`
 Path of the file to file.
-##### encoding:`string`
+### encoding:`string`
 Decoder to decode the file data, should be one of `base64`, `ascii`, and `utf8`, it uses `utf8` by default.
 
 Read the file from the given path, if the file is large, you should consider use `readStream` instead.
@@ -225,16 +224,19 @@ RNFetchBlob.fs.readFile(PATH_TO_READ, 'base64')
 
 
 
-#### readStream(path, encoding, bufferSize):Promise<ReadStream>
+## readStream(path, encoding, bufferSize, interval):Promise<RNFBReadStream>
 
 `0.5.0`
 
-##### path:`string`
+### path:`string`
 The path to the file the stream is reading from.
-##### encoding:`string`
+### encoding:`string`
 Encoding of the data.
-##### bufferSize:`number`(optional)
+### bufferSize:`number`(optional)
 Buffer size of read stream, default to `4096` and `4095`(when encoding is `base64`)
+### interval:`number`(optional, default is 10, -1 to disable)
+`0.9.4`
+This argument is introduced in 0.9.4, which limits the event dispatch frequency when sending chunks to JS context. You should set appropriate value along with bufferSize when reading large file.
 
 `readStream` returns a promise which will resolve `RNFetchBlobReadStream`.
 
@@ -252,7 +254,7 @@ RNFetchBlob.fs.readStream(PATH_TO_READ, 'utf8')
     })
 ```
 
-#### mkdir(path:string):Promise
+## mkdir(path:string):Promise
 
 `0.5.0`
 
@@ -264,7 +266,7 @@ RNFetchBlob.fs.mkdir(PATH_TO_CREATE)
 .catch((err) => { ... })
 ```
 
-#### ls(path:string):Promise<Array<String>>
+## ls(path:string):Promise<Array<String>>
 
 `0.5.0`
 
@@ -278,7 +280,7 @@ RNFetchBlob.fs.ls(PATH_TO_LIST)
     })
 ```
 
-#### mv(from:string, to:string):Promise
+## mv(from:string, to:string):Promise
 
 `0.5.0`
 
@@ -290,7 +292,7 @@ RNFetchBlob.fs.mv(FROM_PATH, TO_PATH)
 .catch(() => { ... })
 ```
 
-#### cp(src:string, dest:string):Promise
+## cp(src:string, dest:string):Promise
 
 Copy a file.
 
@@ -300,7 +302,7 @@ RNFetchBlob.fs.mv(SRC_PATH, DEST_PATH)
 .catch(() => { ... })
 ```
 
-#### exists(path:string):Promise<boolean>
+## exists(path:string):Promise<boolean>
 
 `0.5.0`
 
@@ -314,7 +316,7 @@ RNFetchBlob.fs.exists(PATH_OF_FILE)
 .catch(() => { ... })
 ```
 
-#### isDir(path:string):Promise<boolean>
+## isDir(path:string):Promise<boolean>
 
 Check the file at `path` is a directory or not. Resolves with `false` when the path is not a directory, or it does not exists.
 
@@ -325,7 +327,7 @@ RNFetchBlob.fs.exists(PATH_OF_FILE)
 })
 ```
 
-#### unlink(path:string):Promise<boolean>
+## unlink(path:string):Promise<boolean>
 
 `0.5.0`
 
@@ -337,7 +339,7 @@ RNFetchBlob.fs.unlink(path)
 .catch((err) => { ... })
 ```
 
-#### lstat(path:string):Promise<[RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobstat)>
+## lstat(path:string):Promise<[RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobstat)>
 
 `0.5.0`
 
@@ -349,7 +351,7 @@ RNFetchBlob.fs.lstat(PATH_OF_A_FOLDER)
     .catch((err) => {})
 ```
 
-#### stat(path:string):Promise<[RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobstat)>
+## stat(path:string):Promise<[RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobstat)>
 
 `0.5.0`
 
@@ -361,13 +363,13 @@ RNFetchBlob.fs.stat(PATH_OF_THE_TARGET)
     .catch((err) => {})
 ```
 
-#### scanFile(path:string):Promise (Androi Only)
+## scanFile(path:string):Promise (Androi Only)
 
 `0.5.1`
 
 Connect `Media Scanner` and scan the file. see [Android Media Scanner, and Downloads App Support](https://github.com/wkh237/react-native-fetch-blob#user-content-android-media-scanner-and-download-manager-support) chapter for more information.
 
-#### asset(filename:string):string
+## asset(filename:string):string
 
 `0.6.2`
 
