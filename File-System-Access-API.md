@@ -297,7 +297,7 @@ RNFetchBlob.fs.mv(FROM_PATH, TO_PATH)
 Copy a file.
 
 ```js
-RNFetchBlob.fs.mv(SRC_PATH, DEST_PATH)
+RNFetchBlob.fs.cp(SRC_PATH, DEST_PATH)
 .then(() => { ... })
 .catch(() => { ... })
 ```
