@@ -1,4 +1,4 @@
-## Index
+# Index
 
 - [RNFetchBlobConfig](#user-content-rnfetchblobconfig)
 - [RNFetchBlobResponse](#user-content-rnfetchblobresponse)
@@ -7,35 +7,35 @@
 - [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
 
 
-### RNFetchBlobConfig
+## RNFetchBlobConfig
 
 A set of configurations that will be injected into a `fetch` method, with the following properties.
 
-#### timeout:number
+### timeout:number
 
 `0.8.0` 
 
 Set timeout of the request (in milliseconds).  
 
-#### indicator:boolean
+### indicator:boolean
 
 `0.5.6`
 
 Set this property to `true` to display a network indicator on status bar, this feature is only supported on IOS.
 
-#### trusty:boolean
+### trusty:boolean
 
 `0.5.3`
 
 Set this property to `true` will allow the request create connection with server have self-signed SSL certification. This is not recommended to use in production.
 
-#### fileCache:boolean
+### fileCache:boolean
 Set this property to `true` will makes response data of the `fetch` stored in a temp file, by default the temp file will stored in App's own root folder with file name template `RNFetchBlob_tmp${timestamp}`.
-#### appendExt:string
+### appendExt:string
 Set this property to change temp file extension that created by `fetch` response data.
-#### path:string
+### path:string
 When this property has value, `fetch` API will try to store response data in the path ignoring `fileCache` and `appendExt` property.
-#### addAndroidDownloads:object (Android only)
+### addAndroidDownloads:object (Android only)
 This is an Android only property, it should be an object with the following properties :
   - useDownloadManager : download file using Android download manager or not.
   - title : title of the file
@@ -45,32 +45,30 @@ This is an Android only property, it should be an object with the following prop
   - mediaScannable : A `boolean` value, see [Officail Document](https://developer.android.com/reference/android/app/DownloadManager.html#addCompletedDownload(java.lang.String, java.lang.String, boolean, java.lang.String, java.lang.String, long, boolean))
   - notification : A `boolean` value decide whether show a notification when download complete.
 
----
-
-### RNFetchBlobResponse
+## RNFetchBlobResponse
 
 When `fetch` success, it resolve a `FetchBlobResponse` object as first argument. `FetchBlobResponse` object has the following methods (these method are synchronous, so you might take quite a performance impact if the file is big)
 
-#### base64():string
+### base64():string
   returns base64 string of response data (done in native context)
-#### json():object
+### json():object
   returns json parsed object (done in js context)
-#### text():string
+### text():string
   returns decoded base64 string (done in js context)
-#### path():string
+### path():string
   returns file path if the response data is cached in file
-#### readFile(encoding:string):Promise
+### readFile(encoding:string):Promise
   return a promise that resolves response data when possible.
-#### readStream(encoding:string, bufferSize:number):Promise<RNFetchBlobSession>
+### readStream(encoding:string, bufferSize:number):Promise<RNFetchBlobSession>
   return a promise that resolves a `readStream` object when possible.
-#### session(name:string):RNFetchBlobSession
+### session(name:string):RNFetchBlobSession
   when the response data is cached in a file, this method adds the file into the session. The following usages are equivalent.
 ```js
 RNFetchBlob.session('session-name').add(resp.path())
 // or
 resp.session('session-name')
 ```
-#### info():[RNFetchBlobResponseInfo]()
+### info():[RNFetchBlobResponseInfo]()
 
 This method returns an object contains response information like status code, headers.
 
@@ -78,33 +76,30 @@ This method returns an object contains response information like status code, he
 
 Response detail information object like status, headers.
 
----
-
-### RNFetchBlobResponseInfo 
+## RNFetchBlobResponseInfo 
 
 `0.8.0`
 
 ### Properties
 
-#### headers : any
+### headers : any
 
 An dictionary contains headers.
 
-#### status : number
+### status : number
 
 Status code of the response.
 
-#### respType : 'text' | 'blob' | '' | 'son'
+### respType : 'text' | 'blob' | '' | 'son'
 
 XMLHttpRequest response type.
 
-#### rnfbEncode : 'path' | 'base64'
+### rnfbEncode : 'path' | 'base64' | 'utf8'
 
-RNFetchBlob.fetch response type, in RNFetchBlob.fetch response, there will always 2 kinds of response data, `path` and `base64`.
+RNFetchBlob.fetch response type, in RNFetchBlob.fetch response, when the response data is stored to file system, it should be `path` otherwise it depends on the response data, if the data can be encoded into UTF8 string it will be `utf8` otherwise `base64`.
 
----
 
-### RNFetchBlobStat
+## RNFetchBlobStat
 
 `0.5.0`
 
@@ -124,27 +119,26 @@ Statistic data of a file, see the following sample object. This object usually c
     lastModified : 141323298
 }
 ```
----
 
-### StatefulPromise
+## StatefulPromise
 
 A class inherits `Promise`, it has extra method like `progress`, `uploadProgress`, and `cancel` which can help managing an asynchronous task's state.
 
 ### Methods
 
-#### cancel():Promise
+### cancel():Promise
 
 `0.8.0`
 
 Cancel the request when invoke this method.
 
-#### progress((received, total) => void)
+### progress((received, total) => void)
 
 `0.5.0`
 
 Add an event listener which triggers when data receiving from server.
 
-#### uploadProgress((sent, total) => void)
+### uploadProgress((sent, total) => void)
 
 `0.8.0`
 
