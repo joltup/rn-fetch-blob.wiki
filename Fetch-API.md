@@ -125,32 +125,6 @@ task.cancel((err, taskId) => {
 
 ```
 
-
-#### `wrap(path:string):string`
-
-Simply prepend `RNFetchBlob-file://` to a path, this make the file path becomes recognizable to native `fetch` method.
-
-#### `session(name:string):RNFetchBlobSession`
-
-Session API helps managing cached files, the following code, will try to return an existing session object with the given `name`, if it does not exist, create one.
-
-```js
-RNFetchBlob.session('mysession')
-```
-see [Sessions API](https://github.com/wkh237/react-native-fetch-blob/wiki/Session-API) for more usages.
-
-#### `base64`
-
-
-`0.4.2`
-
-A helper class simply uses [base-64](https://github.com/mathiasbynens/base64) for decode and encode BASE64 data.
-
-```js
-RNFetchBlob.base64.encode(data)
-RNFetchBlob.base64.decode(data)
-```
-
 ### Fetch Replacement
 
 `0.9.0`
