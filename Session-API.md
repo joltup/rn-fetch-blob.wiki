@@ -1,6 +1,6 @@
-# `RNFetchblob.session`
+# RNFetchblob.session
 
-### Class RNFetchBlobSession
+## Class RNFetchBlobSession
 
 `0.5.0`
 
@@ -8,16 +8,16 @@ A `session` is an object that helps you manage files. It simply maintains a list
 
 > The session table is maintained in memory, which means you may lost the session records if the app is closed. If you need to persist session data, consider use [AsyncStorage](https://facebook.github.io/react-native/docs/asyncstorage.html) or [react-native-storage](https://github.com/sunnylqm/react-native-storage) to maintain your sessions.
 
-#### add(path:string):RNFetchBlobSession
+### add(path:string):RNFetchBlobSession
   Add a file path to this session.
-#### remove(path:string):RNFetchBlobSession
+### remove(path:string):RNFetchBlobSession
   Remove a session entry from this session without delete the file.
-#### list():Array<String>
+### list():Array<String>
   Returns an array contains file paths in this session.
-#### dispose():Promise
+### dispose():Promise
   Delete all files in the session.
 
-### Cache File Management
+## Cache File Management
 
 When using `fileCache` or `path` options along with `fetch` API, response data will automatically stored into file system. The files will **NOT** removed unless you `unlink` it. There're several ways to remove the files
 
