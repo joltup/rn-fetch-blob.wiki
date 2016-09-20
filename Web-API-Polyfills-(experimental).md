@@ -149,8 +149,6 @@ The content of Blob object will always stored in file system ( in DocumentDir/RN
 3. Else if the data is an **ArrayBuffer**, it will be created using the bytes in array buffer (simply applying RNFetchBlob.fs.writeFile(path, data, 'ascii')). (NOT IMPLEMENTED)
 4. Else create Blob by store the data as utf8 string text file.
 
-**NOTE**: Blob constructor only accpets normal file path, special URI such as content://, bundle-assets:// are not yet supported, to deal with extra URI, see [#110](https://github.com/wkh237/react-native-fetch-blob/issues/110#issuecomment-243277787) for workarounds.
-
 Basically you can create a RNFetchBlob flavor Blob object in these way (use Blob.build)
 
 ```js
