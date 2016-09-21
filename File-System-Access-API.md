@@ -224,7 +224,7 @@ RNFetchBlob.fs.readFile(PATH_TO_READ, 'base64')
 
 
 
-## readStream(path, encoding, bufferSize, interval):Promise<RNFBReadStream>
+## readStream(path, encoding, bufferSize, interval):Promise<[RNFBReadStream](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#user-content-rnfetchblobreadstream)>
 
 `0.5.0`
 
