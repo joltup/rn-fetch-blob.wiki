@@ -5,6 +5,7 @@
 - [RNFetchBlobResponseInfo](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponseinfo)
 - [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat)
 - [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
+- [RNFetchBlobReadStream](#user-content-rnfetchblobreadstream)
 
 
 ## RNFetchBlobConfig
@@ -143,3 +144,7 @@ Add an event listener which triggers when data receiving from server.
 `0.8.0`
 
 Add an event listener which triggers when data chunks sent to server.
+
+## RNFetchBlobReadStream
+
+A file stream instance created by [fs.readStream]()
