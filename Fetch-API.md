@@ -2,7 +2,7 @@ This document contains examples and API specifications of our network module and
 
 > After `0.9.4` fetch API will not use `Chunked` encoding by default. You have to **explicitly enable it** by setting header `Transfer-Encoding` to `Chunked`.
 
-* [Non-Standard headers](#user-content-nonstandard-headers)
+* [Non-Standard headers](#user-content-non-standard-headers)
 * [RNFetchBlob Fetch](#user-content-rnfetchblob-fetch-diagram)
 * [Fetch Replacement](#user-content-fetch-replacement)
 
