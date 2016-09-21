@@ -147,4 +147,21 @@ Add an event listener which triggers when data chunks sent to server.
 
 ## RNFetchBlobReadStream
 
+`0.5.0`
+
 A file stream instance created by [fs.readStream](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#user-content-readstreampath-encoding-buffersize-intervalpromisernfbreadstream)
+
+### Methods
+
+### open()
+
+A file stream will NOT open automatically, invoke this method to start read chunks from the file.
+
+### onData((chunk:string | Array<number>) => void)
+
+Register an event handler handles the chunks read from the stream, when using `ascii` encoding `chunk` will be an Array contains number 0-255, otherwise it's a string.
+
+### onEnd(() => void)
+
+Resiter an event handler which invoked when stream reaches end of file.
+
