@@ -147,4 +147,4 @@ Add an event listener which triggers when data chunks sent to server.
 
 ## RNFetchBlobReadStream
 
-A file stream instance created by [fs.readStream](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#readstreampath-encoding-buffersize-intervalrnfetchblobreadstream)
+A file stream instance created by [fs.readStream](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#user-content-readstreampath-encoding-buffersize-intervalpromisernfbreadstream)
