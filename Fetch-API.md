@@ -2,7 +2,7 @@ This document contains examples and API specifications of our network module and
 
 > After `0.9.4` fetch API will not use `Chunked` encoding by default. You have to **explicitly enable it** by setting header `Transfer-Encoding` to `Chunked`.
 
-* [Extra headers](#user-content-extra-headers)
+* [Non-Standard headers](#user-content-nonstandard-headers)
 * [RNFetchBlob Fetch](#user-content-rnfetchblob-fetch-diagram)
 * [Fetch Replacement](#user-content-fetch-replacement)
 
@@ -11,7 +11,7 @@ This document contains examples and API specifications of our network module and
 
 <img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/RNFB-HTTP-flow.png" style="width:100%"/>
 
-## Extra Headers
+## Non-Standard Headers
 
 ### RNFB-Response: 'base64' | 'utf8'
 
