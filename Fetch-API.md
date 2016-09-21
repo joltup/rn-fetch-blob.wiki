@@ -15,7 +15,7 @@ This document contains examples and API specifications of our network module and
 
 ### RNFB-Response: 'base64' | 'utf8'
 
-When you store the response data in memory, fetch API automatically decide whether encode the data into BASE64 string, generally when the data contains invalid UTF8 characters you'll get a `base64` string otherwise a `utf8` string, however there might be some inconsistent between IOS and Android, by setting this header, response data will always encoded using 'utf8' or 'base64'.
+When you store the response data in memory, fetch API automatically decide whether encode the data into BASE64 string, generally when the data contains invalid UTF8 characters you'll get a `base64` string, otherwise an `utf8` string, however there might be some inconsistency between IOS and Android, by setting this header, response data will always encoded using 'utf8' or 'base64'.
 
 More information [#122](https://github.com/wkh237/react-native-fetch-blob/issues/122)
 
