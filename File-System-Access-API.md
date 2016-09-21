@@ -9,7 +9,7 @@ File System API was introduced in `0.5.0`, including the following methods
 - [appendFile (0.6.0) ](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#appendfilepathstring-contentstring--array-encodingstringpromise)
 - [readFile (0.6.0)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#readfilepath-encodingpromise)
 - [readStream](#user-content-readstreampath-encoding-buffersize-intervalpromise)
-- [writeStream](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#writestreampathstring-encodingstring-appendbooleanpromise)
+- [writeStream](#user-content-writestreampathstring-encodingstringpromise)
 - [unlink](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#unlinkpathstringpromise)
 - [mkdir](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#mkdirpathstringpromise)
 - [ls](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#lspathstringpromise)
@@ -238,7 +238,7 @@ Buffer size of read stream, default to `4096` and `4095`(when encoding is `base6
 `0.9.4`
 This argument is introduced in 0.9.4, which limits the event dispatch frequency when sending chunks to JS context. You should set appropriate value along with bufferSize when reading large file.
 
-`readStream` returns a promise which will resolve `RNFetchBlobReadStream`.
+`readStream` returns a promise which will resolve [RNFetchBlobReadStream](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#user-content-rnfetchblobreadstream).
 
 ```js
 RNFetchBlob.fs.readStream(PATH_TO_READ, 'utf8')
