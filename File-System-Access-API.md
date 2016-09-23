@@ -69,6 +69,7 @@ This constant is a hash map contains common used folders:
 - PictureDir (Android Only)
 - MovieDir (Android Only)
 - RingtoneDir (Android Only)
+- SDCard (0.9.5+ Android Only)
 
 ```js
 const dirs = RNFetchBlob.fs.dirs
