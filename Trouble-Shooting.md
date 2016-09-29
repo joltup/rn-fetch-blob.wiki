@@ -1,5 +1,6 @@
 ## Index
 
+- [Firebase login and other API calls no response after replace the XMLHttpRequest](#user-content-)
 - [version 0.7.0+ does not work with react-native 0.27 (Android)](#user-content-version-070-does-not-work-with-react-native-027-android)
 - [App crash on start (Android)](#user-content-app-crash-on-start-android)
 - [RNFetchBlob.fetch is not a function](#user-content-rnfetchblobfetch-is-not-a-function)
@@ -112,3 +113,7 @@ Generally you can access the file as usual once you wrap the file name by [fs.as
 ### fs.readStream is freezing JS thread
 
 By default, `readStream` uses a very small buffer (4kb), when the file is large, the `onData` events will likely becomes heavy overhead to JS thread, the solution is increase the `bufferSize` to reduce the amount of event, but keep in mind if the buffer size is too large (greater than heap limit), it will crash the app. For more discussion see [#118](https://github.com/wkh237/react-native-fetch-blob/issues/118). 
+
+### Firebase login and other API calls no response after replace the XMLHttpRequest
+
+This is caused by incorrect implementation in XMLHttpRequest polyfill, we've fixed this issue in `0.9.6-beta.2`, it should be fixed after you upgrade the package.
