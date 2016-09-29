@@ -139,11 +139,21 @@ Cancel the request when invoke this method.
 
 Add an event listener which triggers when data receiving from server.
 
+### progress(config, (received, total) => void)
+
+`0.9.6`
+
+Add an event listener with custom configuration, [see usage](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#fetchprogressconfig-eventlistenerpromisernfetchblobresponse).
+
 ### uploadProgress((sent, total) => void)
 
 `0.8.0`
 
 Add an event listener which triggers when data chunks sent to server.
+
+### uploadProgress(config ,(sent, total) => void)
+
+Add an event listener with custom configuration, [see usage](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#fetchprogressconfig-eventlistenerpromisernfetchblobresponse).
 
 ## RNFetchBlobReadStream
 
@@ -164,4 +174,3 @@ Register an event handler handles the chunks read from the stream, when using `a
 ### onEnd(() => void)
 
 Resiter an event handler which invoked when stream reaches end of file.
-
