@@ -1,5 +1,3 @@
-# `RNFetchBlob.fs`
-
 File System API was introduced in `0.5.0`, including the following methods
 - [Differences between File Source (read it first)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#differences-between-file-source)
 - [asset (0.6.2)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#assetfilenamestringstring)
