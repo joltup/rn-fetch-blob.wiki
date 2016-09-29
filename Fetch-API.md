@@ -69,13 +69,13 @@ RNFetchBlob.fetch('POST', 'http://myupload.com/upload', {
     ])
 ```
 
-### fetch(...).progress(config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
+### fetch(...).progress(?config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
-`0.6.1`
+`0.9.6`
 
 Register on progress event handler for a fetch request.After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from previous version, you don't have to change your code, because the `config` is optional.
 
-#### config:{ count:?number, interval:?number } 
+#### config:{ count:?number, interval:?number } (Optional)
 
 `0.9.6`
 
@@ -101,11 +101,12 @@ RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
     })
 ```
 
-### fetch(...).uploadProgress(config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
+
+### fetch(...).uploadProgress(?config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
 After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from previous version, you don't have to change your code, because the `config` is optional.
 
-#### config:{ count:?number, interval:?number } 
+#### config:{ count:?number, interval:?number } (Optional)
 
 `0.9.6`
 
