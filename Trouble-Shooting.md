@@ -1,6 +1,5 @@
 ## Index
 
-- [Firebase login and other API calls no response after replace the XMLHttpRequest](#user-content-)
 - [version 0.7.0+ does not work with react-native 0.27 (Android)](#user-content-version-070-does-not-work-with-react-native-027-android)
 - [App crash on start (Android)](#user-content-app-crash-on-start-android)
 - [RNFetchBlob.fetch is not a function](#user-content-rnfetchblobfetch-is-not-a-function)
@@ -10,7 +9,7 @@
 - [Undefined is not an object (evaluating 'RNFetchBlob.DocumentDir')](#user-content-undefined-is-not-an-object-evaluating-rnfetchblobdocumentdir)
 - [How to access files from assets](#user-content-how-to-access-files-from-assets)
 - [fs.readStream is freezing JS thread](#user-content-fsreadstream-is-freezing-js-thread)
-
+- [Firebase login and other API calls no response after replace the XMLHttpRequest](#user-content-firebase-login-and-other-api-calls-no-response-after-replace-the-xmlhttprequest)
 
 ### version 0.7.0+ does not work with react-native 0.27 (Android)
 
