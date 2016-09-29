@@ -69,11 +69,21 @@ RNFetchBlob.fetch('POST', 'http://myupload.com/upload', {
     ])
 ```
 
-### fetch(...).progress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
+### fetch(...).progress(config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
 `0.6.1`
 
-Register on progress event handler for a fetch request.
+Register on progress event handler for a fetch request.After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from previous version, you don't have to change your code, because the `config` is optional.
+
+#### config:{ count:?number, interval:?number } 
+
+`0.9.6`
+
+This argument is optional, when not specifying any object, it uses default config `count=-1`, `interval=250`. 
+
+`count` is a number which limits the number of progress event, for example, if count = 1 the progress event will only fire 10 times and the progress should be around 0% 10% 20% ... 90%. However, when a server does not provide response content length this argument will not work.
+
+`interval` should be an **integer** which represents minimun interval between progress events (in ms), the default value is 250.
 
 ##### eventListener:`(sendOrReceivedBytes:number, totalBytes:number)`
 
@@ -84,15 +94,40 @@ RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
     .progress((received, total) => {
         console.log('progress ' + Math.floor(received/total*100) + '%')
     })
+// use custom config (0.9.6+)
+RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
+    .progress({ interval : 100 }, (received, total) => {
+        console.log('progress ' + Math.floor(received/total*100) + '%')
+    })
 ```
 
-### fetch(...).uploadProgress(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
+### fetch(...).uploadProgress(config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
+
+After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from previous version, you don't have to change your code, because the `config` is optional.
+
+#### config:{ count:?number, interval:?number } 
+
+`0.9.6`
+
+This argument is optional, when not specifying any object, it uses default config `count=-1`, `interval=250`. 
+
+`count` is a number which limits the number of progress event, for example, if count = 1 the progress event will only fire 10 times and the progress should be around 0% 10% 20% ... 90%. However, when a server does not provide response content length this argument will not work.
+
+`interval` should be an **integer** which represents minimun interval between progress events (in ms), the default value is 250.
+
+#### eventListener
 
 Just like `progress` but the listener invoked when data write to HTTP request stream. `uploadProgress` is not supported on Android before version `0.7.0`.
 
 ```js
+// use default configuration 
 RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
     .uploadProgress((received, total) => {
+        console.log('progress ' + Math.floor(received/total*100) + '%')
+    })
+// use custom configuration (0.9.6+)
+RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
+    .uploadProgress({ interval : 200 }, (received, total) => {
         console.log('progress ' + Math.floor(received/total*100) + '%')
     })
 ```
