@@ -1,9 +1,9 @@
 
-## `wrap(path:string):string`
+## RNFetchBlob.wrap(path:string):string
 
 Simply prepend `RNFetchBlob-file://` to a path, this make the file path becomes recognizable to native `fetch` method.
 
-## `session(name:string):RNFetchBlobSession`
+## RNFetchBlob.session(name:string):RNFetchBlobSession
 
 Session API helps managing cached files, the following function call, will try to return an existing session object with the given `name`, if it does not exist, create one.
 
@@ -12,7 +12,7 @@ RNFetchBlob.session('mysession')
 ```
 see [Sessions API](https://github.com/wkh237/react-native-fetch-blob/wiki/Session-API) for more usages.
 
-## `base64`
+## RNFetchBlob.base64
 
 
 `0.4.2`
