@@ -57,7 +57,9 @@ The state of XMLHttpRequest
 |LOADING| 3 | The request is receiving response body. Started to triggering `onprogress` events. |
 |DONE| 4 | Response data completely received. |
 
-#### responseType : '' | 'blob' | 'text' | 'json'
+#### responseType : '' | 'blob' | 'text' | 'son'
+
+Set this property will change the type of `response`.
 
 #### response: string | Object | Blob
 
