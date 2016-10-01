@@ -3,7 +3,7 @@ This page is for developers who interested in modifying and improving this modul
 # API documents [Click Here](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API)
 
 # Feature branch [v0.10.0](https://github.com/wkh237/react-native-fetch-blob/tree/0.10.0)
-# Bug fix branch [v0.9.6](https://github.com/wkh237/react-native-fetch-blob/tree/0.9.6)
+# Bug fix branch [v0.9.6](https://github.com/wkh237/react-native-fetch-blob/tree/0.9.7)
 
 ## prerequisites
 - node.js > 5.1.0
