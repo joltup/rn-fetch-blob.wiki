@@ -1,7 +1,7 @@
 # RNFetchBlob.ios
 
-- [openDocument](#user-content-ios-opendocument-path-string)
-- [previewDocument]()
+- [openDocument](#user-content-iosopendocumentpathstring)
+- [previewDocument](#user-content-iospreviewdocumentpathstring)
 
 ## ios.openDocument(path:string)
 
