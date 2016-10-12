@@ -14,7 +14,7 @@ Optional field, a scheme like `itms-books://` or so, throw error if the scheme i
 
 Show actions menu for interact with the file.
 
-![img](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/action-menu.png)
+<img src="https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/action-menu.png" width="300/>
 
 ### path:string 
 
