@@ -5,7 +5,7 @@
 
 ## ios.openDocument(path:string)
 
-Open a file in [UIDocumentInteractionController](https://developer.apple.com/reference/uikit/uidocumentinteractioncontroller), this is the default document viewer of iOS, supports several kinds of files. 
+Open a file in [UIDocumentInteractionController](https://developer.apple.com/reference/uikit/uidocumentinteractioncontroller), this is the default document viewer of iOS, supports several kinds of files. On Android, there's an similar method [android.actionViewIntent](https://github.com/wkh237/react-native-fetch-blob/wiki/Android-API#user-content-actionviewintent).
 
 ### path:string 
 
