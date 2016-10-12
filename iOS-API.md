@@ -17,7 +17,7 @@ RNFetchBlob.ios.previewDocument(path)
 
 Show actions menu for interact with the file.
 
-<img src="https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/action-menu.png" width="300/>
+<img src="https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/action-menu.png" width="300"/>
 
 ### path:string 
 
