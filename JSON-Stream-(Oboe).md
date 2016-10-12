@@ -1,4 +1,4 @@
-> This document contains unfinished functions, you can't use them in any release
+> This feature is now only available in `beta` release
 
 After `0.10.0`, our library supports `JSON stream`, it's a wrapper of [Oboe](http://oboejs.com) which created by @jimhigson. Generally you can create a JSON stream from a `file` or `HTTP(S)` address. 
 
