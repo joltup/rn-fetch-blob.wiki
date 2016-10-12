@@ -5,20 +5,24 @@
 
 ## ios.openDocument(path:string)
 
+`0.10.0`
+
 Open a file in [UIDocumentInteractionController](https://developer.apple.com/reference/uikit/uidocumentinteractioncontroller), this is the default document viewer of iOS, supports several kinds of files. On Android, there's an similar method [android.actionViewIntent](https://github.com/wkh237/react-native-fetch-blob/wiki/Android-API#user-content-actionviewintent).
 
 ### path:string 
 
 This is a required field, the path to the document. The path should **NOT** contains any scheme prefix.
 
-## ios.previewDocument(path:string)
-
 
 ```js
 
-RNFetchBlob.ios.previewDocument(pathToLocalFile)
+RNFetchBlob.ios.openDocument(pathToLocalFile)
 
 ```
+
+## ios.previewDocument(path:string)
+
+`0.10.0`
 
 Show actions menu for interact with the file.
 
@@ -30,6 +34,6 @@ This is a required field, the path to the document. The path should **NOT** cont
 
 ```js
 
-RNFetchBlob.ios.openDocument(pathToLocalFile)
+RNFetchBlob.ios.previewDocument(pathToLocalFile)
 
 ```
