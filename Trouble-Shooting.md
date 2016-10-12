@@ -61,7 +61,7 @@ Find project -> RNFetchBlob, click on it
 
 <img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/issue_57_2.png" width="320"/>
 
-Change the deployment target to `7.0`
+Change the deployment target to `8.0`
 
 <img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/issue_57_3.png" width="320"/>
 
