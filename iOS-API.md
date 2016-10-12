@@ -4,14 +4,14 @@ Open a file in [UIDocumentInteractionController](https://developer.apple.com/ref
 
 ### path:string 
 
-This is a required field, the path to the document.
+This is a required field, the path to the document. The path should **NOT** contains any scheme prefix.
 
 ## ios.previewDocument(path:string)
 
 
 ```js
 
-RNFetchBlob.ios.previewDocument(path)
+RNFetchBlob.ios.previewDocument(pathToLocalFile)
 
 ```
 
@@ -21,4 +21,10 @@ Show actions menu for interact with the file.
 
 ### path:string 
 
-This is a required field, the path to the document.
+This is a required field, the path to the document. The path should **NOT** contains any scheme prefix.
+
+```js
+
+RNFetchBlob.ios.openDocument(pathToLocalFile)
+
+```
