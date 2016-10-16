@@ -3,7 +3,7 @@
 - [openDocument](#user-content-iosopendocumentpathstring)
 - [previewDocument](#user-content-iospreviewdocumentpathstring)
 
-## ios.openDocument(path:string)
+## ios.previewDocument(path:string)
 
 `0.10.0`
 
@@ -16,15 +16,15 @@ This is a required field, the path to the document. The path should **NOT** cont
 
 ```js
 
-RNFetchBlob.ios.openDocument(pathToLocalFile)
+RNFetchBlob.ios.previewDocument(pathToLocalFile)
 
 ```
 
-## ios.previewDocument(path:string)
+## ios.openDocument(path:string)
 
 `0.10.0`
 
-Show actions menu for interact with the file.
+Show options menu for interact with the file.
 
 <img src="https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/action-menu.png" width="300"/>
 
@@ -34,6 +34,6 @@ This is a required field, the path to the document. The path should **NOT** cont
 
 ```js
 
-RNFetchBlob.ios.previewDocument(pathToLocalFile)
+RNFetchBlob.ios.openDocument(pathToLocalFile)
 
 ```
