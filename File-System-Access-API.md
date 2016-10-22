@@ -20,6 +20,7 @@ File System API was introduced in `0.5.0`, including the following methods
 - [stat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#statpathstringpromise)
 - [lstat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#lstatpathstringpromise)
 - [scanFile (Android only)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#scanfilepathstringpromise-androi-only)
+- [df (check free storage space)](#user-content-df)
 
 ## Differences between File Source
 
@@ -383,4 +384,9 @@ let path = RNFetchBlob.fs.asset('my-asset.jpg')
 Asset files are `readonly`, therefore there's some limitations when dealing with assets. Please see [Differences between File Source](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#differences-between-file-source) for more detail.
 
 
+## df()
+
+`0.10.0`
+
+TODO
   
