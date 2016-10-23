@@ -1,6 +1,6 @@
-> These APIs are now only available in beta release
+# RNFetchBlob.net
 
-RNFetchBlob.net
+> These APIs are now only available in beta release
 
 - [getCookies](#user-content-getcookieshoststringstring)
 
