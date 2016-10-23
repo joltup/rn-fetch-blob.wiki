@@ -1,3 +1,5 @@
+> These APIs are now only available in beta release
+
 RNFetchBlob.net
 
 - [getCookies](#user-content-getcookieshoststringstring)
