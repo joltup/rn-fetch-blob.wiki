@@ -155,6 +155,20 @@ Add an event listener which triggers when data chunks sent to server.
 
 Add an event listener with custom configuration, [see usage](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#fetchprogressconfig-eventlistenerpromisernfetchblobresponse).
 
+### expire(() => void)
+
+`0.10.0`
+
+An IOS only API, when IOS app turns into background network tasks will be terminated after ~180 seconds, in order to handle these expired tasks, you can register an event handler, which will be called after the app become active.
+
+```js
+
+RNFetchBlob.fetch('GET', 'http://example.com')
+.expire(() => { console.log('task expired !!') })
+.then(() => { ... })
+
+```
+
 ## RNFetchBlobReadStream
 
 `0.5.0`
