@@ -12,6 +12,38 @@
 
 A set of configurations that will be injected into a `fetch` method, with the following properties.
 
+### overwrite:boolean
+
+`0.10.0`
+
+When this property is `true`, the downloaded data will overwrite the existing file. (`true` by default)
+
+```js
+
+// overwrite == true
+RNFetchBlob.config({
+    path : PATH_OF_AN_EXISTING_FILE,
+    overwrite : true
+})
+.fetch('GET', 'http://www.example.com')
+.then((res) => {
+   // the file at path `PATH_OF_AN_EXISTING_FILE` will be overwrite by 
+   // the response data from `http://www.example.com`
+})
+
+// overwrite == false
+RNFetchBlob.config({
+    path : PATH_OF_AN_EXISTING_FILE,
+    overwrite : false
+})
+.fetch('GET', 'http://www.example.com')
+.then((res) => {
+   // the response data from `http://www.example.com` will append 
+   // to the file at path PATH_OF_AN_EXISTING_FILE instead of replace it
+})
+
+```
+
 ### timeout:number
 
 `0.8.0` 
