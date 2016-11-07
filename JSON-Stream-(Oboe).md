@@ -18,4 +18,4 @@ JSONStream(RNFetchBlob.wrap('/path/to/a/json/file.json'))
 
 ```
 
-TODO
+See [Oboe.js](http://oboejs.com)
