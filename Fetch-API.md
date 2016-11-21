@@ -196,7 +196,7 @@ window.fetch = new Fetch({
         'audio/',
         'foo/',
     ]
-})
+}).build()
 ```
 
 ### Available Request Body Types
