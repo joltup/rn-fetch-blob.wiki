@@ -29,7 +29,7 @@ $ npm test ios
 $ npm test android
 ```
 
-The script will initialize a new RN app named `RNFetchBlobTest` (right in the project's `/RNFetchBlobTest` folder), it will also launch the test app by the `platform` given, and a nodejs server for test.
+The script will initialize a new RN app named `RNFetchBlobTest` (right in the project's `/RNFetchBlobTest` folder), it will also launch the test app by the `platform` given, and a nodejs server for test. You only need to run this script once.
 
 ## dev server
 
