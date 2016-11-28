@@ -61,11 +61,11 @@ RNFetchBlob.fetch('POST', 'http://myupload.com/upload', {
 RNFetchBlob.fetch('POST', 'http://myupload.com/upload', { 
         'Content-Type' : 'multipart/form-data' 
     }, [
-        name : 'user_name', data : 'Bill',
+        { name : 'user_name', data : 'Bill' },
         // binary field data from a file path, use `wrap` method to wrap the path
-        name : 'avatar', filename : 'avatar.jpg', data : RNFetchBlob.wrap(path_to_the_file),
+        { name : 'avatar', filename : 'avatar.jpg', data : RNFetchBlob.wrap(path_to_the_file) },
         // binary field data encoded in BASE64
-        name : 'pet-avatar', filename : 'pet-avatar.jpg', data : RNFetchBlob.base64.encode(image_data),
+        { name : 'pet-avatar', filename : 'pet-avatar.jpg', data : RNFetchBlob.base64.encode(image_data) },
     ])
 ```
 
