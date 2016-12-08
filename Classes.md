@@ -143,7 +143,7 @@ Statistic data of a file, see the following sample object. This object usually c
     // file name
     filename : 'foo.png',
     // folder of the file or the folder itself
-    path : '/path/to/the/file/wihout/file/name/',
+    path : '/path/to/the/file/without/file/name/',
     // size in byte
     size : 4901,
     // `file` or `directory`
