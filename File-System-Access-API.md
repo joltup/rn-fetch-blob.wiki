@@ -323,7 +323,7 @@ RNFetchBlob.fs.exists(PATH_OF_FILE)
 Check the file at `path` is a directory or not. Resolves with `false` when the path is not a directory, or it does not exists.
 
 ```js
-RNFetchBlob.fs.exists(PATH_OF_FILE)
+RNFetchBlob.fs.isDir(PATH_OF_FILE)
 .then((isDir) => {
     console.log(`file is ${isDir ? '' : 'not'} a directory`)
 })
