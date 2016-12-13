@@ -108,6 +108,20 @@ RNFetchBlob
 
 Generally you can access the file as usual once you wrap the file name by [fs.asset](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#assetfilenamestringstring), but keep in mind, assets files are `readonly`, so you are not be able to remove, or change them.
 
+On Android, files should be placed in the android/app/src/main/assets/ folder or a subfolder of this directory. **The asset file must not be compressed in the APK.** If the file type is not one automatically excluded from compression by aapt, the extension type can be added to the aaptOptions in build.gradle as such:
+
+```
+    aaptOptions {
+        noCompress "txt"
+    }
+```
+
+The compression state of the file in the APK can be verified by running
+
+```
+unzip -lv {app.apk}
+```
+The column _method_ should indicate no compression.
 
 ### fs.readStream is freezing JS thread
 
