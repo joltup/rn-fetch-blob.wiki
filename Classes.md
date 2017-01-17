@@ -78,6 +78,13 @@ This is an Android only property, it should be an object with the following prop
   - mediaScannable : A `boolean` value, see [Officail Document](https://developer.android.com/reference/android/app/DownloadManager.html#addCompletedDownload(java.lang.String, java.lang.String, boolean, java.lang.String, java.lang.String, long, boolean))
   - notification : A `boolean` value decide whether show a notification when download complete.
 
+### followRedirect:boolean (detault = true)
+
+`0.10.2-beta.6`
+
+Property represents if it automatically follow redirects, default value is `true`.
+
+
 ## RNFetchBlobResponse
 
 When `fetch` success, it resolve a `FetchBlobResponse` object as first argument. `FetchBlobResponse` object has the following methods (these method are synchronous, so you might take quite a performance impact if the file is big)
