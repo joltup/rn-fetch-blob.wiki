@@ -112,7 +112,7 @@ On Android, files should be placed in the android/app/src/main/assets/ folder or
 
 ```
     aaptOptions {
-        noCompress "txt"
+        noCompress "txt", "json"
     }
 ```
 
