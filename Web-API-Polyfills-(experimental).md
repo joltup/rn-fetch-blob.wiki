@@ -13,7 +13,7 @@ These APIs are still in experiment, we're trying to make file access related Web
 
 > Replacing window.XMLHttpRequest will break the functionality of official `fetch` polyfill since it's base on XMLHttpRequest polyfill. However, [fetch replacement](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#user-content-fetch-replacement) and [RNFetchBlob.fetch](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#user-content-diagram) are still working and has more features, consider use them as an alternative of `fetch` when using XMLHttpRequest polyfill. 
 
-Though React Native already have XMLHttpRequest polyfill, but it's not a complete implementation, for example, it's not extended `EvetnTarget`, and it does not support Blob. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. Also it's built for compatible with browser libraries.
+Though React Native already have XMLHttpRequest polyfill, but it's not a complete implementation, for example, it's not extended `EventTarget`, and it does not support Blob. Our XMLHttpRequest polyfill has good integration with `RNFetchBlob.fs` API, because it uses `RNFetchBlob.fetch` under the hood. Also it's built for compatible with browser libraries.
 
 ### Static Properties
 
