@@ -1,6 +1,7 @@
 # RNFetchBlob.net
 
 - [getCookies](#user-content-getcookieshoststringstring)
+- [removeCookies](#user-content-removecookiesshoststring)
 
 
 ## getCookies(host:string):string
@@ -11,4 +12,14 @@ Get cookies of a specific domain.
 
 ### host:string
 
-A valid URI string which a host domain.
+The domain of the cookies to return.
+
+## removeCookies(host:string)
+
+`0.10.3`
+
+Remove cookies for a specific domain, if `host` is not specified remove all cookies.
+
+### host:?string
+
+The domain of the cookies to remove.
