@@ -1,6 +1,6 @@
 # RNFetchBlob.net
 
-- [getCookies](#user-content-getcookieshoststringstring)
+- [getCookies](#user-content-getcookieshoststring-domainstring--string-)
 - [removeCookies](#user-content-removecookiesshoststring)
 
 
