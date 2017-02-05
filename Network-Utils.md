@@ -4,13 +4,13 @@
 - [removeCookies](#user-content-removecookiesshoststring)
 
 
-## getCookies(host:string):string
+## getCookies(host:string):{ [domain:string] : string }
 
 `0.10.0`
 
 Get cookies of a specific domain.
 
-### host:string
+### host:?string
 
 The domain of the cookies to return.
 
