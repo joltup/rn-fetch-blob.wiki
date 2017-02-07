@@ -1,4 +1,4 @@
-This document contains examples and API specifications of our network module and newly introduced `fetch replacement`, basically they're providing the same functionalities, however the fetch replacement provides a much more familiar development experience.
+This document contains examples and API specifications of our network module and newly introduced `fetch replacement`, basically they're providing the same functionalities, however, the fetch replacement provides a much more familiar development experience.
 
 > After `0.9.4` fetch API will not use `Chunked` encoding by default. You have to **explicitly enable it** by setting header `Transfer-Encoding` to `Chunked`.
 
@@ -15,7 +15,7 @@ This document contains examples and API specifications of our network module and
 
 ### RNFB-Response: 'base64' | 'utf8'
 
-When you store the response data in memory, fetch API automatically decide whether encode the data into BASE64 string, generally when the data contains invalid UTF8 characters you'll get a `base64` string, otherwise an `utf8` string, however there might be some inconsistency between IOS and Android, by setting this header, response data will always encoded using 'utf8' or 'base64'.
+When you store the response data in memory, fetch API automatically decide whether encode the data into BASE64 string, generally when the data contains invalid UTF8 characters you'll get a `base64` string, otherwise an `utf8` string, however, there might be some inconsistency between IOS and Android, by setting this header, response data will always encode using 'utf8' or 'base64'.
 
 More information [#122](https://github.com/wkh237/react-native-fetch-blob/issues/122)
 
@@ -33,16 +33,16 @@ see [RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/C
 
 `legacy`
 
-Send a HTTP request uses given headers and body, and return a Promise.
+Send an HTTP request uses given headers and body, and return a Promise.
 
 #### method:`string` Required
 HTTP request method, can be one of `get`, `post`, `delete`, and `put`, case-insensitive.
 #### url:`string` Required
-HTTP request destination url.
+HTTP request destination URL.
 #### headers:`object` (Optional)
-Headers of HTTP request, value of headers should be `stringified`, if you're uploading binary files, content-type should be `application/octet-stream` or `multipart/form-data`(see examples above).
+Headers of HTTP request, the value of headers should be `stringified`, if you're uploading binary files, content-type should be `application/octet-stream` or `multipart/form-data`(see examples above).
 #### body:`string | Array<Object>` (Optional)
-Body of the HTTP request, body can either be a BASE64 string, or an array contains object elements, each element have 2  required property `name`, `data`, and optional property `filename`, once `filename` is set, content in `data` property will be considered as a path of a file, or a BASE64 string which will be converted into byte array later. 
+Body of the HTTP request, body can either be a BASE64 string, or an array contains object elements, each element have 2  required property `name`, `data`, and optional property `filename`, once `filename` is set, content in `data` property will be considered as a path to a file or a BASE64 string which will be converted into byte array later. 
 
 For example 
 
@@ -73,7 +73,7 @@ RNFetchBlob.fetch('POST', 'http://myupload.com/upload', {
 
 `0.9.6`
 
-Register on progress event handler for a fetch request.After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from previous version, you don't have to change your code, because the `config` is optional.
+Register on progress event handler for a fetch request.After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from the previous version, you don't have to change your code, because the `config` is optional.
 
 #### config:{ count:?number, interval:?number } (Optional)
 
@@ -83,11 +83,11 @@ This argument is optional, when not specifying any object, it uses default confi
 
 `count` is a number which limits the number of progress event, for example, if count = 1 the progress event will only fire 10 times and the progress should be around 0% 10% 20% ... 90%. However, when a server does not provide response content length this argument will not work.
 
-`interval` should be an **integer** which represents minimun interval between progress events (in ms), the default value is 250.
+`interval` should be an **integer** which represents the minimum interval between progress events (in ms), the default value is 250.
 
 ##### eventListener:`(sendOrReceivedBytes:number, totalBytes:number)`
 
-A function that triggers when there's data received/sent, first argument is the number of sent/received bytes, and second argument is expected total bytes number, `totalByte` will be `-1` if the server does not provide the response content length. 
+A function that triggers when there's data received/sent, the first argument is the number of sent/received bytes, and the second argument is expected total bytes number, `totalByte` will be `-1` if the server does not provide the response content length. 
 
 ```js
 RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
@@ -104,7 +104,7 @@ RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
 
 ### fetch(...).uploadProgress(?config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
-After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from previous version, you don't have to change your code, because the `config` is optional.
+After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from the previous version, you don't have to change your code, because the `config` is optional.
 
 #### config:{ count:?number, interval:?number } (Optional)
 
@@ -112,7 +112,7 @@ After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if y
 
 This argument is optional, when not specifying any object, it uses default config `count=-1`, `interval=250`. 
 
-`count` is a number which limits the number of progress event, for example, if count = 1 the progress event will only fire 10 times and the progress should be around 0% 10% 20% ... 90%. However, when a server does not provide response content length this argument will not work.
+`count` is a number which limits the number of progress event, for example, if count = 10 the progress event will only fire 10 times and the progress should be around 0% 10% 20% ... 90%. However, when a server does not provide response content length this argument will not work.
 
 `interval` should be an **integer** which represents minimun interval between progress events (in ms), the default value is 250.
 
@@ -174,7 +174,7 @@ task.cancel((err, taskId) => {
 
 `0.9.0`
 
-If you have existing code that uses [whatwg-fetch](https://fetch.spec.whatwg.org), now you don't have to change existing code after `0.9.0`, just use `fetch replacement`. The difference between Official `fetch` and `fetch replacement` is that, official `fetch` uses whatwg-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation simply wraps [RNFetchBlob.fetch](#user-content-diagram).
+If you have existing code that uses [whatwg-fetch](https://fetch.spec.whatwg.org), now you don't have to change existing code after `0.9.0`, just use `fetch replacement`. The difference between Official `fetch` and `fetch replacement` is that, official `fetch` uses WHATWG-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation simply wraps [RNFetchBlob.fetch](#user-content-diagram).
 
 ```js
 import RNFetchBlob from 'react-native-fetch-blob'
@@ -186,7 +186,7 @@ window.fetch = new Fetch({
     auto : true,
     // when receiving response data, the module will match its Content-Type header
     // with strings in this array. If it contains any one of string in this array, 
-    // the response body will be considered as binary data and the data will stored
+    // the response body will be considered as binary data and the data will be stored
     // in file system instead of in memory.
     // By default, it only store response data to file system when Content-Type 
     // contains string `application/octet`.
@@ -261,7 +261,7 @@ File.build('image.png', base64ImageStr, { type: 'image/png;BASE64' })
 
 ### Progress Listeners and Cancellation 
 
-When using fetch replacement, the `fetch` calls will returns a [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise), it's an object extends `Promise`, which allows you attach upload/download progress listener to it, and also it allows you cancel the task.
+When using fetch replacement, the `fetch` calls will return a [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise), it's an object extends `Promise`, which allows you attach upload/download progress listener to it, and also it allows you cancel the task.
 
 ```js
 
@@ -284,7 +284,7 @@ promise.cancel()
 
 ### Response Data Storing Strategy
 
-By default, fetch replacement determines whether to store response data in file system by checking `Content-Type`  in response header, the basic rule is, when `Content-Type` contains substring `application/octet` the response data will be stored in file system. You can add more patterns by using `binaryContentTypes` property in `config`. This is useful when the response data is big, because saving response data into file system does not cause memory and performance impact to your app, however, you have to remove the file when it's no longer needed (use fs API).
+By default, fetch replacement determines whether to store response data in the file system by checking `Content-Type`  in the response header, the basic rule is, when `Content-Type` contains substring `application/octet` the response data will be stored in file system. You can add more patterns by using `binaryContentTypes` property in `config`. This is useful when the response data is big because saving response data into file system does not cause memory and performance impact to your app, however, you have to remove the file when it's no longer needed (use fs API).
 
 ```js
 window.fetch = new RNFetchBlob.polyfill.Fetch({
@@ -297,7 +297,7 @@ window.fetch = new RNFetchBlob.polyfill.Fetch({
 
 ### Access RNFB style response object
 
-Instead of standard response object, you can also access [RNFB style response object](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse) when using fetch reaplcement
+Instead of standard response object, you can also access [RNFB style response object](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse) when using fetch replacement
 
 ```js
 
