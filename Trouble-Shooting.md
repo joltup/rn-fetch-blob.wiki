@@ -1,6 +1,6 @@
 ## Index
 
-- [Failed to execute 'readAsText' on 'FileReader' ]()
+- [Failed to execute 'readAsText' on 'FileReader' ](#user-content-failed-to-execute-readastext-on-filereader)
 - [version 0.7.0+ does not work with react-native 0.27 (Android)](#user-content-version-070-does-not-work-with-react-native-027-android)
 - [App crash on start (Android)](#user-content-app-crash-on-start-android)
 - [RNFetchBlob.fetch is not a function](#user-content-rnfetchblobfetch-is-not-a-function)
