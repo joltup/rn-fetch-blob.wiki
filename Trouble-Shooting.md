@@ -12,7 +12,9 @@
 - [fs.readStream is freezing JS thread](#user-content-fsreadstream-is-freezing-js-thread)
 - [Firebase login and other API calls no response after replace the XMLHttpRequest](#user-content-firebase-login-and-other-api-calls-no-response-after-replace-the-xmlhttprequest)
 
-### Failed to execute 'readAsText' on 'FileReader' 
+### Failed to execute 'readAsText' on 'FileReader' #205
+
+Since we are not implement FileReader polyfill ourself, you might run into this error in some cases.
 
 If you're facing this problem with Blob polyfill in `Debug Mode`, try replace `window.fetch` with [fetch replacement](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#user-content-fetch-replacement) should fix it.
 
