@@ -12,7 +12,7 @@
 - [fs.readStream is freezing JS thread](#user-content-fsreadstream-is-freezing-js-thread)
 - [Firebase login and other API calls no response after replace the XMLHttpRequest](#user-content-firebase-login-and-other-api-calls-no-response-after-replace-the-xmlhttprequest)
 
-### Failed to execute 'readAsText' on 'FileReader' #205
+### Failed to execute 'readAsText' on 'FileReader'
 
 Since we are not implement FileReader polyfill ourself, you might run into this error in some cases.
 
