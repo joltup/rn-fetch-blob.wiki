@@ -18,7 +18,7 @@ File System API was introduced in `0.5.0`, including the following methods
 - [exists](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#existspathstringpromise)
 - [isDir](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#isdirpathstringpromise)
 - [stat](#user-content-statpathstringpromisernfetchblobstat)
-- [lstat](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#lstatpathstringpromise)
+- [lstat](#user-content-lstatpathstringpromisernfetchblobstat)
 - [scanFile (Android only)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#scanfilepathstringpromise-androi-only)
 - [df (check free storage space)](#user-content-df)
 
