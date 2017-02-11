@@ -152,11 +152,11 @@ Statistic data of a file, see the following sample object. This object usually c
     // folder of the file or the folder itself
     path : '/path/to/the/file/without/file/name/',
     // size, in bytes
-    size : '4901',
+    size : 4901,
     // `file` or `directory`
     type : 'file',
     // last modified timestamp
-    lastModified : '141323298'
+    lastModified : 141323298
 }
 ```
 
