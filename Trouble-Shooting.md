@@ -1,5 +1,6 @@
 ## Index
 
+- [How to remove files from Android's default apps?]()
 - [Failed to execute 'readAsText' on 'FileReader' ](#user-content-failed-to-execute-readastext-on-filereader)
 - [version 0.7.0+ does not work with react-native 0.27 (Android)](#user-content-version-070-does-not-work-with-react-native-027-android)
 - [App crash on start (Android)](#user-content-app-crash-on-start-android)
@@ -12,9 +13,15 @@
 - [fs.readStream is freezing JS thread](#user-content-fsreadstream-is-freezing-js-thread)
 - [Firebase login and other API calls no response after replace the XMLHttpRequest](#user-content-firebase-login-and-other-api-calls-no-response-after-replace-the-xmlhttprequest)
 
+### How to remove files from Android's default apps?
+
+When a file is downloaded by Android Download Manager or scanned by `fs.scanFile`, it will be added to Android's **Media Content Database** so that it becomes visible in default apps (for example, Downloads and Gallery). 
+
+Upon removing the file, you have to apply `fs.scanFile` again on the file's path after deleting it, otherwise, the user will still see the file in those apps but unable to interact with them.
+
 ### Failed to execute 'readAsText' on 'FileReader'
 
-Since we are not implement FileReader polyfill ourself, you might run into this error in some cases.
+Since we are not implementing FileReader polyfill, you might run into this error in some cases.
 
 If you're facing this problem with Blob polyfill in `Debug Mode`, try replace `window.fetch` with [fetch replacement](https://github.com/wkh237/react-native-fetch-blob/wiki/Fetch-API#user-content-fetch-replacement) should fix it.
 
