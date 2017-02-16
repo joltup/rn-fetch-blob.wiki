@@ -108,7 +108,7 @@ RNFetchBlob.session('session-name').add(resp.path())
 // or
 resp.session('session-name')
 ```
-### info():[RNFetchBlobResponseInfo]()
+### info():[RNFetchBlobResponseInfo](#user-content-rnfetchblobresponseinfo)
 
 This method returns an object contains response information like status code, headers.
 
