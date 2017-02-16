@@ -66,6 +66,7 @@ Files come from `CameraRoll` has a different kind of URI, which should looks lik
 This constant is a hash map contains common used folders:
 - DocumentDir
 - CacheDir
+- MainBundleDir (Can be used to access files embedded on iOS apps only)
 - DCIMDir (Android Only)
 - DownloadDir (Android Only)
 - MusicDir (Android Only)
