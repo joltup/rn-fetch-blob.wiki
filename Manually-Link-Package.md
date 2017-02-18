@@ -55,32 +55,7 @@ dependencies {
 
 ## Link IOS Package
 
-### For 0.40+ Projects Only
-
-Since React Native has changed the way IOS 3rd party IOS native packages import core modules. You should remove this line in `react-native-fetch-blob/ios/RNFetchBlob/RNFetchBlob.h` :
-
-```diff
-// comment out this line if your RN project >= 0.40
-- #define OLD_IMPORT                                                                                              
-```
-
-This is only available in `react-native-fetch-blob` >= 0.10.2 otherwise you will need to change every `#import "RCT*.h"` to `#import <React/RCT*.h>` yourself.
-
-For example 
-
-```diff
-- #import "RCTLog.h"                                                                                                                                       
-+ #import <React/RCTLog.h>                                                                                                                                       
-- #import "RCTRootView.h"                                                                                                                                       
-+ #import <React/RCTRootView.h>                                                                                                                                       
-- #import "RCTBridge.h"                                                                                                                                       
-+ #import <React/RCTBridge.h>                                                                                                                                       
-- #import "RCTEventDispatcher.h"                                                                                                                                       
-+ #import <React/RCTEventDispatcher.h>                                                                                                                                    
-```
-
-
-Open Xcode expand your project in navigator and right click `Libraries`, select `Add files to ..`
+Open Xcode expand your project in the navigator and right-click `Libraries`, select `Add files to ..`
 
 ![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-1.png)
 
