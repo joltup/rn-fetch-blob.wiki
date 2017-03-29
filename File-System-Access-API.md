@@ -32,7 +32,7 @@ These files are created by your app using `fs`, or `fetch` API, you can do any o
 
 **Asset Files**
 
-Assets files are compiled into the app bundle so generally they're `readonly`, only the following operations work on asset files.
+Assets files are compiled into the app bundle so generally they're on `readonly` mode, only the following operations work on asset files.
 
 - cp
 - readFile
@@ -63,7 +63,7 @@ Files come from `CameraRoll` has a different kind of URI, which should looks lik
 
 ## dirs
 
-This constant is a hash map contains common used folders:
+This constant is a hash map containing commonly used folders:
 - DocumentDir
 - CacheDir
 - MainBundleDir (Can be used to access files embedded on iOS apps only)
@@ -110,7 +110,7 @@ fs.createFile(NEW_FILE_PATH, base64.encode('foo'), 'base64')
 ### path:`string`
 The path of the file to write.
 ### content:`string` | `Array<number>`
-Data that write to the `path`, should be an utf8/base64 encoded string, or an array contains numbers between 0-255.
+Data that write to the `path`, should be an utf8/base64 encoded string, or an array containing numbers between 0-255.
 ### encoding:`utf8` | `base64` | `ascii` | `uri`
 Encoding of input data.
 
