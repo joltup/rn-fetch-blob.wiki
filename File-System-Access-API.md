@@ -387,9 +387,9 @@ let path = RNFetchBlob.fs.asset('my-asset.jpg')
 Asset files are `readonly`, therefore there's some limitations when dealing with assets. Please see [Differences between File Source](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#differences-between-file-source) for more detail.
 
 
-## df()
+## df():Promise<{ free: number, total: number }>
 
 `0.10.0`
 
-TODO
+Get disk free space of the device.
   
