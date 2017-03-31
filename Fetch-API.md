@@ -215,6 +215,8 @@ fetch('http://www.example.com/', {
 
 usage : Blob body ([how to create a Blob](https://github.com/wkh237/react-native-fetch-blob/wiki/Web-API-Polyfills-(experimental)#builddata-optionspromise))
 
+> When request body is a `FormData` the `Blob` in form data will automatically be removed after request sent
+
 ```js
 window.Blob = RNFetchBlob.polyfill.Blob
 
