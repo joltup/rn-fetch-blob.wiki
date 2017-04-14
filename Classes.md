@@ -166,11 +166,17 @@ A class inherits `Promise`, it has extra method like `progress`, `uploadProgress
 
 ### Methods
 
-### cancel():Promise
+### cancel():StatefulPromise
 
 `0.8.0`
 
-Cancel the request when invoke this method.
+Cancel the request when invoking this method.
+
+### stateChange(serverResponse => void):StatefulPromise
+
+`0.9.0`
+
+Add an event listener which will be triggered when StatefulPromise's state changing. 
 
 ### progress((received, total) => void)
 
