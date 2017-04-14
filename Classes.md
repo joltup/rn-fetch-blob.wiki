@@ -77,7 +77,7 @@ This is an Android only property, it should be an object with the following prop
   - mime : MIME type of the file. By default is `text/plain`
   - mediaScannable : A `boolean` value, see [Officail Document](https://developer.android.com/reference/android/app/DownloadManager.html#addCompletedDownload(java.lang.String, java.lang.String, boolean, java.lang.String, java.lang.String, long, boolean))
   - notification : A `boolean` value decide whether show a notification when download complete.
-
+> Notice : Android Download Manager only supports `GET` requests
 ### followRedirect:boolean (detault = true)
 
 `0.10.2-beta.6`
