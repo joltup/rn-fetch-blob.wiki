@@ -12,25 +12,11 @@
 - [How to access files from assets](#user-content-how-to-access-files-from-assets)
 - [fs.readStream is freezing JS thread](#user-content-fsreadstream-is-freezing-js-thread)
 - [Firebase login and other API calls no response after replace the XMLHttpRequest](#user-content-firebase-login-and-other-api-calls-no-response-after-replace-the-xmlhttprequest)
+- [How to remove files created by Download Manager?](#user-content)
 
 ### How to remove files from Android's default apps?
 
 When a file is downloaded by Android Download Manager or scanned by `fs.scanFile`, it will be added to Android's **Media Content Database** so that it becomes visible in default apps (for example, Downloads and Gallery). 
-
-For the files downloaded by Download Manager, you will need to set the destination explicitly for ensuring the file will be created in an accessible location. 
-
-```js
-RNFetchBlob.config({
-    addAndroidDownloads : {
-      useDownloadManager : true,
-      title : new Date().toLocaleString() + ' - #236 test.png',
-      // download manager will use this location instead.
-      // keep in mind this `path` should be somewhere on external storage (like SDCardDir or DCIMDir)
-      path : RNFetchBlob.fs.dirs.DCIMDir
-    }
-  })
-  .fetch('GET', `${TEST_SERVER_URL}/public/github.png`)
-```
 
 Upon removing the file, you have to apply `fs.scanFile` again on the file's path after deleting it, otherwise, the user will still see the file in those apps but unable to interact with them.
 
@@ -159,3 +145,20 @@ By default, `readStream` uses a very small buffer (4kb), when the file is large,
 ### Firebase login and other API calls no response after replace the XMLHttpRequest
 
 This is caused by incorrect implementation in XMLHttpRequest polyfill, we've fixed this issue in `0.9.6-beta.2`, it should be fixed after you upgrade the package.
+
+### How to remove files created by Download Manager ? (Android)
+
+For the files downloaded by Download Manager, you will need to set the destination explicitly for ensuring the file will be created in an accessible location. 
+
+```js
+RNFetchBlob.config({
+    addAndroidDownloads : {
+      useDownloadManager : true,
+      title : new Date().toLocaleString() + ' - #236 test.png',
+      // download manager will use this location instead.
+      // keep in mind this `path` should be somewhere on external storage (like SDCardDir or DCIMDir)
+      path : RNFetchBlob.fs.dirs.DCIMDir
+    }
+  })
+  .fetch('GET', `${TEST_SERVER_URL}/public/github.png`)
+```
