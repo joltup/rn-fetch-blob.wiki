@@ -1,6 +1,6 @@
 ## Index
 
-- [How to remove files from Android's default apps?](#user-content-how-to-remove-files-from-androids-default-apps)
+- [How to remove files from Android's default apps or downloaded by Download Manager?](#user-content-how-to-remove-files-from-androids-default-apps)
 - [Failed to execute 'readAsText' on 'FileReader' ](#user-content-failed-to-execute-readastext-on-filereader)
 - [version 0.7.0+ does not work with react-native 0.27 (Android)](#user-content-version-070-does-not-work-with-react-native-027-android)
 - [App crash on start (Android)](#user-content-app-crash-on-start-android)
@@ -16,6 +16,21 @@
 ### How to remove files from Android's default apps?
 
 When a file is downloaded by Android Download Manager or scanned by `fs.scanFile`, it will be added to Android's **Media Content Database** so that it becomes visible in default apps (for example, Downloads and Gallery). 
+
+For the files downloaded by Download Manager, you will need to set the destination explicitly for ensuring the file will be created in an accessible location. 
+
+```js
+RNFetchBlob.config({
+    addAndroidDownloads : {
+      useDownloadManager : true,
+      title : new Date().toLocaleString() + ' - #236 test.png',
+      // download manager will use this location instead.
+      // keep in mind this `path` should be somewhere on external storage (like SDCardDir or DCIMDir)
+      path : RNFetchBlob.fs.dirs.DCIMDir
+    }
+  })
+  .fetch('GET', `${TEST_SERVER_URL}/public/github.png`)
+```
 
 Upon removing the file, you have to apply `fs.scanFile` again on the file's path after deleting it, otherwise, the user will still see the file in those apps but unable to interact with them.
 
