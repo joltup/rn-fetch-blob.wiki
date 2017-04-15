@@ -1,6 +1,6 @@
 ## Index
 
-- [How to remove files from Android's default apps or downloaded by Download Manager?](#user-content-how-to-remove-files-from-androids-default-apps)
+- [How to remove files from Android's default apps?](#user-content-how-to-remove-files-from-androids-default-apps)
 - [Failed to execute 'readAsText' on 'FileReader' ](#user-content-failed-to-execute-readastext-on-filereader)
 - [version 0.7.0+ does not work with react-native 0.27 (Android)](#user-content-version-070-does-not-work-with-react-native-027-android)
 - [App crash on start (Android)](#user-content-app-crash-on-start-android)
@@ -12,7 +12,7 @@
 - [How to access files from assets](#user-content-how-to-access-files-from-assets)
 - [fs.readStream is freezing JS thread](#user-content-fsreadstream-is-freezing-js-thread)
 - [Firebase login and other API calls no response after replace the XMLHttpRequest](#user-content-firebase-login-and-other-api-calls-no-response-after-replace-the-xmlhttprequest)
-- [How to remove files created by Download Manager?](#user-content)
+- [How to remove files created by Download Manager?](#user-content-how-to-remove-files-created-by-download-manager--android)
 
 ### How to remove files from Android's default apps?
 
