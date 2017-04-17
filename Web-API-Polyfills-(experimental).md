@@ -232,7 +232,27 @@ The content type to assign to the new Blob; this will be the value of its type p
 #### handler:(Blob) => void
 Register an event handler that will be invoked when blob constructor finished the creation process, if the object already created, the handler will be invoked instantly.
 
+### safeClose()
+
+`0.10.5`
+
+An alternative to `close()`, this method also release the resources but it does not remove the Blob from disk if it's created from an existing file. 
+
+```js
+
+Blob.build(RNFetchBlob.wrap(PathOfSomeFile))
+  .then((blob) => {
+    // the file at `PathOfSomeFile` will be removed too !
+    // blob.close()
+    // the source file will not be removed
+    // blob.safeClose()
+  })
+
+```
+
 ### close()
+
+`0.8.0`
 
 Remove the blob content release the resource from storage. Beware that If the blob is created from an existing file path, the original file will **BE REMOVED** when blob.close() since the blob simply uses the same file as it's content (for performance concern).
 
