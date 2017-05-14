@@ -76,6 +76,8 @@ Here's an example
 
 ### android.addCompleteDownload(options:[AndroidDownloadOption]()):Promise
 
+`0.10.6`
+
 Using this function to add an existing file to `Downloads` app.
 
 #### options:[AndroidDownloadOption]()
