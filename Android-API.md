@@ -1,8 +1,8 @@
 # RNFetchBlob.android
 
 - [actionViewIntent](#user-content-actionviewintent)
-- [getContentIntent]()
-- [addCompleteDownload]()
+- [getContentIntent](#user-content-androidgetcontentintentmimestringpromise)
+- [addCompleteDownload](#user-content-androidaddcompletedownloadoptionsandroiddownloadoptionpromise)
 
 ### android.actionViewIntent(path, mime):Promise
 
