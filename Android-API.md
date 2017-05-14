@@ -1,6 +1,8 @@
 # RNFetchBlob.android
 
 - [actionViewIntent](#user-content-actionviewintent)
+- [getContentIntent]()
+- [addCompleteDownload]()
 
 ### android.actionViewIntent(path, mime):Promise
 
@@ -42,4 +44,50 @@ Or show an image in image viewer
 
 ```js
       android.actionViewIntent(PATH_OF_IMG, 'image/png')
+```
+
+### android.getContentIntent(mime:string):Promise<string>
+
+`0.10.5`
+
+#### mime:?string (Optional)
+
+MIME type filter, only the files matches the MIME will be shown.
+
+This method brings up OS default file picker and resolves a file URI when the user selected a file. However, it does not resolve or reject when user dismiss the file picker via pressing hardware back button, but you can still handle this behavior via [AppState](https://facebook.github.io/react-native/docs/appstate.html)
+
+Here's an example
+
+```js
+
+  let handler = (state) =>{
+    if(state === 'active') {
+      console.log('did not select any file, but all good.')
+      AppState.removeEventListener('change', handler)
+    }
+  }
+  
+  AppState.addEventListener('change', handler)
+
+  RNFetchBlob.android.getContentIntent('image/png').then((files) => {
+    console.log(files)
+  })
+```
+
+### android.addCompleteDownload(options:[AndroidDownloadOption]()):Promise
+
+Using this function to add an existing file to `Downloads` app.
+
+#### options:[AndroidDownloadOption]()
+
+An object that for setting the title, description, mime, and notification of the item.
+
+```js
+  RNFetchBlob.android.addCompleteDownload({
+    title : 'test file of RNFB',
+    description : 'desc',
+    mime : 'image/png',
+    path : SomePath,
+    showNotification : true
+  })
 ```
