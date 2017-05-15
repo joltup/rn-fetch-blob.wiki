@@ -1,6 +1,6 @@
 # Index
 
-- [RNFetchBlobAndroidDownloadOption]()
+- [RNFetchBlobAndroidDownloadOption](#user-content-rnfetchblobandroiddownloadoption)
 - [RNFetchBlobConfig](#user-content-rnfetchblobconfig)
 - [RNFetchBlobResponse](#user-content-rnfetchblobresponse)
 - [RNFetchBlobResponseInfo](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponseinfo)
