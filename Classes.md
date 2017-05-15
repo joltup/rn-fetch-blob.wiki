@@ -1,5 +1,6 @@
 # Index
 
+- [RNFetchBlobAndroidDownloadOption]()
 - [RNFetchBlobConfig](#user-content-rnfetchblobconfig)
 - [RNFetchBlobResponse](#user-content-rnfetchblobresponse)
 - [RNFetchBlobResponseInfo](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponseinfo)
@@ -7,6 +8,31 @@
 - [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
 - [RNFetchBlobReadStream](#user-content-rnfetchblobreadstream)
 
+## RNFetchBlobAndroidDownloadOption
+
+`0.10.6`
+
+Option object for Android Download manager API like [android.addCompleteDownload](https://github.com/wkh237/react-native-fetch-blob/wiki/Android-API#androidaddcompletedownloadoptionsandroiddownloadoptionpromise) 
+
+### title:string
+
+Title string to be displayed when the file added to `Downloads` app.
+
+### description:string
+
+File description to be displayed when the file added to `Downloads` app.
+
+### mime:string
+
+MIME string of the file.
+
+### path:string
+
+URI string of the file.
+
+### showNotification:boolean
+
+Boolean value that determines if notification will be displayed.
 
 ## RNFetchBlobConfig
 
