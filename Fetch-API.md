@@ -273,8 +273,8 @@ let promise = fetch('http://www.example.com/test', {
 })
 
 // attach listeners
-promise.progress((loaded, total )= > { console.log(`${Math.floor(loaded/total)}% downloaded`) })
-promise.uploadProgress((loaded, total )= > { console.log(`${Math.floor(loaded/total)}% uploaded`) })
+promise.progress((loaded, total )= > { console.log(`${Math.floor(loaded/total*100)}% downloaded`) })
+promise.uploadProgress((loaded, total )= > { console.log(`${Math.floor(loaded/total*100)}% uploaded`) })
 
 // completion handler
 promise.then(() => { console.log('OK') })
