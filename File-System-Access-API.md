@@ -344,7 +344,7 @@ RNFetchBlob.fs.unlink(path)
 .catch((err) => { ... })
 ```
 
-## lstat(path:string):Promise<[RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobstat)>
+## lstat(path:string):Promise<[RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat)>
 
 `0.5.0`
 
@@ -360,7 +360,7 @@ RNFetchBlob.fs.lstat(PATH_OF_A_FOLDER)
 
 `0.5.0`
 
-Similar get statistic a data or a directory. the result data will be a [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Types#rnfetchblobstat) object.
+Similar get statistic a data or a directory. the result data will be a [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat) object.
 
 ```js
 RNFetchBlob.fs.stat(PATH_OF_THE_TARGET)
