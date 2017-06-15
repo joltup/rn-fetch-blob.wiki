@@ -368,7 +368,7 @@ RNFetchBlob.fs.stat(PATH_OF_THE_TARGET)
     .catch((err) => {})
 ```
 
-## scanFile(path:string):Promise (Androi Only)
+## scanFile(path:string):Promise (Android Only)
 
 `0.5.1`
 
