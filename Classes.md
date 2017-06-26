@@ -38,6 +38,12 @@ Boolean value that determines if notification will be displayed.
 
 A set of configurations that will be injected into a `fetch` method, with the following properties.
 
+### IOSBackgroundTask:boolean
+
+`0.10.6`
+
+Set this flag to `true` if you wish the request can last as long as possible even the app entering background. Notice that when enable background task, the `timeout` does not take effect, also the redirect record will be empty. See #368
+
 ### overwrite:boolean
 
 `0.10.0`
