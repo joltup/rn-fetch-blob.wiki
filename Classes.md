@@ -264,4 +264,4 @@ Register an event handler handles the chunks read from the stream, when using `a
 
 ### onEnd(() => void)
 
-Resiter an event handler which invoked when stream reaches end of file.
+Register an event handler which invoked when stream reaches end of file.
