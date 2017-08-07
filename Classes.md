@@ -7,6 +7,7 @@
 - [RNFetchBlobStat](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobstat)
 - [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
 - [RNFetchBlobReadStream](#user-content-rnfetchblobreadstream)
+- [RNFetchBlobWriteStream](#user-content-rnfetchblobwritestream)
 
 ## RNFetchBlobAndroidDownloadOption
 
@@ -131,7 +132,7 @@ When `fetch` success, it resolve a `FetchBlobResponse` object as first argument.
   returns file path if the response data is cached in file
 ### readFile(encoding:string):Promise
   return a promise that resolves response data when possible.
-### readStream(encoding:string, bufferSize:number):Promise<RNFetchBlobSession>
+### readStream(encoding:string, bufferSize:number):Promise&lt;RNFetchBlobSession&gt;
   return a promise that resolves a `readStream` object when possible.
 ### session(name:string):RNFetchBlobSession
   when the response data is cached in a file, this method adds the file into the session. The following usages are equivalent.
@@ -258,10 +259,27 @@ A file stream instance created by [fs.readStream](https://github.com/wkh237/reac
 
 A file stream will NOT open automatically, invoke this method to start read chunks from the file.
 
-### onData((chunk:string | Array<number>) => void)
+### onData((chunk:string | Array&lt;number&gt;) => void)
 
 Register an event handler handles the chunks read from the stream, when using `ascii` encoding `chunk` will be an Array contains number 0-255, otherwise it's a string.
 
 ### onEnd(() => void)
 
 Register an event handler which invoked when stream reaches end of file.
+
+
+## RNFetchBlobWriteStream
+
+`0.5.0`
+
+A file stream instance created by [fs.writeStream](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#writestreampathstring-encodingstringpromise)
+
+### Methods
+
+### write(data: string | Array&lt;number&gt;): Promise&lt;void&gt;
+
+Writes the given data to the stream. If the encoding is "`ascii`" the data is expected to be an array of 0..255 numbers, otherwise a string (encoding "`utf8`" and "`base64`").
+
+### close(): Promise&lt;void&gt;
+
+Closes the stream.
