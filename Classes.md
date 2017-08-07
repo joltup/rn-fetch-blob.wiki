@@ -122,26 +122,26 @@ Property represents if it automatically follow redirects, default value is `true
 
 When `fetch` success, it resolve a `FetchBlobResponse` object as first argument. `FetchBlobResponse` object has the following methods (these method are synchronous, so you might take quite a performance impact if the file is big)
 
-### base64():string
+### base64(): string
   returns base64 string of response data (done in native context)
-### json():object
+### json(): object
   returns json parsed object (done in js context)
-### text():string
+### text(): string
   returns decoded base64 string (done in js context)
-### path():string
+### path(): string
   returns file path if the response data is cached in file
-### readFile(encoding:string):Promise
+### readFile(encoding:string): Promise
   return a promise that resolves response data when possible.
-### readStream(encoding:string, bufferSize:number):Promise&lt;RNFetchBlobSession&gt;
+### readStream(encoding:string, bufferSize:number): Promise&lt;RNFetchBlobSession&gt;
   return a promise that resolves a `readStream` object when possible.
-### session(name:string):RNFetchBlobSession
+### session(name:string): RNFetchBlobSession
   when the response data is cached in a file, this method adds the file into the session. The following usages are equivalent.
 ```js
 RNFetchBlob.session('session-name').add(resp.path())
 // or
 resp.session('session-name')
 ```
-### info():[RNFetchBlobResponseInfo](#user-content-rnfetchblobresponseinfo)
+### info(): [RNFetchBlobResponseInfo](#user-content-rnfetchblobresponseinfo)
 
 This method returns an object contains response information like status code, headers.
 
@@ -199,13 +199,13 @@ A class inherits `Promise`, it has extra method like `progress`, `uploadProgress
 
 ### Methods
 
-### cancel():StatefulPromise
+### cancel(): StatefulPromise
 
 `0.8.0`
 
 Cancel the request when invoking this method.
 
-### stateChange(serverResponse => void):StatefulPromise
+### stateChange(serverResponse => void): StatefulPromise
 
 `0.9.0`
 
@@ -260,6 +260,10 @@ A file stream instance created by [fs.readStream](https://github.com/wkh237/reac
 A file stream will NOT open automatically, invoke this method to start read chunks from the file.
 
 ### onData((chunk:string | Array&lt;number&gt;) => void)
+
+Register an event handler handles the chunks read from the stream, when using `ascii` encoding `chunk` will be an Array contains number 0-255, otherwise it's a string.
+
+### onError((detail) => void)
 
 Register an event handler handles the chunks read from the stream, when using `ascii` encoding `chunk` will be an Array contains number 0-255, otherwise it's a string.
 
