@@ -229,19 +229,19 @@ RNFetchBlob.fs.readFile(PATH_TO_READ, 'base64')
 
 
 
-## readStream(path, encoding, bufferSize, interval):Promise<[RNFBReadStream](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#user-content-rnfetchblobreadstream)>
+## readStream(path, encoding, bufferSize, interval): Promise<[RNFBReadStream](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#user-content-rnfetchblobreadstream)>
 
 `0.5.0`
 
-### path:`string`
+### path: `string`
 The path to the file the stream is reading from.
-### encoding:`string`
+### encoding: `string`
 Encoding of the data.
-### bufferSize:`number`(optional)
+### bufferSize: `number` (optional)
 Buffer size of read stream, default to `4096` and `4095`(when encoding is `base64`)
-### interval:`number`(optional, default is 10, -1 to disable)
+### interval: `number` (optional, default is 10, -1 to disable)
 `0.9.4`
-This argument is introduced in 0.9.4, which limits the event dispatch frequency when sending chunks to JS context. You should set appropriate value along with bufferSize when reading large file.
+This argument is introduced in 0.9.4, which limits the event dispatch frequency when sending chunks to JS context. You should set appropriate value along with bufferSize when reading large file. The number specifies the amount of time _in milliseconds_.
 
 `readStream` returns a promise which will resolve [RNFetchBlobReadStream](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#user-content-rnfetchblobreadstream).
 
