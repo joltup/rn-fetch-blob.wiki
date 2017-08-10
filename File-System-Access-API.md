@@ -234,7 +234,7 @@ RNFetchBlob.fs.readFile(PATH_TO_READ, 'base64')
 
 ### path: `string`
 Path to the file.
-### algorithm: `md5` | 'sha1' | 'sha224' | 'sha256' | 'sha384' | 'sha512'
+### algorithm: 'md5' | 'sha1' | 'sha224' | 'sha256' | 'sha384' | 'sha512'
 The hash algorithm to use.
 
 Read the file from the given path and calculate a cryptographic hash sum over its contents.
