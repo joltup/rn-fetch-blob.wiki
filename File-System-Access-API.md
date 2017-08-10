@@ -8,6 +8,7 @@ File System API was introduced in `0.5.0`, including the following methods
 - [writeFile (0.6.0)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#writefilepathstring-contentstring--array-encodingstringpromise)
 - [appendFile (0.6.0) ](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#appendfilepathstring-contentstring--array-encodingstringpromise)
 - [readFile (0.6.0)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#readfilepath-encodingpromise)
+- [hash (0.10.9)](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#hashpath-algorithmpromise)
 - [readStream](#user-content-readstreampath-encoding-buffersize-intervalpromisernfbreadstream)
 - [writeStream](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#writestreampathstring-encodingstringpromise)
 - [unlink](https://github.com/wkh237/react-native-fetch-blob/wiki/File-System-Access-API#unlinkpathstringpromise)
@@ -227,6 +228,23 @@ RNFetchBlob.fs.readFile(PATH_TO_READ, 'base64')
 })
 ```
 
+## hash(path, algorithm): Promise<string>
+
+`0.10.9`
+
+### path: `string`
+Path to the file.
+### algorithm: `md5` | 'sha1' | 'sha224' | 'sha256' | 'sha384' | 'sha512'
+The hash algorithm to use.
+
+Read the file from the given path and calculate a cryptographic hash sum over its contents.
+
+```js
+RNFetchBlob.fs.hash(PATH_TO_READ, 'sha256')
+.then((hash) => {
+  // ..
+})
+```
 
 
 ## readStream(path, encoding, bufferSize, interval): Promise<[RNFBReadStream](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#user-content-rnfetchblobreadstream)>
