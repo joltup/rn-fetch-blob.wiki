@@ -289,6 +289,8 @@ RNFetchBlob.fs.mkdir(PATH_TO_CREATE)
 .catch((err) => { ... })
 ```
 
+The function rejects with an error if the given path already exists.
+
 ## ls(path:string):Promise<Array<String>>
 
 `0.5.0`
