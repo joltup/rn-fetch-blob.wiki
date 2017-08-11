@@ -187,7 +187,9 @@ Data that write to the `path`, should be an utf8/base64 encoded string, or an ar
 ### encoding:`utf8` | `base64` | `ascii` | `uri`
 Encoding of input data.
 
-`appendFile` is will append `content` after existing data, if you're going to overwrite file content, you should use `writeFile` or `writeStream`.
+`appendFile` is going to append `content` after existing data. If you want to overwrite the existing file content you should use `writeFile` or `writeStream`.
+
+If the file `path` does not exist it will be created (if possible).
 
 ```js
 
