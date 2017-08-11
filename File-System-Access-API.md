@@ -176,7 +176,7 @@ RNFetchBlob.fs.writeStream(PATH_TO_WRITE, 'base64')
 ```
 
 
-## appendFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
+## appendFile(path:string, content:string | Array&lt;number&gt;, encoding:string): Promise&lt;number&gt;
 
 `0.6.0`
 
@@ -190,6 +190,8 @@ Encoding of input data.
 `appendFile` is going to append `content` after existing data. If you want to overwrite the existing file content you should use `writeFile` or `writeStream`.
 
 If the file `path` does not exist it will be created (if possible).
+
+`appendFile` returns a promise that resolves with the number of bytes that were written. Note that for UTF-8 strings the size does not necessarily equal the number of characters.
 
 ```js
 
