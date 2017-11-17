@@ -231,6 +231,18 @@ RNFetchBlob.fs.readFile(PATH_TO_READ, 'base64')
   // handle the data ..
 })
 ```
+NOTICE: On iOS platform the directory path will be changed every time you access to the file system. So if you need read file on iOS, you need to get dir path first and concat file name with it.
+
+```
+// fileUri is a string like "file:///var/mobile/Containers/Data/Application/9B754FAA-2588-4FEC-B0F7-6D890B7B4681/Documents/filename"
+if (Platform.OS === PlatformCons.IOS) {
+  let arr = fileUri.split('/')
+  const dirs = RNFetchBlob.fs.dirs
+  filePath = `${dirs.DocumentDir}/${arr[arr.length - 1]}`
+} else {
+  filePath = audioDataUri
+}
+```
 
 ## hash(path, algorithm): Promise<string>
 
