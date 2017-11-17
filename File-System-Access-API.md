@@ -235,7 +235,7 @@ NOTICE: On iOS platform the directory path will be changed every time you access
 
 ```
 // fileUri is a string like "file:///var/mobile/Containers/Data/Application/9B754FAA-2588-4FEC-B0F7-6D890B7B4681/Documents/filename"
-if (Platform.OS === PlatformCons.IOS) {
+if (Platform.OS === 'ios') {
   let arr = fileUri.split('/')
   const dirs = RNFetchBlob.fs.dirs
   filePath = `${dirs.DocumentDir}/${arr[arr.length - 1]}`
