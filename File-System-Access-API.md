@@ -209,7 +209,7 @@ RNFetchBlob.fs.appendFile(PATH_TO_WRITE, RNFetchBlob.base64.encode('foo'), 'base
 // foofoofoo
 
 // write file using content of another file
-RNFetchBlob.fs.appendFile(PATH_TO_WRITE, PATH_TO_ANOTHER_FILE, 'uri')
+RNFetchBlob.fs.appendFile(PATH_TO_WRITE, PATH_TO_READ_FROM, 'uri')
               .then(()=>{ ... })
 
 ```
