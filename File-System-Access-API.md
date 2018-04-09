@@ -434,8 +434,8 @@ Get free and total disk space of the device.
 ```js
 RNFetchBlob.fs.df()
     .then((response) => {
-        console.log('Free Space in Bytes: ' + response['free']);
-        console.log('Total Space in Bytes: ' + response['total']);
+        console.log('Free space in bytes: ' + response['free']);
+        console.log('Total space in bytes: ' + response['total']);
 })
 
 ```
