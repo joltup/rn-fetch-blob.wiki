@@ -429,5 +429,15 @@ Asset files are `readonly`, therefore there's some limitations when dealing with
 
 `0.10.0`
 
-Get disk free space of the device.
+Get free and total disk space of the device.
+
+```js
+RNFetchBlob.fs.df()
+    .then((response) => {
+        console.log('Free Space in Bytes: ' + response['free']);
+        console.log('Total Space in Bytes: ' + response['total']);
+})
+
+```
+
   
