@@ -195,7 +195,7 @@ Statistic data of a file, see the following sample object. This object usually c
 
 ## StatefulPromise
 
-A class inherits `Promise`, it has extra method like `progress`, `uploadProgress`, and `cancel` which can help managing an asynchronous task's state.
+A class inherits `Promise`, it has extra methods like `progress`, `uploadProgress`, and `cancel` which can help managing an asynchronous task's state.
 
 ### Methods
 
