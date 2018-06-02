@@ -85,13 +85,13 @@ console.log(dirs.DownloadDir)
 ```
 > If you're going to make downloaded file visible in Android `Downloads` app, please see [Show Downloaded File and Notification in Android Downloads App](#user-content-show-downloaded-file-and-notifiction-in-android-downloads-app).
 
-### createFile(path, data, encoding):Promise
+## createFile(path, data, encoding):Promise
 
 ### path:`string`
 The path which this new file will be created.
 ### data:`string` | `Array<number>`
 Content of the new file, when `encoding` is `ascii`, this argument shoud be an array contains number 0~255.
-### encoding:`utf8` | `base64` | `ascii` 
+### encoding:`utf8` | `base64` | `ascii` | 'uri'
 Encoding of content.
 
 the following expressions are equivalent.
@@ -102,6 +102,7 @@ const base64 = RNFetchBlob.base64
 fs.createFile(NEW_FILE_PATH, 'foo', 'utf8')
 fs.createFile(NEW_FILE_PATH, [102, 111, 111], 'ascii')
 fs.createFile(NEW_FILE_PATH, base64.encode('foo'), 'base64')
+fs.createFile(PATH_TO_WRITE, PATH_TO_ANOTHER_FILE, 'uri')
 ```
 
 ## writeFile(path:string, content:string | Array<number>, encoding:string):Promise<WriteStream>
