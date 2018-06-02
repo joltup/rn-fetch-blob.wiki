@@ -91,7 +91,7 @@ console.log(dirs.DownloadDir)
 The path which this new file will be created.
 ### data:`string` | `Array<number>`
 Content of the new file, when `encoding` is `ascii`, this argument shoud be an array contains number 0~255.
-### encoding:`utf8` | `base64` | `ascii` | 'uri'
+### encoding:`utf8` | `base64` | `ascii` | `uri`
 Encoding of content.
 
 the following expressions are equivalent.
