@@ -10,7 +10,7 @@ Open `android/app/build.gradle`, add this line
 ```diff
 dependencies {
     ...
-+    compile project(':react-native-fetch-blob')                                                                      
++    compile project(':rn-fetch-blob')                                                                      
 }
 ```
 
@@ -18,11 +18,11 @@ Open `android/settings.gradle`, and add these lines which will add RNFetchBlob A
 
 ```diff
 include ':app'      
-+ include ':react-native-fetch-blob'                                                                                                  
-+ project(':react-native-fetch-blob').projectDir = new File(rootProject.projectDir, '../node_modules/rn-fetch-blob/android')                        
++ include ':rn-fetch-blob'                                                                                                  
++ project(':rn-fetch-blob').projectDir = new File(rootProject.projectDir, '../node_modules/rn-fetch-blob/android')                        
 ```
 
-Add these lines to `MainApplication.java`, so that RNFetchBlob package becomes part of react native package.
+Add these lines to `MainApplication.java`, so that RNFetchBlob package becomes part of React Native package.
 
 ```diff
 ...
@@ -31,7 +31,7 @@ Add these lines to `MainApplication.java`, so that RNFetchBlob package becomes p
 protected List<ReactPackage> getPackages() {
       return Arrays.<ReactPackage>asList(
           new MainReactPackage(),
-+          new RNFetchBlobPackage()                                                                                         
++         new RNFetchBlobPackage()                                                                                         
       );
     }
   };
@@ -45,8 +45,8 @@ React Native has changed OkHttp version in 0.27, if your project is older than 0
 ```diff
 dependencies {
     compile 'com.facebook.react:react-native:+'
-+    compile 'com.squareup.okhttp3:okhttp:3.4.1'                                                                                           
--    //{RNFetchBlob_PRE_0.28_DEPDENDENCY}                                                                         
++   compile 'com.squareup.okhttp3:okhttp:3.4.1'                                                                                           
+-   //{RNFetchBlob_PRE_0.28_DEPDENDENCY}                                                                         
 }
 
 ```
