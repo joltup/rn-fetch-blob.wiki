@@ -431,6 +431,9 @@ Asset files are `readonly`, therefore there's some limitations when dealing with
 `0.10.0`
 
 Get free and total disk space of the device.
+returns an object with properties `free` and `total` on iOS.
+
+Example:
 
 ```js
 RNFetchBlob.fs.df()
@@ -441,4 +444,6 @@ RNFetchBlob.fs.df()
 
 ```
 
-  
+For Android:
+
+returns an object with properties `internal_free`, `internal_total`, `external_free` and `external_total` on android.
