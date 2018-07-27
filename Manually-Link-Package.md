@@ -10,7 +10,7 @@ Open `android/app/build.gradle`, add this line
 ```diff
 dependencies {
     ...
-+    compile project(':rn-fetch-blob')                                                                      
++    implementation project(':rn-fetch-blob')                                                                      
 }
 ```
 
@@ -44,8 +44,8 @@ React Native has changed OkHttp version in 0.27, if your project is older than 0
 
 ```diff
 dependencies {
-    compile 'com.facebook.react:react-native:+'
-+   compile 'com.squareup.okhttp3:okhttp:3.4.1'                                                                                           
+    implementation 'com.facebook.react:react-native:+'
++   implementation 'com.squareup.okhttp3:okhttp:3.4.1'                                                                                           
 -   //{RNFetchBlob_PRE_0.28_DEPDENDENCY}                                                                         
 }
 
