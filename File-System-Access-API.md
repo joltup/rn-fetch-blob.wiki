@@ -50,7 +50,19 @@ fetch('POST', 'http://myupload.com/upload', {
     wrap(fs.asset('my-asset-file.png')))
 ```
 
-*For Android*: Gradle will compress bundled assets by default. In order to interact with asset files with this module, compression **must** be disabled. Please see [How to access files from assets](https://github.com/wkh237/react-native-fetch-blob/wiki/Trouble-Shooting#how-to-access-files-from-assets) for more detail.
+*For iOS*: In order to access asset files on iOS they need to be [added first.](https://stackoverflow.com/a/49457267/1175081)
+They can then be accessed via:
+```js
+RNFetchBlob.fs.stat(fs.dirs.MainBundleDir + '/whatever/files/you/added.mp3').then( stats => {...});
+```
+
+*For Android*: The android equivalent to the above file access would be:
+
+```js
+RNFetchBlob.fs.stat(fs.asset('/whatever/files/you/added.mp3').then( stats => {...});
+```
+
+Gradle will compress bundled assets by default. In order to interact with asset files with this module, compression **must** be disabled. Please see [How to access files from assets](https://github.com/wkh237/react-native-fetch-blob/wiki/Trouble-Shooting#how-to-access-files-from-assets) for more detail.
 
 **Files from Camera Roll**
 
