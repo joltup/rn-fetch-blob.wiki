@@ -385,8 +385,7 @@ RNFetchBlob.fs.isDir(PATH_OF_FILE)
 
 `0.5.0`
 
-Delete a file at `path`.
-
+Delete a file or an entire folder at `path`.
 Note that there will be no error if the file to be deleted does not exist.
 
 ```js
