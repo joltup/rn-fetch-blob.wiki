@@ -40,7 +40,7 @@ protected List<ReactPackage> getPackages() {
 
 For projects < 0.28
 
-React Native has changed OkHttp version in 0.27, if your project is older than 0.28 you have to explicitly specify OkHttp version in `node_modules/react-native-fetch-blob/android/build.gradle`
+React Native has changed OkHttp version in 0.27, if your project is older than 0.28 you have to explicitly specify OkHttp version in `node_modules/rn-fetch-blob/android/build.gradle`
 
 ```diff
 dependencies {
@@ -51,26 +51,26 @@ dependencies {
 
 ```
 
-> If you still having problem on installing this package, please check the [trouble shooting page](https://github.com/wkh237/react-native-fetch-blob/wiki/Trouble-Shooting) or [file an issue](https://github.com/wkh237/react-native-fetch-blob/issues/new)
+> If you still having problem on installing this package, please check the [trouble shooting page](https://github.com/joltup/rn-fetch-blob/wiki/Trouble-Shooting) or [file an issue](https://github.com/joltup/rn-fetch-blob/issues/new)
 
 ## Link IOS Package
 
 Open Xcode expand your project in the navigator and right-click `Libraries`, select `Add files to ..`
 
-![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-1.png)
+![](https://raw.githubusercontent.com/joltup/rn-fetch-blob/master/img/ios-1.png)
 
-Select `node_modules/react-native-fetch-blob/ios/RNFetchBlob.xcodeproj`
+Select `node_modules/rn-fetch-blob/ios/RNFetchBlob.xcodeproj`
 
-![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-2.png)
+![](https://raw.githubusercontent.com/joltup/rn-fetch-blob/master/img/ios-2.png)
 
 Click your project in navigator, select your project in **TARGET**, then click `General`
 
-![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-3.png)
+![](https://raw.githubusercontent.com/joltup/rn-fetch-blob/master/img/ios-3.png)
 
 Click `+ sign` under **Linked Frameworks and Libraries**
 
-![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-4.png)
+![](https://raw.githubusercontent.com/joltup/rn-fetch-blob/master/img/ios-4.png)
 
 Select and add `libRNFetchBlob.a`
 
-![](https://raw.githubusercontent.com/wkh237/react-native-fetch-blob/master/img/ios-5.png)
+![](https://raw.githubusercontent.com/joltup/rn-fetch-blob/master/img/ios-5.png)
