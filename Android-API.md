@@ -1,8 +1,8 @@
 # RNFetchBlob.android
 
-- [actionViewIntent](#user-content-actionviewintent)
-- [getContentIntent](#user-content-androidgetcontentintentmimestringpromise)
-- [addCompleteDownload](#user-content-androidaddcompletedownloadoptionsandroiddownloadoptionpromise)
+- [actionViewIntent](#androidactionviewintentpath-mimepromise)
+- [getContentIntent](#androidgetcontentintentmimestringpromise)
+- [addCompleteDownload](#androidaddcompletedownloadoptionsandroiddownloadoptionpromise)
 
 ### android.actionViewIntent(path, mime):Promise
 
@@ -74,13 +74,13 @@ Here's an example
   })
 ```
 
-### android.addCompleteDownload(options:[AndroidDownloadOption](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobandroiddownloadoption)):Promise
+### android.addCompleteDownload(options:[AndroidDownloadOption](https://github.com/joltup/rn-fetch-blob/wiki/Classes#rnfetchblobandroiddownloadoption)):Promise
 
 `0.10.6`
 
 Using this function to add an existing file to `Downloads` app.
 
-#### options:[AndroidDownloadOption](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobandroiddownloadoption)
+#### options:[AndroidDownloadOption](https://github.com/joltup/rn-fetch-blob/wiki/Classes#rnfetchblobandroiddownloadoption)
 
 An object that for setting the title, description, mime, and notification of the item.
 
