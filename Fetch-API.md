@@ -9,7 +9,7 @@ This document contains examples and API specifications of our network module and
 
 ## RNFetchBlob Fetch Diagram
 
-<img src="https://github.com/wkh237/react-native-fetch-blob/blob/master/img/RNFB-HTTP-flow.png" style="width:100%"/>
+<img src="https://github.com/joltup/rn-fetch-blob/blob/master/img/RNFB-HTTP-flow.png" style="width:100%"/>
 
 ## Non-Standard Headers
 
@@ -21,15 +21,15 @@ More information [#122](https://github.com/wkh237/react-native-fetch-blob/issues
 
 ## Class RNFetchBlob
 
-### config(options:[RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobconfig):fetch
+### config(options:[RNFetchBlobConfig](https://github.com/joltup/rn-fetch-blob/wiki/Classes#rnfetchblobconfig):fetch
 
 `0.5.0`
 
 Config API was introduced in `v0.5.0` which provides some options for the `fetch` task.
 
-see [RNFetchBlobConfig](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobconfig)
+see [RNFetchBlobConfig](https://github.com/joltup/rn-fetch-blob/wiki/Classes#rnfetchblobconfig)
 
-### fetch(method, url, headers, body):[StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise)
+### fetch(method, url, headers, body):[StatefulPromise](https://github.com/joltup/rn-fetch-blob/wiki/Classes#statefulpromise)
 
 `legacy`
 
@@ -69,7 +69,7 @@ RNFetchBlob.fetch('POST', 'http://myupload.com/upload', {
     ])
 ```
 
-### fetch(...).progress(?config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
+### fetch(...).progress(?config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/joltup/rn-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
 `0.9.6`
 
@@ -102,7 +102,7 @@ RNFetchBlob.fetch('GET', 'http://mydownload.com/image/1')
 ```
 
 
-### fetch(...).uploadProgress(?config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
+### fetch(...).uploadProgress(?config, eventListener):Promise<[RNFetchBlobResponse](https://github.com/joltup/rn-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
 After `0.9.6` this method accepts 2 arguments `config` and `eventListener`, if you're upgrading from the previous version, you don't have to change your code, because the `config` is optional.
 
@@ -147,7 +147,7 @@ RNFetchBlob.fetch('GET', 'http://largefile.com/file/1')
     })
 ```
 
-### fetch(...).cancel(eventListener):Promise<[RNFetchBlobResponse](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse)>
+### fetch(...).cancel(eventListener):Promise<[RNFetchBlobResponse](https://github.com/joltup/rn-fetch-blob/wiki/Classes#rnfetchblobresponse)>
 
 `0.7.0`
 
@@ -177,9 +177,9 @@ task.cancel((err, taskId) => {
 If you have existing code that uses [whatwg-fetch](https://fetch.spec.whatwg.org), now you don't have to change existing code after `0.9.0`, just use `fetch replacement`. The difference between Official `fetch` and `fetch replacement` is that, official `fetch` uses WHATWG-fetch js library which wraps `XMLHttpRequest polyfill` under the hood, and our implementation simply wraps [RNFetchBlob.fetch](#user-content-diagram).
 
 ```js
-import RNFetchBlob from 'react-native-fetch-blob'
+import RNFetchBlob from 'rn-fetch-blob';
 
-const Fetch = RNFetchBlob.polyfill.Fetch
+const Fetch = RNFetchBlob.polyfill.Fetch;
 // replace built-in fetch
 window.fetch = new Fetch({
     // enable this option so that the response data conversion handled automatically
@@ -196,7 +196,7 @@ window.fetch = new Fetch({
         'audio/',
         'foo/',
     ]
-}).build()
+}).build();
 ```
 
 ### Available Request Body Types
@@ -213,7 +213,7 @@ fetch('http://www.example.com/', {
 })
 ```
 
-usage : Blob body ([how to create a Blob](https://github.com/wkh237/react-native-fetch-blob/wiki/Web-API-Polyfills-(experimental)#builddata-optionspromise))
+usage : Blob body ([how to create a Blob](https://github.com/joltup/rn-fetch-blob/wiki/Web-API-Polyfills-(experimental)#builddata-optionspromise))
 
 > When request body is a `FormData` the `Blob` in form data will automatically be removed after request sent
 
@@ -263,7 +263,7 @@ File.build('image.png', base64ImageStr, { type: 'image/png;BASE64' })
 
 ### Progress Listeners and Cancellation 
 
-When using fetch replacement, the `fetch` calls will return a [StatefulPromise](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#statefulpromise), it's an object extends `Promise`, which allows you attach upload/download progress listener to it, and also it allows you cancel the task.
+When using fetch replacement, the `fetch` calls will return a [StatefulPromise](https://github.com/joltup/rn-fetch-blob/wiki/Classes#statefulpromise), it's an object extends `Promise`, which allows you attach upload/download progress listener to it, and also it allows you cancel the task.
 
 ```js
 
@@ -299,7 +299,7 @@ window.fetch = new RNFetchBlob.polyfill.Fetch({
 
 ### Access RNFB style response object
 
-Instead of standard response object, you can also access [RNFB style response object](https://github.com/wkh237/react-native-fetch-blob/wiki/Classes#rnfetchblobresponse) when using fetch replacement
+Instead of standard response object, you can also access [RNFB style response object](https://github.com/joltup/rn-fetch-blob/wiki/Classes#rnfetchblobresponse) when using fetch replacement
 
 ```js
 
