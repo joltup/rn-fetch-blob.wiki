@@ -266,7 +266,7 @@ Path to the file.
 ### algorithm: 'md5' | 'sha1' | 'sha224' | 'sha256' | 'sha384' | 'sha512'
 The hash algorithm to use.
 
-Read the file from the given path and calculate a cryptographic hash sum over its contents.
+Read the file from the given path and calculate a cryptographic hash sum over its contents. The result is encoded as a hexstring.
 
 ```js
 RNFetchBlob.fs.hash(PATH_TO_READ, 'sha256')
