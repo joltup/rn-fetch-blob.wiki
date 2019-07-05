@@ -20,7 +20,7 @@ File System API was introduced in `0.5.0`, including the following methods
 - [isDir](https://github.com/joltup/rn-fetch-blob/wiki/File-System-Access-API#isdirpathstringpromise)
 - [stat](#user-content-statpathstringpromisernfetchblobstat)
 - [lstat](#user-content-lstatpathstringpromisernfetchblobstat)
-- [scanFile (Android only)](https://github.com/joltup/rn-fetch-blob/wiki/File-System-Access-API#scanfilepathstringpromise-androi-only)
+- [scanFile (Android only)](https://github.com/joltup/rn-fetch-blob/wiki/File-System-Access-API#scanfilepathstringpromise-android-only)
 - [df (check free storage space)](#user-content-df)
 
 ## Differences between File Source
