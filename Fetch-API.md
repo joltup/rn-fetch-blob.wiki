@@ -232,7 +232,7 @@ Blob.build('blob body').then((b) => {
 usage : Multipart form data
 
 ```js
-window.Blob = RNFetchBlob.polyfill.Blob
+window.File = RNFetchBlob.polyfill.File
 
 let form = new FormData()
 form.append('user', 'wkh237')
