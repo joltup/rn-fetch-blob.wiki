@@ -459,26 +459,3 @@ For Android:
 
 returns an object with properties `internal_free`, `internal_total`, `external_free` and `external_total` on android.
 /wiki/File-System-Access-API#differences-between-file-source) for more detail.
-
-
-## df():Promise<{ free: number, total: number }>
-
-`0.10.0`
-
-Get free and total disk space of the device.
-returns an object with properties `free` and `total` on iOS.
-
-Example:
-
-```js
-RNFetchBlob.fs.df()
-    .then((response) => {
-        console.log('Free space in bytes: ' + response.free);
-        console.log('Total space in bytes: ' + response.total);
-})
-
-```
-
-For Android:
-
-returns an object with properties `internal_free`, `internal_total`, `external_free` and `external_total` on android.
