@@ -284,7 +284,7 @@ RNFetchBlob.fs.hash(PATH_TO_READ, 'sha256')
 The path to the file the stream is reading from.
 ### encoding: `string`
 Encoding of the data.
-### bufferSize: `number` (optional)
+### bufferSize: `number` (optional, -1 to process UTF8 files line by line, see below)
 Buffer size of read stream, default to `4096` and `4095`(when encoding is `base64`)
 ### interval: `number` (optional, default is 10, -1 to disable)
 `0.9.4`
@@ -304,6 +304,42 @@ RNFetchBlob.fs.readStream(PATH_TO_READ, 'utf8')
             console.log(data)
         })
     })
+```
+`readStream` could also be used to process UTF8 files one line at a time by sending -1 to the bufferSize and utf8 to encoding. This will, for instance, be very usefull to replay a stream of data events stored in a .csv file at a specified cadence by tweaking the interval parameter.
+
+```js
+RNFetchBlob.fs
+    .readStream(
+        // file path
+        PATH_TO_READ,
+        // encoding, should be `utf8`
+        "utf8",
+        // Buffer size special value to read a text file line by line
+        -1,
+        // Wait 5 ms between onData events (200 Hz event stream)
+        1000 / 200
+    )
+    .then(ifstream => {
+        this.csvStream = ifstream;
+        ifstream.open();
+        this.emitter = new Observable(subscriber => {
+            ifstream.onData(chunk => {
+                // chunk will be a string when encoding is 'utf8'
+                logging.logWithTimestamp(`Received [${chunk}]`);
+                subscriber.next(chunk);
+            });
+            ifstream.onError(err => {
+                logging.logWithTimestamp(`oops [${err}]`);
+                subscriber.error(err);
+                this.csvStream = null;
+            });
+
+            ifstream.onEnd(() => {
+                subscriber.complete();
+                this.csvStream = null;
+            });
+        });
+  
 ```
 
 ## mkdir(path:string):Promise
