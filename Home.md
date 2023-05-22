@@ -1,4 +1,4 @@
-# RN-Fetch-Blob Wiki :)
+# RN-Fetch-Blob Wiki
 
 ## API documents [Click Here](https://github.com/joltup/rn-fetch-blob/wiki/Fetch-API)
 ## Development guide [Click Here](https://github.com/joltup/rn-fetch-blob-dev)
